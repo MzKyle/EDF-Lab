@@ -82,6 +82,7 @@ class FocusSelection:
     broad: RegionalWeights | None = None
     anchor: RegionalWeights | None = None
     focal_weights: FocalWeights | None = None
+    subplane: np.ndarray | None = None
 
 
 def _sml(gray: np.ndarray) -> np.ndarray:
@@ -138,6 +139,18 @@ def _selected_score(volume: np.ndarray, label: np.ndarray) -> np.ndarray:
     return np.take_along_axis(volume, label[None, ...], axis=0)[0]
 
 
+def _subplane_peak(volume: np.ndarray, label: np.ndarray) -> np.ndarray:
+    """Fit only interior, concave three-plane peaks in the ordered score volume."""
+    left = _selected_score(volume, np.maximum(label, 1) - 1).astype(np.float32)
+    middle = _selected_score(volume, label).astype(np.float32)
+    right = _selected_score(volume, np.minimum(label.astype(np.int32) + 1, len(volume) - 1)).astype(np.float32)
+    curvature = 2 * middle - left - right
+    valid = (label > 0) & (label < len(volume) - 1) & (curvature > 1e-5) & (middle >= np.maximum(left, right))
+    offset = np.zeros_like(middle)
+    np.divide(0.5 * (right - left), curvature, out=offset, where=valid)
+    return label.astype(np.float32) + np.clip(offset, -0.5, 0.5)
+
+
 def refine_labels(volume: np.ndarray, label: np.ndarray, confidence: np.ndarray, guide: np.ndarray) -> np.ndarray:
     """Vote with axial neighbours without averaging their focal indices."""
     h, w = label.shape
@@ -172,7 +185,8 @@ def _foreground(guide: np.ndarray) -> tuple[np.ndarray, dict]:
 
 
 def select_focus(load: Callable[[int], np.ndarray], size: tuple[int, int], count: int,
-                 options: PollenEDFOptions, checkpoint: Callable[[str], None]) -> FocusSelection:
+                 options: PollenEDFOptions, checkpoint: Callable[[str], None], *,
+                 subplane: bool = False) -> FocusSelection:
     w, h = size
     dtype = np.dtype(np.float16 if options.brightfield else np.float32)
     itemsize = dtype.itemsize
@@ -223,6 +237,7 @@ def select_focus(load: Callable[[int], np.ndarray], size: tuple[int, int], count
     confidence[(primary == 0) | (primary == count - 1)] *= 0.80
     labels = refine_labels(volume, primary, confidence, guide) if options.refine else primary
     alternate, alternate_score = _rank(volume, order, lambda index: labels != index)
+    continuous = _subplane_peak(volume, labels) if subplane else None
     if options.brightfield:
         ones = np.ones_like(guide)
         stages = {"score_grid": list(reduced), "effective_scale": scale, "score_volume_bytes": volume.nbytes,
@@ -231,7 +246,7 @@ def select_focus(load: Callable[[int], np.ndarray], size: tuple[int, int], count
                   "foreground_area": 1.0, "high_confidence_area": float(np.mean(confidence >= HARD_CONFIDENCE)),
                   "background_model": {"brightfield_weights": True}, "focus_context_px": options.focus_context_px}
         return FocusSelection(labels, alternate, confidence, ones, np.zeros_like(guide), stages,
-                              focal_weights=focal_weights(volume, labels, strongest))
+                              focal_weights=focal_weights(volume, labels, strongest), subplane=continuous)
     selected = _selected_score(volume, labels)
     relative = np.clip(alternate_score / np.maximum(selected, 0.015), 0, 1)
     weight = (0.35 * (1.0 - confidence) * np.clip((relative - 0.58) / 0.42, 0, 1)).astype(np.float32)
@@ -269,7 +284,8 @@ def select_focus(load: Callable[[int], np.ndarray], size: tuple[int, int], count
               "endpoint_fraction_in_foreground": float(np.count_nonzero(
                    ((labels == 0) | (labels == count - 1)) & (foreground >= 0.5)
               ) / max(1, np.count_nonzero(foreground >= 0.5)))}
-    return FocusSelection(labels, alternate, confidence, foreground, weight, stages, defects, halo, broad, anchor)
+    return FocusSelection(labels, alternate, confidence, foreground, weight, stages, defects, halo, broad, anchor,
+                          subplane=continuous)
 
 
 def _gaussian_pyramid(image: np.ndarray, levels: int) -> list[np.ndarray]:
@@ -299,11 +315,12 @@ def _pyramid_merge(bands: list[np.ndarray]) -> np.ndarray:
 
 def render_fusion(load: Callable[[int], np.ndarray], size: tuple[int, int], count: int,
                   selection: FocusSelection, options: PollenEDFOptions,
-                  checkpoint: Callable[[str], None]) -> np.ndarray:
+                  checkpoint: Callable[[str], None], *, quantize: bool = True) -> np.ndarray:
     w, h = size
     labels = cv2.resize(selection.layer, size, interpolation=cv2.INTER_NEAREST)
     focal = selection.focal_weights
-    hard = np.empty((h, w, 3), dtype=np.uint8) if focal is None else None
+    dtype = np.uint8 if quantize else np.float32
+    hard = np.empty((h, w, 3), dtype=dtype) if focal is None else None
     blend = options.soft or options.background or focal is not None
     if blend:
         if hard is not None:
@@ -333,7 +350,7 @@ def render_fusion(load: Callable[[int], np.ndarray], size: tuple[int, int], coun
             continue
         image = load(index)
         if hard is not None and index in active:
-            cv2.copyTo(image, np.uint8(labels == index), hard)
+            cv2.copyTo(image.astype(dtype, copy=False), np.uint8(labels == index), hard)
         if blend:
             if focal is None:
                 weight = (dark_weight + primary_weight * (selection.layer == index)
@@ -354,8 +371,9 @@ def render_fusion(load: Callable[[int], np.ndarray], size: tuple[int, int], coun
     output = _pyramid_merge(bands) if levels else accumulation
     np.maximum(output, 0, out=output)
     np.minimum(output, 255, out=output)
-    np.rint(output, out=output)
-    result = output.astype(np.uint8)
+    if quantize:
+        np.rint(output, out=output)
+    result = output.astype(dtype, copy=False)
     if hard is not None:
         cv2.copyTo(hard, hard_mask.astype(np.uint8), result)
     if selection.defects is not None and selection.defects.any():

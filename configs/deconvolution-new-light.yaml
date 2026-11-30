@@ -1,0 +1,51 @@
+# Intensities use decoded JPEG code values. Axial slopes are in pixels per SN step.
+pollen_preset: PollenEDF-Brightfield-Context
+optics:
+  kind: gaussian
+  sigma_px: 0.8
+  axial_slope: 0.55
+single_image:
+  regularization: 0.06
+  iterations: 6
+  noise: 0.005
+  strength: 0.80
+  max_delta: 0.04
+  channels: luma
+regularized_rl_tv: 0.0008
+local:
+  tile_size: 112
+  overlap: 36
+  context: 18
+  neighbors: 2
+  minimum_confidence: 0.28
+  depth_band: 1.35
+  prior_weight: 0.10
+  minimum_support: 0.08
+alternating:
+  iterations: 3
+  robust_scale: 0.035
+  depth_limit: 0.85
+registration:
+  max_shift_px: 18
+  minimum_response: 0.35
+search:
+  gaussian_sigma_px: [0.4, 0.6, 0.8, 1.0, 1.2, 1.5, 2.0, 2.5]
+  wiener_regularization: [0.035, 0.09]
+  rl_iterations: [4, 8]
+rois:
+  search_side: 256
+  matrix_side: 512
+  large_side: 1024
+  context_px: 48
+  large_views: [20250423_000246_v008, 20250423_000907_v009]
+gate:
+  minimum_pairs: 6
+  minimum_transfer_gain: 0.005
+  maximum_correlation_loss: 0.006
+  maximum_quiet_increase: 0.08
+  maximum_excursion_increase: 0.40
+  maximum_clipping_increase: 0.005
+validation_methods: [E02, E04, E06, E09]
+full_views: [20250423_000246_v008, 20250423_004157_v005, 20250423_004157_v014]
+threads: 4
+timeout_s: 1200

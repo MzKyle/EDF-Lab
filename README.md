@@ -55,6 +55,8 @@ PollenEDF 提供 SML、Tenengrad 硬选择、多尺度深度图和自适应四�
 
 新打光的明背景焦栈可试用 `PollenEDF-Brightfield` 和 `PollenEDF-Brightfield-Context`。两种实验预设以连续焦层权重合成，后者加入邻域评分和金字塔融合。 [新打光试验及复跑方法](docs/new-lighting-edf.md)
 
+反卷积研究入口使用同一 Python 焦层选择与融合后端，支持后置复原、逐层复原、邻焦层联合 Wiener 和 2.5D 交替重建。用独立的实验目录查看 E00–E10、自动参数搜索、留出结果和源焦层剖面。 [反卷积设计、指标和实拍复跑](docs/deconvolution-study.md)
+
 以下命令使用固定的原生 focus-stack。
 
 ```powershell
