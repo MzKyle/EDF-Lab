@@ -1,0 +1,11 @@
+{
+  "status": "indexed after freezing V0.4",
+  "views": [
+    "20261029_112634_v061",
+    "20261104_150247_v061",
+    "20261111_105100_v106"
+  ],
+  "frames": 90,
+  "index_sha256": "1147dd7ae7d9503b08cabfac7b1893e0bf38020b214772fbaea55226128b3d4b",
+  "scope": "distinct documented acquisitions and no indexed input SHA overlap"
+}

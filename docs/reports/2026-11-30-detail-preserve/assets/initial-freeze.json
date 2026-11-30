@@ -1,0 +1,48 @@
+{
+  "candidate": "H05",
+  "development_pass": false,
+  "params": {
+    "operator": "sml",
+    "scale": 1.0,
+    "noise": 0.42,
+    "context": "none",
+    "context_sigma": 8,
+    "context_weight": 0,
+    "axial": "legacy",
+    "fusion": "multiband",
+    "high_power": 2,
+    "mid_power": 1.0,
+    "adaptive_bands": false,
+    "independent_fine": true,
+    "reliability": "reversal",
+    "near_white": 249,
+    "glare_contrast": 6.0,
+    "legacy_prior": true,
+    "detail_mix": 1.0,
+    "native_mix": 0.0,
+    "glare_mix": 2.2,
+    "tile_size": 512,
+    "levels": 3
+  },
+  "source_sha256": {
+    "detail_preserve.py": "8704c2f3e956f949fc0431442d83ea8762a7fb53b1c54ec2e2c28bab99359c07",
+    "detail_hybrid.py": "d0852e6912fcc05de71a51dee4a40c7212e881fa3d297188a06bb775c80db8ae",
+    "focus_native.py": "74dd37a6e62ef8b74a82d3dca7a8df4a66494dae7b6b531944d6b92afba84258",
+    "pollen_algorithm.py": "068d223cb89a774def29793eb99b5f47c539f2943e5051a890a2105112a20000",
+    "pollen_brightfield.py": "c0384b8cc85544089be9627e8034030ed6cbee203efce1aaa5c23895f5ab2032",
+    "detail_hybrid_trial.py": "07bef4d9692c595345e055fa65c507b5725370bc3f1d8ddd827965e6c45084c3"
+  },
+  "thresholds": {
+    "wall_correlation_loss": 0.025,
+    "small_transfer_improvement": 0.01,
+    "quiet_increase": 0.065,
+    "reversal_improvement": 20,
+    "max_white_increase": 0.035
+  },
+  "native_only_gate_pass": false,
+  "input_index_sha256": {
+    "dev": "8b9ceefba400fde7137b7fec70dbd181603d96c5b65db93befa80fd98d1a1a4b",
+    "holdout": "c78d38e1914fc7ba699d3131caeb2c9673ac8b4b0ead1588be77f33303b071e5",
+    "coverage": "a7f9e60480f1e3e54ccc9dabc62c30a5efdf156190255b2bf08cca4f7a059d6a"
+  }
+}

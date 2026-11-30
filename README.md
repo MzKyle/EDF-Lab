@@ -57,6 +57,8 @@ PollenEDF 提供 SML、Tenengrad 硬选择、多尺度深度图和自适应四�
 
 反卷积研究入口使用同一 Python 焦层选择与融合后端，支持后置复原、逐层复原、邻焦层联合 Wiener 和 2.5D 交替重建。用独立的实验目录查看 E00–E10、自动参数搜索、留出结果和源焦层剖面。 [反卷积设计、指标和实拍复跑](docs/deconvolution-study.md)
 
+V0.4 新增实验预设 `PollenEDF-DetailPreserve`。GUI 和 CLI 可直接选择该预设，在原生像素上评价焦点，并导出各频带焦层索引、有效参与层数和离焦风险。 [V0.4 设计与复跑](docs/detail-preserve-v04.md) · [实拍图像与消融报告](docs/reports/2026-11-30-detail-preserve/report.html)
+
 以下命令使用固定的原生 focus-stack。
 
 ```powershell

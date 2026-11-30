@@ -45,11 +45,12 @@ class PollenEDFEngine:
     def validate_environment(self) -> PollenEDFCapabilities:
         package = Path(__file__).parent
         names = ("pollen_algorithm.py", "pollen_weights.py", "pollen_brightfield.py",
-                 "pollen_engine.py", "pollen_worker.py", "images.py")
+                 "pollen_engine.py", "pollen_worker.py", "images.py", "focus_native.py", "detail_preserve.py", "detail_hybrid.py",
+                 "detail_execution.py", "resources/detail_preserve.yaml")
         hashes = {name: sha256(package / name) for name in names}
         runtime = (sys.version.split()[0], cv2.__version__, np.__version__)
         fingerprint = hashlib.sha256("|".join([*hashes.values(), *runtime]).encode("ascii")).hexdigest()
-        self._capabilities = PollenEDFCapabilities("PollenEDF 0.2", sys.executable,
+        self._capabilities = PollenEDFCapabilities("PollenEDF 0.4", sys.executable,
                                                  fingerprint, hashes, *runtime)
         return self._capabilities
 

@@ -1,0 +1,255 @@
+{
+  "C00": {
+    "params": {
+      "context": "none",
+      "context_sigma": 8,
+      "context_weight": 0
+    },
+    "probes": 38,
+    "median_sn_gap": 0.0,
+    "p10_sn_gap": 0.0,
+    "p90_sn_gap": 1.0,
+    "mean_sn_gap": 0.3684210526315789,
+    "within_two": 0.9736842105263158,
+    "mean_pixel_within_two": 0.6162632726983055,
+    "small": {
+      "probes": 10,
+      "median_sn_gap": 0.0,
+      "p10_sn_gap": 0.0,
+      "p90_sn_gap": 0.09999999999999964,
+      "mean_sn_gap": 0.1,
+      "within_two": 1.0,
+      "mean_pixel_within_two": 0.4944878472222222
+    }
+  },
+  "C-fixed-0.15": {
+    "params": {
+      "context": "fixed",
+      "context_sigma": 24,
+      "context_weight": 0.15
+    },
+    "probes": 38,
+    "median_sn_gap": 0.0,
+    "p10_sn_gap": 0.0,
+    "p90_sn_gap": 1.0,
+    "mean_sn_gap": 0.39473684210526316,
+    "within_two": 0.9736842105263158,
+    "mean_pixel_within_two": 0.6616373722322187,
+    "small": {
+      "probes": 10,
+      "median_sn_gap": 0.0,
+      "p10_sn_gap": 0.0,
+      "p90_sn_gap": 1.0,
+      "mean_sn_gap": 0.2,
+      "within_two": 1.0,
+      "mean_pixel_within_two": 0.5501736111111112
+    }
+  },
+  "C-fixed-0.3": {
+    "params": {
+      "context": "fixed",
+      "context_sigma": 24,
+      "context_weight": 0.3
+    },
+    "probes": 38,
+    "median_sn_gap": 0.0,
+    "p10_sn_gap": 0.0,
+    "p90_sn_gap": 1.0,
+    "mean_sn_gap": 0.42105263157894735,
+    "within_two": 0.9736842105263158,
+    "mean_pixel_within_two": 0.7182259646623682,
+    "small": {
+      "probes": 10,
+      "median_sn_gap": 0.0,
+      "p10_sn_gap": 0.0,
+      "p90_sn_gap": 1.0999999999999996,
+      "mean_sn_gap": 0.4,
+      "within_two": 1.0,
+      "mean_pixel_within_two": 0.6262152777777777
+    }
+  },
+  "C-fixed-0.45": {
+    "params": {
+      "context": "fixed",
+      "context_sigma": 24,
+      "context_weight": 0.45
+    },
+    "probes": 38,
+    "median_sn_gap": 0.0,
+    "p10_sn_gap": 0.0,
+    "p90_sn_gap": 1.0,
+    "mean_sn_gap": 0.4473684210526316,
+    "within_two": 0.9736842105263158,
+    "mean_pixel_within_two": 0.7880583787861748,
+    "small": {
+      "probes": 10,
+      "median_sn_gap": 0.0,
+      "p10_sn_gap": 0.0,
+      "p90_sn_gap": 1.0999999999999996,
+      "mean_sn_gap": 0.3,
+      "within_two": 1.0,
+      "mean_pixel_within_two": 0.7232638888888888
+    }
+  },
+  "C-fixed-0.62": {
+    "params": {
+      "context": "fixed",
+      "context_sigma": 24,
+      "context_weight": 0.62
+    },
+    "probes": 38,
+    "median_sn_gap": 0.0,
+    "p10_sn_gap": 0.0,
+    "p90_sn_gap": 1.0,
+    "mean_sn_gap": 0.4473684210526316,
+    "within_two": 0.9736842105263158,
+    "mean_pixel_within_two": 0.8657299827872744,
+    "small": {
+      "probes": 10,
+      "median_sn_gap": 0.0,
+      "p10_sn_gap": 0.0,
+      "p90_sn_gap": 1.0999999999999996,
+      "mean_sn_gap": 0.3,
+      "within_two": 1.0,
+      "mean_pixel_within_two": 0.8351996527777776
+    }
+  },
+  "C-sigma-4": {
+    "params": {
+      "context": "fixed",
+      "context_sigma": 4,
+      "context_weight": 0.3
+    },
+    "probes": 38,
+    "median_sn_gap": 0.0,
+    "p10_sn_gap": 0.0,
+    "p90_sn_gap": 1.0,
+    "mean_sn_gap": 0.47368421052631576,
+    "within_two": 0.9473684210526315,
+    "mean_pixel_within_two": 0.6763515777290448,
+    "small": {
+      "probes": 10,
+      "median_sn_gap": 0.0,
+      "p10_sn_gap": 0.0,
+      "p90_sn_gap": 1.1999999999999993,
+      "mean_sn_gap": 0.5,
+      "within_two": 0.9,
+      "mean_pixel_within_two": 0.5580295138888889
+    }
+  },
+  "C-sigma-16": {
+    "params": {
+      "context": "fixed",
+      "context_sigma": 16,
+      "context_weight": 0.3
+    },
+    "probes": 38,
+    "median_sn_gap": 0.0,
+    "p10_sn_gap": 0.0,
+    "p90_sn_gap": 1.0,
+    "mean_sn_gap": 0.4473684210526316,
+    "within_two": 0.9736842105263158,
+    "mean_pixel_within_two": 0.7220370331321537,
+    "small": {
+      "probes": 10,
+      "median_sn_gap": 0.0,
+      "p10_sn_gap": 0.0,
+      "p90_sn_gap": 1.0999999999999996,
+      "mean_sn_gap": 0.4,
+      "within_two": 1.0,
+      "mean_pixel_within_two": 0.6270833333333333
+    }
+  },
+  "C-sigma-32": {
+    "params": {
+      "context": "fixed",
+      "context_sigma": 32,
+      "context_weight": 0.3
+    },
+    "probes": 38,
+    "median_sn_gap": 0.0,
+    "p10_sn_gap": 0.0,
+    "p90_sn_gap": 1.0,
+    "mean_sn_gap": 0.4473684210526316,
+    "within_two": 0.9736842105263158,
+    "mean_pixel_within_two": 0.712139423076923,
+    "small": {
+      "probes": 10,
+      "median_sn_gap": 0.0,
+      "p10_sn_gap": 0.0,
+      "p90_sn_gap": 1.0999999999999996,
+      "mean_sn_gap": 0.4,
+      "within_two": 1.0,
+      "mean_pixel_within_two": 0.6198350694444444
+    }
+  },
+  "C-multiple": {
+    "params": {
+      "context": "multiple",
+      "context_sigma": 8,
+      "context_weight": 0.3
+    },
+    "probes": 38,
+    "median_sn_gap": 0.0,
+    "p10_sn_gap": 0.0,
+    "p90_sn_gap": 1.0,
+    "mean_sn_gap": 0.42105263157894735,
+    "within_two": 0.9736842105263158,
+    "mean_pixel_within_two": 0.6889697004485931,
+    "small": {
+      "probes": 10,
+      "median_sn_gap": 0.0,
+      "p10_sn_gap": 0.0,
+      "p90_sn_gap": 1.0,
+      "mean_sn_gap": 0.3,
+      "within_two": 1.0,
+      "mean_pixel_within_two": 0.5746961805555555
+    }
+  },
+  "C-edge": {
+    "params": {
+      "context": "edge",
+      "context_sigma": 8,
+      "context_weight": 0.3
+    },
+    "probes": 38,
+    "median_sn_gap": 0.0,
+    "p10_sn_gap": 0.0,
+    "p90_sn_gap": 1.0,
+    "mean_sn_gap": 0.47368421052631576,
+    "within_two": 0.9473684210526315,
+    "mean_pixel_within_two": 0.7005712649010345,
+    "small": {
+      "probes": 10,
+      "median_sn_gap": 0.0,
+      "p10_sn_gap": 0.0,
+      "p90_sn_gap": 1.1999999999999993,
+      "mean_sn_gap": 0.5,
+      "within_two": 0.9,
+      "mean_pixel_within_two": 0.5896267361111112
+    }
+  },
+  "C-adaptive": {
+    "params": {
+      "context": "adaptive",
+      "context_sigma": 8,
+      "context_weight": 0.3
+    },
+    "probes": 38,
+    "median_sn_gap": 0.0,
+    "p10_sn_gap": 0.0,
+    "p90_sn_gap": 1.0,
+    "mean_sn_gap": 0.47368421052631576,
+    "within_two": 0.9473684210526315,
+    "mean_pixel_within_two": 0.6793208314589891,
+    "small": {
+      "probes": 10,
+      "median_sn_gap": 0.0,
+      "p10_sn_gap": 0.0,
+      "p90_sn_gap": 1.1999999999999993,
+      "mean_sn_gap": 0.5,
+      "within_two": 0.9,
+      "mean_pixel_within_two": 0.5674913194444444
+    }
+  }
+}

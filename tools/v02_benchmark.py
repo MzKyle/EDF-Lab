@@ -192,11 +192,15 @@ def write_png(path: Path, image) -> dict:
     return png_info(path)
 
 
-def helicon_run(exe: Path, stack, output: Path, cancel: Event) -> None:
+def helicon_run(exe: Path, stack, output: Path, cancel: Event, *, method: str = "B",
+                radius: int = 8, smoothing: int = 4) -> None:
+    method_index = {"A": 0, "B": 1, "C": 2}[method]
+    settings = f"Method {method} / radius {radius} / smoothing {smoothing} / TIFF compression 1"
     existing = output / "run.json"
     if existing.exists():
         previous = read_json(existing)
         if (previous["status"] == "success" and "png" in previous and previous["exe_sha256"] == sha256(exe)
+                and previous.get("settings") == settings
                 and previous["png"]["sha256"] == sha256(output / "fused.png")
                 and previous["tiff_sha256"] == sha256(output / "ordered.tiff")
                 and all(sha256(frame.path) == row["sha256"] for frame, row in zip(stack.frames, previous["inputs"]))
@@ -213,7 +217,7 @@ def helicon_run(exe: Path, stack, output: Path, cancel: Event) -> None:
                 evidence.replace(history / name)
     output.mkdir(parents=True, exist_ok=True)
     run = {"view": stack.id, "version": "Helicon Focus 8.1.0 x64", "exe": str(exe), "started_at": timestamp(),
-           "exe_sha256": sha256(exe), "settings": "Method B / radius 8 / smoothing 4 / TIFF compression 1"}
+           "exe_sha256": sha256(exe), "settings": settings}
     with tempfile.TemporaryDirectory(prefix="pollen-v02-helicon-") as folder:
         work = Path(folder)
         staged, inputs = [], []
@@ -223,12 +227,16 @@ def helicon_run(exe: Path, stack, output: Path, cancel: Event) -> None:
                 raise ValueError(f"Invalid JPEG {frame.path}")
             staged_file = work / f"frame_{i:04}.jpg"
             staged_file.write_bytes(data)
+            digest = hashlib.sha256(data).hexdigest()
+            if frame.expected_sha256 and frame.expected_sha256 != digest:
+                raise ValueError(f"Original image differs from the indexed Helicon stack: {frame.path}")
             staged.append(str(staged_file))
-            inputs.append({"path": str(frame.path), "sn": frame.z, "sha256": hashlib.sha256(data).hexdigest()})
+            inputs.append({"path": str(frame.path), "sn": frame.z, "sha256": digest})
         listing = work / "inputs.txt"
         listing.write_text("\n".join(staged) + "\n", encoding="utf-8")
         tiff = work / "ordered.tiff"
-        command = [str(exe), "-silent", "-mp:1", "-rp:8", "-sp:4", "-tif:u", "-i", str(listing), f"-save:{tiff}"]
+        command = [str(exe), "-silent", f"-mp:{method_index}", f"-rp:{radius}", f"-sp:{smoothing}",
+                   "-tif:u", "-i", str(listing), f"-save:{tiff}"]
         result = run_process(command, cwd=work, log=output / "execution.log", timeout_s=180.0, cancel=cancel)
         run.update(status=result.status, exit_code=result.returncode, elapsed_s=result.elapsed_s,
                    peak_rss_bytes=result.peak_rss_bytes, inputs=inputs, command=command)
@@ -259,7 +267,7 @@ def helicon_run(exe: Path, stack, output: Path, cancel: Event) -> None:
         run["png"] = write_png(output / "fused.png", read_image(output / "ordered.tiff"))
         run["finished_at"] = timestamp()
         write_json(existing, run)
-    print(f"{stack.id} · Helicon B · {run['elapsed_s']:.2f} s", flush=True)
+    print(f"{stack.id} · Helicon {method} · {run['elapsed_s']:.2f} s", flush=True)
 
 
 def main() -> int:

@@ -1,0 +1,88 @@
+{
+  "camera": {
+    "x": 1501,
+    "y": 1985,
+    "width": 15,
+    "height": 13
+  },
+  "source_sn": 36,
+  "old_focus_sn": 27,
+  "old": [
+    {
+      "peak_sn": 27,
+      "peak": 0.49895770663897443,
+      "top3": 0.8967014338874415,
+      "top5": 0.9789564418772736,
+      "entropy_nats": 1.3654605952376657,
+      "effective_layers": 2.9300158068721767,
+      "weight_beyond_4_from_candidate": 0.9090722134485393
+    },
+    {
+      "peak_sn": 27,
+      "peak": 0.4768238147560774,
+      "top3": 0.8502197035625154,
+      "top5": 0.9749757810957395,
+      "entropy_nats": 1.4606816136035798,
+      "effective_layers": 3.1977896626623235,
+      "weight_beyond_4_from_candidate": 0.8628335604732894
+    },
+    {
+      "peak_sn": 27,
+      "peak": 0.4360183123603626,
+      "top3": 0.7754756270553618,
+      "top5": 0.9689539538735146,
+      "entropy_nats": 1.580917746641384,
+      "effective_layers": 3.684135729229604,
+      "weight_beyond_4_from_candidate": 0.7881907982709887
+    },
+    {
+      "peak_sn": 27,
+      "peak": 0.31006726028341536,
+      "top3": 0.6891713606362655,
+      "top5": 0.9454953861827754,
+      "entropy_nats": 1.7594377011473967,
+      "effective_layers": 4.836638383698074,
+      "weight_beyond_4_from_candidate": 0.5839170767428181
+    }
+  ],
+  "candidate": "H07",
+  "candidate_weights": [
+    {
+      "peak_sn": 38,
+      "peak": 0.1621004278592372,
+      "top3": 0.4499322015706583,
+      "top5": 0.6741921658913459,
+      "entropy_nats": 2.4106036575871275,
+      "effective_layers": 9.254005081894425,
+      "weight_beyond_4_from_candidate": 0.10659154227259209
+    },
+    {
+      "peak_sn": 38,
+      "peak": 0.13436759612052993,
+      "top3": 0.3914396702430992,
+      "top5": 0.600748005567352,
+      "entropy_nats": 2.5262117888068767,
+      "effective_layers": 10.719539079127095,
+      "weight_beyond_4_from_candidate": 0.1662300768383516
+    },
+    {
+      "peak_sn": 35,
+      "peak": 0.12920226203198049,
+      "top3": 0.36586792153627673,
+      "top5": 0.5881131089032128,
+      "entropy_nats": 2.556228782691237,
+      "effective_layers": 11.138994161289057,
+      "weight_beyond_4_from_candidate": 0.20028487677730206
+    },
+    {
+      "peak_sn": 35,
+      "peak": 0.21062459255737453,
+      "top3": 0.4741254718358332,
+      "top5": 0.6171828568191818,
+      "entropy_nats": 2.4843464082426676,
+      "effective_layers": 9.096684045066892,
+      "weight_beyond_4_from_candidate": 0.22040962976160242
+    }
+  ],
+  "summary_basis": "spatially averaged weights, from finest band to coarsest"
+}

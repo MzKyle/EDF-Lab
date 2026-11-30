@@ -1,0 +1,1800 @@
+{
+  "windows": [
+    {
+      "view": "20250423_000246_v001",
+      "split": "dev",
+      "roi": "wall",
+      "camera": {
+        "x": 3192,
+        "y": 1192,
+        "width": 256,
+        "height": 256
+      },
+      "tags": [
+        "wall_texture",
+        "contour",
+        "inspect_overlap_or_aperture"
+      ],
+      "failure_evidence": {
+        "F3": [
+          [
+            "anchor-11",
+            4.554243356121037
+          ]
+        ]
+      },
+      "candidate_status": "automatic unless reviewed",
+      "visual_observation": "高亮壁纹与轮廓完整的常规对照",
+      "anchors": [
+        {
+          "id": "anchor-6",
+          "camera": {
+            "x": 3224,
+            "y": 1264,
+            "width": 48,
+            "height": 48
+          },
+          "sn": 21,
+          "confirmed": false,
+          "baseline_sn": 21
+        },
+        {
+          "id": "anchor-11",
+          "camera": {
+            "x": 3224,
+            "y": 1328,
+            "width": 48,
+            "height": 48
+          },
+          "sn": 23,
+          "confirmed": false,
+          "baseline_sn": 22
+        },
+        {
+          "id": "anchor-13",
+          "camera": {
+            "x": 3368,
+            "y": 1328,
+            "width": 48,
+            "height": 48
+          },
+          "sn": 35,
+          "confirmed": false,
+          "baseline_sn": 35
+        },
+        {
+          "id": "anchor-3",
+          "camera": {
+            "x": 3368,
+            "y": 1200,
+            "width": 48,
+            "height": 48
+          },
+          "sn": 35,
+          "confirmed": false,
+          "baseline_sn": 35
+        }
+      ]
+    },
+    {
+      "view": "20250423_000246_v001",
+      "split": "dev",
+      "roi": "small",
+      "camera": {
+        "x": 3672,
+        "y": 1992,
+        "width": 256,
+        "height": 256
+      },
+      "tags": [
+        "small_particle",
+        "local_contrast"
+      ],
+      "failure_evidence": {},
+      "candidate_status": "automatic unless reviewed",
+      "visual_observation": null,
+      "anchors": [
+        {
+          "id": "anchor-6",
+          "camera": {
+            "x": 3704,
+            "y": 2064,
+            "width": 48,
+            "height": 48
+          },
+          "sn": 35,
+          "confirmed": false,
+          "baseline_sn": 35
+        }
+      ]
+    },
+    {
+      "view": "20250423_000246_v001",
+      "split": "dev",
+      "roi": "quiet",
+      "camera": {
+        "x": 2444,
+        "y": 968,
+        "width": 256,
+        "height": 256
+      },
+      "tags": [
+        "background_control",
+        "gap",
+        "persistent_near_white"
+      ],
+      "failure_evidence": {
+        "F7": "source near-white support persists across measured focal range"
+      },
+      "candidate_status": "automatic unless reviewed",
+      "visual_observation": null,
+      "anchors": [
+        {
+          "id": "anchor-7",
+          "camera": {
+            "x": 2548,
+            "y": 1040,
+            "width": 48,
+            "height": 48
+          },
+          "sn": 35,
+          "confirmed": false,
+          "baseline_sn": 35
+        }
+      ]
+    },
+    {
+      "view": "20250423_000246_v004",
+      "split": "dev",
+      "roi": "wall",
+      "camera": {
+        "x": 1520,
+        "y": 1964,
+        "width": 256,
+        "height": 256
+      },
+      "tags": [
+        "wall_texture",
+        "contour",
+        "inspect_overlap_or_aperture"
+      ],
+      "failure_evidence": {
+        "F2": [
+          {
+            "probe": "anchor-17",
+            "automatic_sn": 27,
+            "no_context": 27,
+            "fixed_context": 26
+          }
+        ],
+        "F3": [
+          [
+            "anchor-13",
+            3.0599556238030896
+          ]
+        ]
+      },
+      "candidate_status": "automatic unless reviewed",
+      "visual_observation": "大颗粒与小颗粒相邻，间隙高亮",
+      "anchors": [
+        {
+          "id": "anchor-17",
+          "camera": {
+            "x": 1624,
+            "y": 2164,
+            "width": 48,
+            "height": 48
+          },
+          "sn": 27,
+          "confirmed": false,
+          "baseline_sn": 26
+        },
+        {
+          "id": "anchor-13",
+          "camera": {
+            "x": 1696,
+            "y": 2100,
+            "width": 48,
+            "height": 48
+          },
+          "sn": 22,
+          "confirmed": false,
+          "baseline_sn": 22
+        },
+        {
+          "id": "anchor-1",
+          "camera": {
+            "x": 1552,
+            "y": 1972,
+            "width": 48,
+            "height": 48
+          },
+          "sn": 35,
+          "confirmed": false,
+          "baseline_sn": 35
+        },
+        {
+          "id": "anchor-6",
+          "camera": {
+            "x": 1552,
+            "y": 2036,
+            "width": 48,
+            "height": 48
+          },
+          "sn": 35,
+          "confirmed": false,
+          "baseline_sn": 35
+        }
+      ]
+    },
+    {
+      "view": "20250423_000246_v004",
+      "split": "dev",
+      "roi": "small",
+      "camera": {
+        "x": 1732,
+        "y": 744,
+        "width": 256,
+        "height": 256
+      },
+      "tags": [
+        "small_particle",
+        "local_contrast"
+      ],
+      "failure_evidence": {
+        "F3": [
+          [
+            "anchor-13",
+            3.3280536016257347
+          ]
+        ]
+      },
+      "candidate_status": "automatic unless reviewed",
+      "visual_observation": null,
+      "anchors": [
+        {
+          "id": "anchor-13",
+          "camera": {
+            "x": 1908,
+            "y": 880,
+            "width": 48,
+            "height": 48
+          },
+          "sn": 27,
+          "confirmed": false,
+          "baseline_sn": 27
+        },
+        {
+          "id": "anchor-18",
+          "camera": {
+            "x": 1908,
+            "y": 944,
+            "width": 48,
+            "height": 48
+          },
+          "sn": 35,
+          "confirmed": false,
+          "baseline_sn": 35
+        }
+      ]
+    },
+    {
+      "view": "20250423_000246_v004",
+      "split": "dev",
+      "roi": "quiet",
+      "camera": {
+        "x": 2184,
+        "y": 1492,
+        "width": 256,
+        "height": 256
+      },
+      "tags": [
+        "background_control",
+        "gap",
+        "persistent_near_white"
+      ],
+      "failure_evidence": {
+        "F7": "source near-white support persists across measured focal range"
+      },
+      "candidate_status": "automatic unless reviewed",
+      "visual_observation": null,
+      "anchors": [
+        {
+          "id": "anchor-13",
+          "camera": {
+            "x": 2360,
+            "y": 1628,
+            "width": 48,
+            "height": 48
+          },
+          "sn": 35,
+          "confirmed": false,
+          "baseline_sn": 35
+        }
+      ]
+    },
+    {
+      "view": "20250423_000246_v004",
+      "split": "dev",
+      "roi": "reversal",
+      "camera": {
+        "x": 1380,
+        "y": 1863,
+        "width": 256,
+        "height": 256
+      },
+      "tags": [
+        "low_contrast",
+        "bright_defocus",
+        "contrast_reversal"
+      ],
+      "failure_evidence": {
+        "F1": [
+          [
+            "target",
+            27,
+            36
+          ]
+        ],
+        "F2": [
+          {
+            "probe": "anchor-0",
+            "automatic_sn": 34,
+            "no_context": 34,
+            "fixed_context": 35
+          }
+        ],
+        "F3": [
+          [
+            "target",
+            4.836638383698074
+          ],
+          [
+            "anchor-0",
+            3.843807231329939
+          ]
+        ],
+        "F5": {
+          "luma_span": 146.5897445678711,
+          "automatic_dark_source": 36,
+          "bright_peak": 27
+        }
+      },
+      "candidate_status": "automatic unless reviewed",
+      "visual_observation": null,
+      "anchors": [
+        {
+          "id": "target",
+          "camera": {
+            "x": 1501,
+            "y": 1985,
+            "width": 15,
+            "height": 13
+          },
+          "sn": 36,
+          "confirmed": false,
+          "baseline_sn": 27
+        },
+        {
+          "id": "anchor-0",
+          "camera": {
+            "x": 1480,
+            "y": 1972,
+            "width": 48,
+            "height": 48
+          },
+          "sn": 34,
+          "confirmed": false,
+          "baseline_sn": 35
+        }
+      ]
+    },
+    {
+      "view": "20250423_000246_v008",
+      "split": "dev",
+      "roi": "wall",
+      "camera": {
+        "x": 128,
+        "y": 988,
+        "width": 256,
+        "height": 256
+      },
+      "tags": [
+        "wall_texture",
+        "contour",
+        "inspect_overlap_or_aperture"
+      ],
+      "failure_evidence": {
+        "F3": [
+          [
+            "anchor-16",
+            3.340329046452735
+          ],
+          [
+            "anchor-6",
+            3.2285603650526533
+          ],
+          [
+            "anchor-17",
+            6.862348749380842
+          ]
+        ]
+      },
+      "candidate_status": "automatic unless reviewed",
+      "visual_observation": "相邻凸起、沟谷与位置随 Z 变化的外缘",
+      "anchors": [
+        {
+          "id": "anchor-18",
+          "camera": {
+            "x": 304,
+            "y": 1188,
+            "width": 48,
+            "height": 48
+          },
+          "sn": 14,
+          "confirmed": false,
+          "baseline_sn": 14
+        },
+        {
+          "id": "anchor-16",
+          "camera": {
+            "x": 160,
+            "y": 1188,
+            "width": 48,
+            "height": 48
+          },
+          "sn": 17,
+          "confirmed": false,
+          "baseline_sn": 17
+        },
+        {
+          "id": "anchor-6",
+          "camera": {
+            "x": 160,
+            "y": 1060,
+            "width": 48,
+            "height": 48
+          },
+          "sn": 10,
+          "confirmed": false,
+          "baseline_sn": 10
+        },
+        {
+          "id": "anchor-17",
+          "camera": {
+            "x": 232,
+            "y": 1188,
+            "width": 48,
+            "height": 48
+          },
+          "sn": 12,
+          "confirmed": false,
+          "baseline_sn": 12
+        }
+      ]
+    },
+    {
+      "view": "20250423_000246_v008",
+      "split": "dev",
+      "roi": "small",
+      "camera": {
+        "x": 1108,
+        "y": 308,
+        "width": 256,
+        "height": 256
+      },
+      "tags": [
+        "small_particle",
+        "local_contrast"
+      ],
+      "failure_evidence": {
+        "F2": [
+          {
+            "probe": "anchor-12",
+            "automatic_sn": 25,
+            "no_context": 25,
+            "fixed_context": 27
+          }
+        ],
+        "F3": [
+          [
+            "anchor-16",
+            5.86799246352102
+          ],
+          [
+            "anchor-12",
+            8.902152056993634
+          ]
+        ]
+      },
+      "candidate_status": "automatic unless reviewed",
+      "visual_observation": null,
+      "anchors": [
+        {
+          "id": "anchor-16",
+          "camera": {
+            "x": 1140,
+            "y": 508,
+            "width": 48,
+            "height": 48
+          },
+          "sn": 27,
+          "confirmed": false,
+          "baseline_sn": 27
+        },
+        {
+          "id": "anchor-12",
+          "camera": {
+            "x": 1212,
+            "y": 444,
+            "width": 48,
+            "height": 48
+          },
+          "sn": 25,
+          "confirmed": false,
+          "baseline_sn": 27
+        }
+      ]
+    },
+    {
+      "view": "20250423_000246_v008",
+      "split": "dev",
+      "roi": "quiet",
+      "camera": {
+        "x": 2576,
+        "y": 1264,
+        "width": 256,
+        "height": 256
+      },
+      "tags": [
+        "background_control",
+        "gap",
+        "persistent_near_white"
+      ],
+      "failure_evidence": {
+        "F7": "source near-white support persists across measured focal range"
+      },
+      "candidate_status": "automatic unless reviewed",
+      "visual_observation": null,
+      "anchors": []
+    },
+    {
+      "view": "20250423_000246_v008",
+      "split": "dev",
+      "roi": "rim",
+      "camera": {
+        "x": 246,
+        "y": 965,
+        "width": 256,
+        "height": 256
+      },
+      "tags": [
+        "double_contour",
+        "moving_edge"
+      ],
+      "failure_evidence": {
+        "F3": [
+          [
+            "target",
+            3.6085891111749944
+          ],
+          [
+            "anchor-13",
+            6.989102677888652
+          ]
+        ]
+      },
+      "candidate_status": "automatic unless reviewed",
+      "visual_observation": null,
+      "anchors": [
+        {
+          "id": "target",
+          "camera": {
+            "x": 346,
+            "y": 1068,
+            "width": 54,
+            "height": 48
+          },
+          "sn": 21,
+          "confirmed": false,
+          "baseline_sn": 22
+        },
+        {
+          "id": "anchor-13",
+          "camera": {
+            "x": 304,
+            "y": 1124,
+            "width": 48,
+            "height": 48
+          },
+          "sn": 15,
+          "confirmed": false,
+          "baseline_sn": 15
+        }
+      ]
+    },
+    {
+      "view": "20250423_000907_v004",
+      "split": "dev",
+      "roi": "wall",
+      "camera": {
+        "x": 2908,
+        "y": 1060,
+        "width": 256,
+        "height": 256
+      },
+      "tags": [
+        "wall_texture",
+        "contour",
+        "inspect_overlap_or_aperture"
+      ],
+      "failure_evidence": {
+        "F3": [
+          [
+            "anchor-16",
+            6.433246039901942
+          ],
+          [
+            "anchor-7",
+            3.682744912549495
+          ],
+          [
+            "anchor-8",
+            3.7111487599486246
+          ]
+        ]
+      },
+      "candidate_status": "automatic unless reviewed",
+      "visual_observation": null,
+      "anchors": [
+        {
+          "id": "anchor-13",
+          "camera": {
+            "x": 3084,
+            "y": 1196,
+            "width": 48,
+            "height": 48
+          },
+          "sn": 7,
+          "confirmed": false,
+          "baseline_sn": 7
+        },
+        {
+          "id": "anchor-16",
+          "camera": {
+            "x": 2940,
+            "y": 1260,
+            "width": 48,
+            "height": 48
+          },
+          "sn": 15,
+          "confirmed": false,
+          "baseline_sn": 15
+        },
+        {
+          "id": "anchor-7",
+          "camera": {
+            "x": 3012,
+            "y": 1132,
+            "width": 48,
+            "height": 48
+          },
+          "sn": 9,
+          "confirmed": false,
+          "baseline_sn": 9
+        },
+        {
+          "id": "anchor-8",
+          "camera": {
+            "x": 3084,
+            "y": 1132,
+            "width": 48,
+            "height": 48
+          },
+          "sn": 8,
+          "confirmed": false,
+          "baseline_sn": 8
+        }
+      ]
+    },
+    {
+      "view": "20250423_000907_v004",
+      "split": "dev",
+      "roi": "small",
+      "camera": {
+        "x": 3520,
+        "y": 540,
+        "width": 256,
+        "height": 256
+      },
+      "tags": [
+        "small_particle",
+        "local_contrast"
+      ],
+      "failure_evidence": {},
+      "candidate_status": "automatic unless reviewed",
+      "visual_observation": null,
+      "anchors": [
+        {
+          "id": "anchor-6",
+          "camera": {
+            "x": 3552,
+            "y": 612,
+            "width": 48,
+            "height": 48
+          },
+          "sn": 36,
+          "confirmed": false,
+          "baseline_sn": 36
+        },
+        {
+          "id": "anchor-18",
+          "camera": {
+            "x": 3696,
+            "y": 740,
+            "width": 48,
+            "height": 48
+          },
+          "sn": 34,
+          "confirmed": false,
+          "baseline_sn": 35
+        }
+      ]
+    },
+    {
+      "view": "20250423_000907_v004",
+      "split": "dev",
+      "roi": "quiet",
+      "camera": {
+        "x": 3740,
+        "y": 2692,
+        "width": 256,
+        "height": 256
+      },
+      "tags": [
+        "background_control",
+        "gap"
+      ],
+      "failure_evidence": {
+        "F3": [
+          [
+            "anchor-6",
+            3.2562791568060665
+          ]
+        ]
+      },
+      "candidate_status": "automatic unless reviewed",
+      "visual_observation": null,
+      "anchors": [
+        {
+          "id": "anchor-6",
+          "camera": {
+            "x": 3772,
+            "y": 2764,
+            "width": 48,
+            "height": 48
+          },
+          "sn": 36,
+          "confirmed": false,
+          "baseline_sn": 35
+        }
+      ]
+    },
+    {
+      "view": "20250423_000907_v009",
+      "split": "dev",
+      "roi": "wall",
+      "camera": {
+        "x": 3052,
+        "y": 1440,
+        "width": 256,
+        "height": 256
+      },
+      "tags": [
+        "wall_texture",
+        "contour",
+        "inspect_overlap_or_aperture"
+      ],
+      "failure_evidence": {
+        "F3": [
+          [
+            "anchor-6",
+            3.1160273375882674
+          ],
+          [
+            "anchor-2",
+            3.7879526607271123
+          ],
+          [
+            "anchor-7",
+            3.533265161763501
+          ]
+        ]
+      },
+      "candidate_status": "automatic unless reviewed",
+      "visual_observation": "颗粒相接处及暗间隙",
+      "anchors": [
+        {
+          "id": "anchor-3",
+          "camera": {
+            "x": 3228,
+            "y": 1448,
+            "width": 48,
+            "height": 48
+          },
+          "sn": 9,
+          "confirmed": false,
+          "baseline_sn": 10
+        },
+        {
+          "id": "anchor-6",
+          "camera": {
+            "x": 3084,
+            "y": 1512,
+            "width": 48,
+            "height": 48
+          },
+          "sn": 16,
+          "confirmed": false,
+          "baseline_sn": 17
+        },
+        {
+          "id": "anchor-2",
+          "camera": {
+            "x": 3156,
+            "y": 1448,
+            "width": 48,
+            "height": 48
+          },
+          "sn": 12,
+          "confirmed": false,
+          "baseline_sn": 12
+        },
+        {
+          "id": "anchor-7",
+          "camera": {
+            "x": 3156,
+            "y": 1512,
+            "width": 48,
+            "height": 48
+          },
+          "sn": 12,
+          "confirmed": false,
+          "baseline_sn": 12
+        }
+      ]
+    },
+    {
+      "view": "20250423_000907_v009",
+      "split": "dev",
+      "roi": "small",
+      "camera": {
+        "x": 848,
+        "y": 1916,
+        "width": 256,
+        "height": 256
+      },
+      "tags": [
+        "small_particle",
+        "local_contrast"
+      ],
+      "failure_evidence": {},
+      "candidate_status": "automatic unless reviewed",
+      "visual_observation": null,
+      "anchors": [
+        {
+          "id": "anchor-8",
+          "camera": {
+            "x": 1024,
+            "y": 1988,
+            "width": 48,
+            "height": 48
+          },
+          "sn": 33,
+          "confirmed": false,
+          "baseline_sn": 33
+        }
+      ]
+    },
+    {
+      "view": "20250423_000907_v009",
+      "split": "dev",
+      "roi": "quiet",
+      "camera": {
+        "x": 3740,
+        "y": 2580,
+        "width": 256,
+        "height": 256
+      },
+      "tags": [
+        "background_control",
+        "gap"
+      ],
+      "failure_evidence": {
+        "F2": [
+          {
+            "probe": "anchor-11",
+            "automatic_sn": 32,
+            "no_context": 32,
+            "fixed_context": 33
+          }
+        ],
+        "F3": [
+          [
+            "anchor-11",
+            4.419664530428995
+          ]
+        ]
+      },
+      "candidate_status": "automatic unless reviewed",
+      "visual_observation": null,
+      "anchors": [
+        {
+          "id": "anchor-11",
+          "camera": {
+            "x": 3772,
+            "y": 2716,
+            "width": 48,
+            "height": 48
+          },
+          "sn": 32,
+          "confirmed": false,
+          "baseline_sn": 32
+        }
+      ]
+    },
+    {
+      "view": "20250423_000907_v015",
+      "split": "dev",
+      "roi": "wall",
+      "camera": {
+        "x": 1968,
+        "y": 312,
+        "width": 256,
+        "height": 256
+      },
+      "tags": [
+        "wall_texture",
+        "contour",
+        "inspect_overlap_or_aperture"
+      ],
+      "failure_evidence": {
+        "F3": [
+          [
+            "anchor-17",
+            4.623476255647869
+          ]
+        ]
+      },
+      "candidate_status": "automatic unless reviewed",
+      "visual_observation": "可见孔沟候选和亮环，未判定具体花粉形态",
+      "anchors": [
+        {
+          "id": "anchor-3",
+          "camera": {
+            "x": 2144,
+            "y": 320,
+            "width": 48,
+            "height": 48
+          },
+          "sn": 14,
+          "confirmed": false,
+          "baseline_sn": 14
+        },
+        {
+          "id": "anchor-7",
+          "camera": {
+            "x": 2072,
+            "y": 384,
+            "width": 48,
+            "height": 48
+          },
+          "sn": 16,
+          "confirmed": false,
+          "baseline_sn": 16
+        },
+        {
+          "id": "anchor-17",
+          "camera": {
+            "x": 2072,
+            "y": 512,
+            "width": 48,
+            "height": 48
+          },
+          "sn": 23,
+          "confirmed": false,
+          "baseline_sn": 23
+        },
+        {
+          "id": "anchor-18",
+          "camera": {
+            "x": 2144,
+            "y": 512,
+            "width": 48,
+            "height": 48
+          },
+          "sn": 23,
+          "confirmed": false,
+          "baseline_sn": 23
+        }
+      ]
+    },
+    {
+      "view": "20250423_000907_v015",
+      "split": "dev",
+      "roi": "small",
+      "camera": {
+        "x": 2632,
+        "y": 1396,
+        "width": 256,
+        "height": 256
+      },
+      "tags": [
+        "small_particle",
+        "local_contrast"
+      ],
+      "failure_evidence": {},
+      "candidate_status": "automatic unless reviewed",
+      "visual_observation": null,
+      "anchors": [
+        {
+          "id": "anchor-3",
+          "camera": {
+            "x": 2808,
+            "y": 1404,
+            "width": 48,
+            "height": 48
+          },
+          "sn": 25,
+          "confirmed": false,
+          "baseline_sn": 25
+        },
+        {
+          "id": "anchor-17",
+          "camera": {
+            "x": 2736,
+            "y": 1596,
+            "width": 48,
+            "height": 48
+          },
+          "sn": 34,
+          "confirmed": false,
+          "baseline_sn": 34
+        }
+      ]
+    },
+    {
+      "view": "20250423_000907_v015",
+      "split": "dev",
+      "roi": "quiet",
+      "camera": {
+        "x": 3740,
+        "y": 2412,
+        "width": 256,
+        "height": 256
+      },
+      "tags": [
+        "background_control",
+        "gap"
+      ],
+      "failure_evidence": {},
+      "candidate_status": "automatic unless reviewed",
+      "visual_observation": null,
+      "anchors": [
+        {
+          "id": "anchor-16",
+          "camera": {
+            "x": 3772,
+            "y": 2612,
+            "width": 48,
+            "height": 48
+          },
+          "sn": 34,
+          "confirmed": false,
+          "baseline_sn": 34
+        }
+      ]
+    },
+    {
+      "view": "20250423_004157_v005",
+      "split": "holdout",
+      "roi": "wall",
+      "camera": {
+        "x": 2908,
+        "y": 104,
+        "width": 256,
+        "height": 256
+      },
+      "tags": [
+        "wall_texture",
+        "contour",
+        "inspect_overlap_or_aperture"
+      ],
+      "failure_evidence": {
+        "F3": [
+          [
+            "anchor-17",
+            8.155317905356553
+          ],
+          [
+            "anchor-8",
+            4.305212830364666
+          ]
+        ]
+      },
+      "candidate_status": "automatic unless reviewed",
+      "visual_observation": null,
+      "anchors": [
+        {
+          "id": "anchor-1",
+          "camera": {
+            "x": 2940,
+            "y": 112,
+            "width": 48,
+            "height": 48
+          },
+          "sn": 5,
+          "confirmed": false,
+          "baseline_sn": 5
+        },
+        {
+          "id": "anchor-3",
+          "camera": {
+            "x": 3084,
+            "y": 112,
+            "width": 48,
+            "height": 48
+          },
+          "sn": 2,
+          "confirmed": false,
+          "baseline_sn": 3
+        },
+        {
+          "id": "anchor-17",
+          "camera": {
+            "x": 3012,
+            "y": 304,
+            "width": 48,
+            "height": 48
+          },
+          "sn": 13,
+          "confirmed": false,
+          "baseline_sn": 13
+        },
+        {
+          "id": "anchor-8",
+          "camera": {
+            "x": 3084,
+            "y": 176,
+            "width": 48,
+            "height": 48
+          },
+          "sn": 3,
+          "confirmed": false,
+          "baseline_sn": 3
+        }
+      ]
+    },
+    {
+      "view": "20250423_004157_v005",
+      "split": "holdout",
+      "roi": "small",
+      "camera": {
+        "x": 3280,
+        "y": 2096,
+        "width": 256,
+        "height": 256
+      },
+      "tags": [
+        "small_particle",
+        "local_contrast"
+      ],
+      "failure_evidence": {},
+      "candidate_status": "automatic unless reviewed",
+      "visual_observation": null,
+      "anchors": [
+        {
+          "id": "anchor-13",
+          "camera": {
+            "x": 3456,
+            "y": 2232,
+            "width": 48,
+            "height": 48
+          },
+          "sn": 33,
+          "confirmed": false,
+          "baseline_sn": 33
+        }
+      ]
+    },
+    {
+      "view": "20250423_004157_v005",
+      "split": "holdout",
+      "roi": "quiet",
+      "camera": {
+        "x": 96,
+        "y": 2692,
+        "width": 256,
+        "height": 256
+      },
+      "tags": [
+        "background_control",
+        "gap"
+      ],
+      "failure_evidence": {},
+      "candidate_status": "automatic unless reviewed",
+      "visual_observation": null,
+      "anchors": [
+        {
+          "id": "anchor-8",
+          "camera": {
+            "x": 272,
+            "y": 2764,
+            "width": 48,
+            "height": 48
+          },
+          "sn": 33,
+          "confirmed": false,
+          "baseline_sn": 34
+        }
+      ]
+    },
+    {
+      "view": "20250423_004157_v005",
+      "split": "holdout",
+      "roi": "pale",
+      "camera": {
+        "x": 2908,
+        "y": 104,
+        "width": 256,
+        "height": 256
+      },
+      "tags": [
+        "pale_particle",
+        "low_contrast"
+      ],
+      "failure_evidence": {
+        "F3": [
+          [
+            "anchor-17",
+            8.155317905356553
+          ],
+          [
+            "anchor-8",
+            4.305212830364666
+          ]
+        ]
+      },
+      "candidate_status": "automatic unless reviewed",
+      "visual_observation": "相邻浅色颗粒与局部低对比边界",
+      "anchors": [
+        {
+          "id": "anchor-1",
+          "camera": {
+            "x": 2940,
+            "y": 112,
+            "width": 48,
+            "height": 48
+          },
+          "sn": 5,
+          "confirmed": false,
+          "baseline_sn": 5
+        },
+        {
+          "id": "anchor-3",
+          "camera": {
+            "x": 3084,
+            "y": 112,
+            "width": 48,
+            "height": 48
+          },
+          "sn": 2,
+          "confirmed": false,
+          "baseline_sn": 3
+        },
+        {
+          "id": "anchor-17",
+          "camera": {
+            "x": 3012,
+            "y": 304,
+            "width": 48,
+            "height": 48
+          },
+          "sn": 13,
+          "confirmed": false,
+          "baseline_sn": 13
+        },
+        {
+          "id": "anchor-8",
+          "camera": {
+            "x": 3084,
+            "y": 176,
+            "width": 48,
+            "height": 48
+          },
+          "sn": 3,
+          "confirmed": false,
+          "baseline_sn": 3
+        }
+      ]
+    },
+    {
+      "view": "20250423_004157_v014",
+      "split": "holdout",
+      "roi": "wall",
+      "camera": {
+        "x": 2540,
+        "y": 2268,
+        "width": 256,
+        "height": 256
+      },
+      "tags": [
+        "wall_texture",
+        "contour",
+        "inspect_overlap_or_aperture"
+      ],
+      "failure_evidence": {
+        "F3": [
+          [
+            "anchor-11",
+            4.322024708537721
+          ],
+          [
+            "anchor-16",
+            4.109997407245368
+          ]
+        ]
+      },
+      "candidate_status": "automatic unless reviewed",
+      "visual_observation": "两枚暗色颗粒和局部壁纹",
+      "anchors": [
+        {
+          "id": "anchor-2",
+          "camera": {
+            "x": 2644,
+            "y": 2276,
+            "width": 48,
+            "height": 48
+          },
+          "sn": 33,
+          "confirmed": false,
+          "baseline_sn": 33
+        },
+        {
+          "id": "anchor-11",
+          "camera": {
+            "x": 2572,
+            "y": 2404,
+            "width": 48,
+            "height": 48
+          },
+          "sn": 20,
+          "confirmed": false,
+          "baseline_sn": 22
+        },
+        {
+          "id": "anchor-16",
+          "camera": {
+            "x": 2572,
+            "y": 2468,
+            "width": 48,
+            "height": 48
+          },
+          "sn": 22,
+          "confirmed": false,
+          "baseline_sn": 22
+        },
+        {
+          "id": "anchor-6",
+          "camera": {
+            "x": 2572,
+            "y": 2340,
+            "width": 48,
+            "height": 48
+          },
+          "sn": 21,
+          "confirmed": false,
+          "baseline_sn": 21
+        }
+      ]
+    },
+    {
+      "view": "20250423_004157_v014",
+      "split": "holdout",
+      "roi": "small",
+      "camera": {
+        "x": 2824,
+        "y": 240,
+        "width": 256,
+        "height": 256
+      },
+      "tags": [
+        "small_particle",
+        "local_contrast"
+      ],
+      "failure_evidence": {},
+      "candidate_status": "automatic unless reviewed",
+      "visual_observation": null,
+      "anchors": [
+        {
+          "id": "anchor-7",
+          "camera": {
+            "x": 2928,
+            "y": 312,
+            "width": 48,
+            "height": 48
+          },
+          "sn": 33,
+          "confirmed": false,
+          "baseline_sn": 33
+        },
+        {
+          "id": "anchor-17",
+          "camera": {
+            "x": 2928,
+            "y": 440,
+            "width": 48,
+            "height": 48
+          },
+          "sn": 21,
+          "confirmed": false,
+          "baseline_sn": 21
+        }
+      ]
+    },
+    {
+      "view": "20250423_004157_v014",
+      "split": "holdout",
+      "roi": "quiet",
+      "camera": {
+        "x": 96,
+        "y": 2692,
+        "width": 256,
+        "height": 256
+      },
+      "tags": [
+        "background_control",
+        "gap"
+      ],
+      "failure_evidence": {},
+      "candidate_status": "automatic unless reviewed",
+      "visual_observation": null,
+      "anchors": [
+        {
+          "id": "anchor-7",
+          "camera": {
+            "x": 200,
+            "y": 2764,
+            "width": 48,
+            "height": 48
+          },
+          "sn": 33,
+          "confirmed": false,
+          "baseline_sn": 33
+        }
+      ]
+    },
+    {
+      "view": "20250423_004157_v014",
+      "split": "holdout",
+      "roi": "dark",
+      "camera": {
+        "x": 2824,
+        "y": 240,
+        "width": 256,
+        "height": 256
+      },
+      "tags": [
+        "dark_particle",
+        "fine_texture"
+      ],
+      "failure_evidence": {},
+      "candidate_status": "automatic unless reviewed",
+      "visual_observation": null,
+      "anchors": [
+        {
+          "id": "anchor-7",
+          "camera": {
+            "x": 2928,
+            "y": 312,
+            "width": 48,
+            "height": 48
+          },
+          "sn": 33,
+          "confirmed": false,
+          "baseline_sn": 33
+        },
+        {
+          "id": "anchor-17",
+          "camera": {
+            "x": 2928,
+            "y": 440,
+            "width": 48,
+            "height": 48
+          },
+          "sn": 21,
+          "confirmed": false,
+          "baseline_sn": 21
+        }
+      ]
+    }
+  ],
+  "supplemental_endpoint_risk": [
+    {
+      "view": "20250423_004157_v008",
+      "roi": "wall",
+      "png": "20250423_004157_v008-wall-endpoint-2.png",
+      "anchor": {
+        "index": 2,
+        "centre": [
+          192,
+          48
+        ],
+        "plane": 0,
+        "contrast": 47.48558502197264,
+        "peak": 2.246086359024048,
+        "remote_peak": 0.9414240717887878,
+        "at_endpoint": true,
+        "z": -40
+      },
+      "camera_centre": [
+        552,
+        1388
+      ],
+      "source_sha256": "ed71306a7fad239fe5d36fc93435fcba0ff64ef3d7b69cf906e1eeb2a6e699df",
+      "candidate_status": "automatic endpoint",
+      "curve": [
+        {
+          "sn": 1,
+          "z": -40,
+          "score": 2.246086359024048
+        },
+        {
+          "sn": 2,
+          "z": -38,
+          "score": 1.937163233757019
+        },
+        {
+          "sn": 3,
+          "z": -36,
+          "score": 1.3962969779968262
+        },
+        {
+          "sn": 4,
+          "z": -34,
+          "score": 0.8553085327148438
+        },
+        {
+          "sn": 5,
+          "z": -32,
+          "score": 0.6342012882232666
+        },
+        {
+          "sn": 6,
+          "z": -30,
+          "score": 0.5327048301696777
+        },
+        {
+          "sn": 7,
+          "z": -28,
+          "score": 0.4420796036720276
+        },
+        {
+          "sn": 8,
+          "z": -26,
+          "score": 0.4111744463443756
+        },
+        {
+          "sn": 9,
+          "z": -24,
+          "score": 0.39496132731437683
+        },
+        {
+          "sn": 10,
+          "z": -22,
+          "score": 0.3732234537601471
+        },
+        {
+          "sn": 11,
+          "z": -20,
+          "score": 0.4688778519630432
+        },
+        {
+          "sn": 12,
+          "z": -18,
+          "score": 0.5269647240638733
+        },
+        {
+          "sn": 13,
+          "z": -16,
+          "score": 0.6683073043823242
+        },
+        {
+          "sn": 14,
+          "z": -14,
+          "score": 0.9001187086105347
+        },
+        {
+          "sn": 15,
+          "z": -12,
+          "score": 0.9248040318489075
+        },
+        {
+          "sn": 16,
+          "z": -10,
+          "score": 0.8699941039085388
+        },
+        {
+          "sn": 17,
+          "z": -8,
+          "score": 0.9034468531608582
+        },
+        {
+          "sn": 18,
+          "z": -6,
+          "score": 0.8900269269943237
+        },
+        {
+          "sn": 19,
+          "z": -4,
+          "score": 0.9175635576248169
+        },
+        {
+          "sn": 20,
+          "z": -2,
+          "score": 0.9414240717887878
+        },
+        {
+          "sn": 21,
+          "z": 0,
+          "score": 0.7202610373497009
+        },
+        {
+          "sn": 22,
+          "z": 2,
+          "score": 0.7636373043060303
+        },
+        {
+          "sn": 23,
+          "z": 4,
+          "score": 0.7158517837524414
+        },
+        {
+          "sn": 24,
+          "z": 6,
+          "score": 0.7999394536018372
+        },
+        {
+          "sn": 25,
+          "z": 8,
+          "score": 0.7534833550453186
+        },
+        {
+          "sn": 26,
+          "z": 10,
+          "score": 0.7662044167518616
+        },
+        {
+          "sn": 27,
+          "z": 12,
+          "score": 0.7625577449798584
+        },
+        {
+          "sn": 28,
+          "z": 14,
+          "score": 0.6718207597732544
+        },
+        {
+          "sn": 29,
+          "z": 16,
+          "score": 0.7141385078430176
+        },
+        {
+          "sn": 30,
+          "z": 18,
+          "score": 0.745657742023468
+        },
+        {
+          "sn": 31,
+          "z": 20,
+          "score": 0.6728028059005737
+        },
+        {
+          "sn": 32,
+          "z": 22,
+          "score": 0.6640379428863525
+        },
+        {
+          "sn": 33,
+          "z": 24,
+          "score": 0.6318479180335999
+        },
+        {
+          "sn": 34,
+          "z": 26,
+          "score": 0.7013677358627319
+        },
+        {
+          "sn": 35,
+          "z": 28,
+          "score": 0.7458760738372803
+        },
+        {
+          "sn": 36,
+          "z": 30,
+          "score": 0.6619624495506287
+        },
+        {
+          "sn": 37,
+          "z": 32,
+          "score": 0.6900540590286255
+        },
+        {
+          "sn": 38,
+          "z": 34,
+          "score": 0.6832814812660217
+        },
+        {
+          "sn": 39,
+          "z": 36,
+          "score": 0.7045676112174988
+        },
+        {
+          "sn": 40,
+          "z": 38,
+          "score": 0.6884125471115112
+        },
+        {
+          "sn": 41,
+          "z": 40,
+          "score": 0.6107189655303955
+        },
+        {
+          "sn": 42,
+          "z": 42,
+          "score": 0.6718072891235352
+        },
+        {
+          "sn": 43,
+          "z": 44,
+          "score": 0.5839453935623169
+        },
+        {
+          "sn": 44,
+          "z": 46,
+          "score": 0.6537752747535706
+        },
+        {
+          "sn": 45,
+          "z": 48,
+          "score": 0.6200399398803711
+        },
+        {
+          "sn": 46,
+          "z": 50,
+          "score": 0.6649230122566223
+        },
+        {
+          "sn": 47,
+          "z": 52,
+          "score": 0.5889556407928467
+        },
+        {
+          "sn": 48,
+          "z": 54,
+          "score": 0.5818798542022705
+        },
+        {
+          "sn": 49,
+          "z": 56,
+          "score": 0.5494667887687683
+        },
+        {
+          "sn": 50,
+          "z": 58,
+          "score": 0.5925175547599792
+        }
+      ]
+    }
+  ]
+}

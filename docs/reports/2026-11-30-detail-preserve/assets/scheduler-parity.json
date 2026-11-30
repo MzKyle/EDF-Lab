@@ -1,0 +1,79 @@
+{
+  "view": "20250423_000246_v004",
+  "size": [
+    4096,
+    3000
+  ],
+  "planes": 50,
+  "serial_seconds": 560.3590000001714,
+  "parallel_seconds": 182.1720000000205,
+  "serial_peak_rss_mib": 2936.89453125,
+  "parallel_peak_rss_mib": 4905.3203125,
+  "all_png_sha256_identical": true,
+  "png": {
+    "fused.png": {
+      "sha256": "b9589e1b7f88e38e32fce820ebd95f2ba2923dd005c402c9659484062735e307",
+      "identical": true
+    },
+    "depth.png": {
+      "sha256": "f4c1fb5c1422c51c0a3fe370156d730c5ead525b56242a0e08c4bcc621bf0efc",
+      "identical": true
+    },
+    "depth-index.png": {
+      "sha256": "54b3817030405b608f86a3b46db1e9fe07ba0713a5ffb28ff106686a73b88b93",
+      "identical": true
+    },
+    "confidence.png": {
+      "sha256": "5e21cc7f9523273ba5c04a3aea16a85dd27acf3700f92fd5323ef429107e8609",
+      "identical": true
+    },
+    "focus-index.png": {
+      "sha256": "54b3817030405b608f86a3b46db1e9fe07ba0713a5ffb28ff106686a73b88b93",
+      "identical": true
+    },
+    "focus-confidence.png": {
+      "sha256": "5e21cc7f9523273ba5c04a3aea16a85dd27acf3700f92fd5323ef429107e8609",
+      "identical": true
+    },
+    "focus-peak-width.png": {
+      "sha256": "90917d59bc806f3c71e132ca9c1b211cf8236c6f3ad3ee2017228c0b87c7e539",
+      "identical": true
+    },
+    "competing-peak.png": {
+      "sha256": "d437da71047fc373ffa1b7796d88d9a23b86327dba3dab981e177aa727db95c8",
+      "identical": true
+    },
+    "focus-entropy.png": {
+      "sha256": "0079abd68c9943afc8e87ef4ce2ced62541c9afabee395034c4c98f7cffc2f2c",
+      "identical": true
+    },
+    "effective-layer-count.png": {
+      "sha256": "38580917d6268ee841365f541d451c0673bafbc51eff639cf7476054b73e292e",
+      "identical": true
+    },
+    "high-frequency-layer.png": {
+      "sha256": "77bf9fbc31e5b5d60a5a6a1df991da02f9b026638ae6664130b876e0f931e501",
+      "identical": true
+    },
+    "mid-frequency-layer.png": {
+      "sha256": "f603fc21b48068de252e298510d33f4dab48b17e79df251c1001027845e3a87b",
+      "identical": true
+    },
+    "low-frequency-layer.png": {
+      "sha256": "d52553d0f7dd92bfa18cd7e8cba384797dc2fe10043869ee209250fb55c6dbf2",
+      "identical": true
+    },
+    "halo-risk.png": {
+      "sha256": "2dd708b1d18a5b65166cc3d48d5c8ada8eb06fe2b30241ec4bd287758002bc3e",
+      "identical": true
+    },
+    "saturation-risk.png": {
+      "sha256": "ade951efc24ed4836d7a7ba062f4a8a9d6b47ba65de1fed454ae9e0e56ee5e82",
+      "identical": true
+    },
+    "valid-region.png": {
+      "sha256": "2e2b32a6611f1740e72d6552dbd7ab366e3959730009d7bd1ccf5ef8df4b286e",
+      "identical": true
+    }
+  }
+}

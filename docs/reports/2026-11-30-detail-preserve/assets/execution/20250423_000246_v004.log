@@ -1,0 +1,150 @@
+PollenEDF · CPU · OpenCV 4.14.0 · 4 OpenCV threads
+decode 2/50
+decode 3/50
+decode 4/50
+decode 5/50
+decode 6/50
+decode 7/50
+decode 8/50
+decode 9/50
+decode 10/50
+decode 11/50
+decode 12/50
+decode 13/50
+decode 14/50
+decode 15/50
+decode 16/50
+decode 17/50
+decode 18/50
+decode 19/50
+decode 20/50
+decode 21/50
+decode 22/50
+decode 23/50
+decode 24/50
+decode 25/50
+decode 26/50
+decode 27/50
+decode 28/50
+decode 29/50
+decode 30/50
+decode 31/50
+decode 32/50
+decode 33/50
+decode 34/50
+decode 35/50
+decode 36/50
+decode 37/50
+decode 38/50
+decode 39/50
+decode 40/50
+decode 41/50
+decode 42/50
+decode 43/50
+decode 44/50
+decode 45/50
+decode 46/50
+decode 47/50
+decode 48/50
+decode 49/50
+decode 50/50
+score 1/50
+score 2/50
+score 3/50
+score 4/50
+score 5/50
+score 6/50
+score 7/50
+score 8/50
+score 9/50
+score 10/50
+score 11/50
+score 12/50
+score 13/50
+score 14/50
+score 15/50
+score 16/50
+score 17/50
+score 18/50
+score 19/50
+score 20/50
+score 21/50
+score 22/50
+score 23/50
+score 24/50
+score 25/50
+score 26/50
+score 27/50
+score 28/50
+score 29/50
+score 30/50
+score 31/50
+score 32/50
+score 33/50
+score 34/50
+score 35/50
+score 36/50
+score 37/50
+score 38/50
+score 39/50
+score 40/50
+score 41/50
+score 42/50
+score 43/50
+score 44/50
+score 45/50
+score 46/50
+score 47/50
+score 48/50
+score 49/50
+score 50/50
+select focus
+native tile x=0 y=0 (512x512)
+native tile x=512 y=0 (512x512)
+native tile x=1024 y=0 (512x512)
+native tile x=1536 y=0 (512x512)
+native tile x=2048 y=0 (512x512)
+native tile x=2560 y=0 (512x512)
+native tile x=3072 y=0 (512x512)
+native tile x=3584 y=0 (512x512)
+native tile x=0 y=512 (512x512)
+native tile x=512 y=512 (512x512)
+native tile x=1024 y=512 (512x512)
+native tile x=1536 y=512 (512x512)
+native tile x=2048 y=512 (512x512)
+native tile x=2560 y=512 (512x512)
+native tile x=3072 y=512 (512x512)
+native tile x=3584 y=512 (512x512)
+native tile x=0 y=1024 (512x512)
+native tile x=512 y=1024 (512x512)
+native tile x=1024 y=1024 (512x512)
+native tile x=1536 y=1024 (512x512)
+native tile x=2048 y=1024 (512x512)
+native tile x=2560 y=1024 (512x512)
+native tile x=3072 y=1024 (512x512)
+native tile x=3584 y=1024 (512x512)
+native tile x=0 y=1536 (512x512)
+native tile x=512 y=1536 (512x512)
+native tile x=1024 y=1536 (512x512)
+native tile x=1536 y=1536 (512x512)
+native tile x=2048 y=1536 (512x512)
+native tile x=2560 y=1536 (512x512)
+native tile x=3072 y=1536 (512x512)
+native tile x=3584 y=1536 (512x512)
+native tile x=0 y=2048 (512x512)
+native tile x=512 y=2048 (512x512)
+native tile x=1024 y=2048 (512x512)
+native tile x=1536 y=2048 (512x512)
+native tile x=2048 y=2048 (512x512)
+native tile x=2560 y=2048 (512x512)
+native tile x=3072 y=2048 (512x512)
+native tile x=3584 y=2048 (512x512)
+native tile x=0 y=2560 (512x440)
+native tile x=512 y=2560 (512x440)
+native tile x=1024 y=2560 (512x440)
+native tile x=1536 y=2560 (512x440)
+native tile x=2048 y=2560 (512x440)
+native tile x=2560 y=2560 (512x440)
+native tile x=3072 y=2560 (512x440)
+native tile x=3584 y=2560 (512x440)
+saved fused.png, depth.png, depth-index.png, confidence.png, focus-index.png, focus-confidence.png, focus-peak-width.png, competing-peak.png, focus-entropy.png, effective-layer-count.png, high-frequency-layer.png, mid-frequency-layer.png, low-frequency-layer.png, halo-risk.png, saturation-risk.png, valid-region.png, stages.json

@@ -1,0 +1,64 @@
+{
+  "view": "20250423_000246_v008",
+  "camera": {
+    "x": 20,
+    "y": 793,
+    "width": 1112,
+    "height": 784
+  },
+  "frames": 29,
+  "untiled_assembly_seconds": 10.508113699965179,
+  "comparison": {
+    "256": {
+      "tile_size": 256,
+      "halo_px": 88,
+      "grid_px": 8,
+      "tiles": 20,
+      "tile_read_seconds": 6.890064105391502e-05,
+      "tile_bytes_read": 195910080,
+      "score_scale": 1,
+      "brightfield_prior_score_scale": 2,
+      "compute_seconds": 22.72327210009098,
+      "difference_max_lsb": 0,
+      "different_pixels": 0,
+      "different_gt1": 0,
+      "seam_rms_lsb": 0.0,
+      "interior_rms_lsb": 0.0,
+      "focus_index_difference_pixels": 0
+    },
+    "512": {
+      "tile_size": 512,
+      "halo_px": 88,
+      "grid_px": 8,
+      "tiles": 6,
+      "tile_read_seconds": 2.0300038158893585e-05,
+      "tile_bytes_read": 122273280,
+      "score_scale": 1,
+      "brightfield_prior_score_scale": 2,
+      "compute_seconds": 17.545634899986908,
+      "difference_max_lsb": 0,
+      "different_pixels": 0,
+      "different_gt1": 0,
+      "seam_rms_lsb": 0.0,
+      "interior_rms_lsb": 0.0,
+      "focus_index_difference_pixels": 0
+    },
+    "1024": {
+      "tile_size": 1024,
+      "halo_px": 88,
+      "grid_px": 8,
+      "tiles": 2,
+      "tile_read_seconds": 7.200054824352264e-06,
+      "tile_bytes_read": 87851904,
+      "score_scale": 1,
+      "brightfield_prior_score_scale": 2,
+      "compute_seconds": 14.905691400170326,
+      "difference_max_lsb": 0,
+      "different_pixels": 0,
+      "different_gt1": 0,
+      "seam_rms_lsb": 0.0,
+      "interior_rms_lsb": 0.0,
+      "focus_index_difference_pixels": 0
+    }
+  }
+}

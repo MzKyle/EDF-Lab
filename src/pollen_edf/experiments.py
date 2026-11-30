@@ -39,6 +39,8 @@ POLLEN_PRESETS = {
     "PollenEDF-Brightfield": {"brightfield": True, "background": False, "defects": False},
     "PollenEDF-Brightfield-Context": {"brightfield": True, "background": False, "defects": False,
                                     "focus_context_px": 24, "pyramid_levels": 3},
+    "PollenEDF-DetailPreserve": {"detail": yaml.safe_load((RESOURCES / "detail_preserve.yaml").read_text(encoding="utf-8")),
+                                 "threads": 4, "intermediate": True},
 }
 
 

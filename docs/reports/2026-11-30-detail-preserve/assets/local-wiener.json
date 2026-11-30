@@ -1,0 +1,88 @@
+{
+  "view": "20250423_000246_v008",
+  "split": "dev",
+  "sha256": "e9d620736c9fc52e0b216939d25baea294a4ea8990107372231fd27901de717a",
+  "stages": {
+    "tile_size": 512,
+    "halo_px": 88,
+    "grid_px": 8,
+    "tile_workers": 4,
+    "tiles": 48,
+    "tile_read_seconds": 0.6372971010860056,
+    "tile_bytes_read": 1798519680,
+    "score_scale": 1,
+    "brightfield_prior_score_scale": 2,
+    "compute_seconds": 150.60453410004266
+  },
+  "actual_work": {
+    "frames": 29,
+    "solved_pixel_visits": 576044431,
+    "active_pixel_visits": 2657817,
+    "candidate_tiles": 1392,
+    "restore_seconds": 205.02635529753752,
+    "unmasked_full_plane_pixels": 356352000,
+    "decode_stage_seconds": 1.2765424998942763,
+    "temporary_bytes": 1069056128,
+    "seam_delta_mean_lsb": 0.0418503948354372,
+    "interior_delta_mean_lsb": 0.054252325648004196
+  },
+  "wiener": {
+    "sigma_px": 1.2,
+    "regularization": 0.035
+  },
+  "process": {
+    "status": "success",
+    "elapsed_s": 166.18799999984913,
+    "peak_rss_bytes": 3246292992
+  },
+  "roi_comparison": {
+    "wall": {
+      "D04": {
+        "aligned": 0.9542732869290103,
+        "transfer_error": 0.11519932644806058,
+        "quiet_rms": 0.8595000505447388
+      },
+      "D06": {
+        "aligned": 0.9532671847692868,
+        "transfer_error": 0.10208347489621378,
+        "quiet_rms": 0.8761371374130249
+      }
+    },
+    "small": {
+      "D04": {
+        "aligned": 0.5313120567869876,
+        "transfer_error": 0.5793703134776729,
+        "quiet_rms": 0.6472764015197754
+      },
+      "D06": {
+        "aligned": 0.5311684510297984,
+        "transfer_error": 0.5777490409103223,
+        "quiet_rms": 0.6513931155204773
+      }
+    },
+    "quiet": {
+      "D04": {
+        "aligned": null,
+        "transfer_error": null,
+        "quiet_rms": null
+      },
+      "D06": {
+        "aligned": null,
+        "transfer_error": null,
+        "quiet_rms": null
+      }
+    },
+    "rim": {
+      "D04": {
+        "aligned": 0.8241183889497438,
+        "transfer_error": 0.1629914178025284,
+        "quiet_rms": 0.6310542225837708
+      },
+      "D06": {
+        "aligned": 0.8200722448211668,
+        "transfer_error": 0.13318726108404877,
+        "quiet_rms": 0.6372564435005188
+      }
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "tuned_by_grid": {
+    "R01": "R01",
+    "R02": "R02-sml-1",
+    "R03": "R03-sml-1"
+  },
+  "resolution": "R03-sml-1",
+  "context_variant": "C00",
+  "provenance": "development probes only",
+  "params": {
+    "sampling": 1,
+    "operator": "sml",
+    "scale": 1.0,
+    "context": "none",
+    "context_sigma": 8,
+    "context_weight": 0
+  },
+  "script_sha256": "e1064c5734db17494c30c507f77350f7bc48213aec8988294497a5796e1c3d03",
+  "operator_sha256": "74dd37a6e62ef8b74a82d3dca7a8df4a66494dae7b6b531944d6b92afba84258"
+}

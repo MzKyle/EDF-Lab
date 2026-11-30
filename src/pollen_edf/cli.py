@@ -57,6 +57,7 @@ def _add_fusion(parser: argparse.ArgumentParser, batch: bool) -> None:
     pollen.add_argument("--scorer", choices=("sml", "tenengrad", "multiscale"))
     pollen.add_argument("--score-scale", type=int, help="清晰度图相对原始像素的最小降采样倍数")
     pollen.add_argument("--pyramid-levels", type=int, help="拉普拉斯金字塔层数，0 为关闭")
+    pollen.add_argument("--detail-config", type=Path, help="DetailPreserve 参数 YAML 文件")
     for flag in ("noise-aware", "refine", "background", "defects", "soft", "halo-guard", "broad-pool", "weak-stack-anchor"):
         pollen.add_argument(f"--{flag}", action=argparse.BooleanOptionalAction, default=None)
     parser.add_argument("--sample", choices=("all", "stride", "range", "list", "uniform"), default="all")
@@ -204,6 +205,13 @@ def _run_command(args: argparse.Namespace, cancel: Event) -> int:
         print(json.dumps(reference, ensure_ascii=False, indent=2))
         return 0
     overrides = {key: getattr(args, key) for key in ENGINE_FIELDS if getattr(args, key) is not None}
+    if args.detail_config:
+        if set(args.preset or ()) != {"PollenEDF-DetailPreserve"}:
+            raise ValueError("--detail-config 用于单独运行 PollenEDF-DetailPreserve。")
+        detail = yaml.safe_load(args.detail_config.read_text(encoding="utf-8-sig"))
+        if not isinstance(detail, dict):
+            raise ValueError("--detail-config 必须包含 YAML 参数映射。")
+        overrides["detail"] = detail
     def runner(backend: str) -> ExperimentRunner:
         engine = PollenEDFEngine() if backend == "pollen-edf" else FocusStackEngine(settings.engine)
         return ExperimentRunner(engine, args.output or settings.artifacts_dir)

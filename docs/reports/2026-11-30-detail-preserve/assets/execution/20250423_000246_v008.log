@@ -1,0 +1,108 @@
+PollenEDF · CPU · OpenCV 4.14.0 · 4 OpenCV threads
+decode 2/29
+decode 3/29
+decode 4/29
+decode 5/29
+decode 6/29
+decode 7/29
+decode 8/29
+decode 9/29
+decode 10/29
+decode 11/29
+decode 12/29
+decode 13/29
+decode 14/29
+decode 15/29
+decode 16/29
+decode 17/29
+decode 18/29
+decode 19/29
+decode 20/29
+decode 21/29
+decode 22/29
+decode 23/29
+decode 24/29
+decode 25/29
+decode 26/29
+decode 27/29
+decode 28/29
+decode 29/29
+score 1/29
+score 2/29
+score 3/29
+score 4/29
+score 5/29
+score 6/29
+score 7/29
+score 8/29
+score 9/29
+score 10/29
+score 11/29
+score 12/29
+score 13/29
+score 14/29
+score 15/29
+score 16/29
+score 17/29
+score 18/29
+score 19/29
+score 20/29
+score 21/29
+score 22/29
+score 23/29
+score 24/29
+score 25/29
+score 26/29
+score 27/29
+score 28/29
+score 29/29
+select focus
+native tile x=0 y=0 (512x512)
+native tile x=512 y=0 (512x512)
+native tile x=1024 y=0 (512x512)
+native tile x=1536 y=0 (512x512)
+native tile x=2048 y=0 (512x512)
+native tile x=2560 y=0 (512x512)
+native tile x=3072 y=0 (512x512)
+native tile x=3584 y=0 (512x512)
+native tile x=0 y=512 (512x512)
+native tile x=512 y=512 (512x512)
+native tile x=1024 y=512 (512x512)
+native tile x=1536 y=512 (512x512)
+native tile x=2048 y=512 (512x512)
+native tile x=2560 y=512 (512x512)
+native tile x=3072 y=512 (512x512)
+native tile x=3584 y=512 (512x512)
+native tile x=0 y=1024 (512x512)
+native tile x=512 y=1024 (512x512)
+native tile x=1024 y=1024 (512x512)
+native tile x=1536 y=1024 (512x512)
+native tile x=2048 y=1024 (512x512)
+native tile x=2560 y=1024 (512x512)
+native tile x=3072 y=1024 (512x512)
+native tile x=3584 y=1024 (512x512)
+native tile x=0 y=1536 (512x512)
+native tile x=512 y=1536 (512x512)
+native tile x=1024 y=1536 (512x512)
+native tile x=1536 y=1536 (512x512)
+native tile x=2048 y=1536 (512x512)
+native tile x=2560 y=1536 (512x512)
+native tile x=3072 y=1536 (512x512)
+native tile x=3584 y=1536 (512x512)
+native tile x=0 y=2048 (512x512)
+native tile x=512 y=2048 (512x512)
+native tile x=1024 y=2048 (512x512)
+native tile x=1536 y=2048 (512x512)
+native tile x=2048 y=2048 (512x512)
+native tile x=2560 y=2048 (512x512)
+native tile x=3072 y=2048 (512x512)
+native tile x=3584 y=2048 (512x512)
+native tile x=0 y=2560 (512x440)
+native tile x=512 y=2560 (512x440)
+native tile x=1024 y=2560 (512x440)
+native tile x=1536 y=2560 (512x440)
+native tile x=2048 y=2560 (512x440)
+native tile x=2560 y=2560 (512x440)
+native tile x=3072 y=2560 (512x440)
+native tile x=3584 y=2560 (512x440)
+saved fused.png, depth.png, depth-index.png, confidence.png, focus-index.png, focus-confidence.png, focus-peak-width.png, competing-peak.png, focus-entropy.png, effective-layer-count.png, high-frequency-layer.png, mid-frequency-layer.png, low-frequency-layer.png, halo-risk.png, saturation-risk.png, valid-region.png, stages.json

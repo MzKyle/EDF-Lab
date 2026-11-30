@@ -34,6 +34,7 @@ class PollenEDFOptions:
     intermediate: bool = False
     brightfield: bool = False
     focus_context_px: int = 0
+    detail: dict | None = None
 
     def validate(self, count: int) -> None:
         if not 2 <= count <= 65535:
@@ -53,12 +54,27 @@ class PollenEDFOptions:
             raise ValueError("金字塔或明场融合需要启用软融合。")
         if self.focus_context_px and not self.brightfield:
             raise ValueError("焦点邻域参数仅用于明场预设。")
+        if self.detail is not None:
+            from .detail_preserve import DetailOptions
+
+            if not isinstance(self.detail, dict):
+                raise ValueError("DetailPreserve 参数必须是映射。")
+            try:
+                detail = DetailOptions(**self.detail)
+            except TypeError as error:
+                raise ValueError(f"无法读取 DetailPreserve 参数 ({error})。") from error
+            if detail.fusion == "hard":
+                raise ValueError("DetailPreserve 的硬选层对照使用研究入口。")
 
     def output_names(self) -> tuple[str, ...]:
         names = ("fused.png",)
         if self.depth:
             names += ("depth.png", "depth-index.png", "confidence.png")
         if self.intermediate:
+            if self.detail is not None:
+                from .detail_preserve import DIAGNOSTICS
+
+                return names + DIAGNOSTICS + ("stages.json",)
             names += ("foreground.png", "alternate.png", "stages.json")
             if self.halo_guard:
                 names += ("halo.png",)

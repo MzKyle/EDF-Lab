@@ -1,0 +1,52 @@
+oracle:
+  side: 256
+  context: 96
+  anchors_per_window: 4
+  regression_cases: [20250423_004157_v005, 20250423_004157_v014]
+  special:
+    - {view: 20250423_000246_v008, id: rim, region: wall, centre: [374, 1093], probe: [346, 1068, 54, 48], sn: 21, tags: [double_contour, moving_edge]}
+    - {view: 20250423_000246_v004, id: reversal, region: wall, centre: [1508, 1991], probe: [1501, 1985, 15, 13], sn: 36, tags: [low_contrast, bright_defocus, contrast_reversal]}
+    - {view: 20250423_004157_v005, id: pale, region: wall, tags: [pale_particle, low_contrast]}
+    - {view: 20250423_004157_v014, id: dark, region: small, tags: [dark_particle, fine_texture]}
+focus_ablation:
+  fixed_operator: dog
+  operators: [sml, tenengrad, dog, laplacian, brightfield, noise_high]
+  operator_scales: [0.8, 1.0, 1.45]
+  coarse_half_width: 3
+  context_sigma: 8
+  fixed_context_weights: [0.15, 0.30, 0.45, 0.62]
+  context_radii: [4, 16, 24, 32]
+candidate:
+  tile_size: 512
+  levels: 3
+  near_white: 249
+  glare_contrast: 6.0
+development_gate:
+  wall_correlation_loss: 0.025
+  small_transfer_improvement: 0.010
+  quiet_increase: 0.065
+  reversal_improvement: 20
+  max_white_increase: 0.035
+full_views: [20250423_000246_v004, 20250423_000246_v008, 20250423_000907_v009, 20250423_004157_v005, 20250423_004157_v014]
+tile_check:
+  view: 20250423_000246_v008
+  camera: [20, 793, 1112, 784]
+  sides: [256, 512, 1024]
+independent:
+  archive: 'E:\原图备份'
+  helicon: 'D:\Helicon Focus 8\_HeliconFocus.exe'
+  views:
+    - {date: '2026-10-29', capture: '112634', position: 61}
+    - {date: '2026-11-04', capture: '150247', position: 61}
+    - {date: '2026-11-11', capture: '105100', position: 106}
+restoration:
+  local_view: 20250423_000246_v008
+  minimum_high_weight: 0.30
+  minimum_confidence: 0.32
+  commercial_views: [20250423_000246_v004, 20250423_000246_v008]
+  commercial_trials:
+    - {name: A-r8-s4, method: A, radius: 8, smoothing: 4}
+    - {name: B-r5-s4, method: B, radius: 5, smoothing: 4}
+    - {name: C-s3, method: C, radius: 8, smoothing: 3}
+threads: 4
+timeout_s: 900
