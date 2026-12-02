@@ -217,7 +217,7 @@ def manual_dataset(files: Iterable[str | Path], *, explicit_order: bool = False,
 
 
 def validate_stack(stack: Stack, *, hash_files: bool = False, cancel: Event | None = None,
-                   progress: Callable[[int, int], None] | None = None) -> StackCheck:
+                   progress: Callable[[int, int], None] | None = None, decode_images: bool = True) -> StackCheck:
     errors: list[str] = []
     warnings: list[str] = []
     numbers = sorted(set(frame.z for frame in stack.frames))
@@ -260,14 +260,15 @@ def validate_stack(stack: Stack, *, hash_files: bool = False, cancel: Event | No
                 raise ValueError(f"扩展名与支持的文件格式不匹配 ({frame.path}, {detected})")
             if detected == "JPEG" and raw.rfind(b"\xff\xd9", 2) == -1:
                 raise ValueError(f"JPEG 缺少结束标记 ({frame.path})")
-            image = decode(raw, frame.path, engine_input=True)
-            incoming_size = (int(image.shape[1]), int(image.shape[0]))
-            del image
+            if decode_images:
+                image = decode(raw, frame.path, engine_input=True)
+                incoming_size = (int(image.shape[1]), int(image.shape[0]))
+                del image
+                if size is None:
+                    size = incoming_size
+                elif incoming_size != size:
+                    errors.append(f"分辨率不一致 ({frame.path}, {incoming_size}, 应为 {size})")
             formats[detected] += 1
-            if size is None:
-                size = incoming_size
-            elif incoming_size != size:
-                errors.append(f"分辨率不一致 ({frame.path}, {incoming_size}, 应为 {size})")
             if hash_files or frame.expected_sha256:
                 digest = hashlib.sha256(raw).hexdigest()
                 hashes[str(frame.path)] = digest

@@ -35,6 +35,7 @@ class PollenEDFOptions:
     brightfield: bool = False
     focus_context_px: int = 0
     detail: dict | None = None
+    rc: dict | None = None
 
     def validate(self, count: int) -> None:
         if not 2 <= count <= 65535:
@@ -54,6 +55,12 @@ class PollenEDFOptions:
             raise ValueError("金字塔或明场融合需要启用软融合。")
         if self.focus_context_px and not self.brightfield:
             raise ValueError("焦点邻域参数仅用于明场预设。")
+        if self.rc is not None:
+            from .rc_engine import rc_options
+
+            if self.detail is not None:
+                raise ValueError("RC 与 DetailPreserve 参数不能同时使用。")
+            rc_options(self.rc)
         if self.detail is not None:
             from .detail_preserve import DetailOptions
 
@@ -70,6 +77,11 @@ class PollenEDFOptions:
         names = ("fused.png",)
         if self.depth:
             names += ("depth.png", "depth-index.png", "confidence.png")
+        if self.rc is not None:
+            from .rc_engine import RC_MAPS
+
+            maps = tuple(f"{name}.png" for name in RC_MAPS) if self.intermediate else ()
+            return names + maps + ("stages.json",)
         if self.intermediate:
             if self.detail is not None:
                 from .detail_preserve import DIAGNOSTICS

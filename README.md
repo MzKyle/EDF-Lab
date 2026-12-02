@@ -59,6 +59,8 @@ PollenEDF 提供 SML、Tenengrad 硬选择、多尺度深度图和自适应四�
 
 V0.4 新增实验预设 `PollenEDF-DetailPreserve`。GUI 和 CLI 可直接选择该预设，在原生像素上评价焦点，并导出各频带焦层索引、有效参与层数和离焦风险。 [V0.4 设计与复跑](docs/detail-preserve-v04.md) · [实拍图像与消融报告](docs/reports/2026-11-30-detail-preserve/report.html)
 
+`PollenEDF-RC` 使用明场邻域融合和受原片证据约束的局部细节融合。可在 GUI 选择 RC 预设并加载 YAML，也可用 CLI 的 `--rc-config` 复跑冻结参数。 [RC1 实拍评价、参数与命令](docs/reports/2026-12-01-production-rc/README.md)
+
 以下命令使用固定的原生 focus-stack。
 
 ```powershell

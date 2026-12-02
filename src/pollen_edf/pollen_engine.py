@@ -46,11 +46,12 @@ class PollenEDFEngine:
         package = Path(__file__).parent
         names = ("pollen_algorithm.py", "pollen_weights.py", "pollen_brightfield.py",
                  "pollen_engine.py", "pollen_worker.py", "images.py", "focus_native.py", "detail_preserve.py", "detail_hybrid.py",
-                 "detail_execution.py", "resources/detail_preserve.yaml")
+                 "detail_execution.py", "resources/detail_preserve.yaml", "rc_engine.py", "rc_focus.py",
+                 "rc_fusion.py", "deconvolution.py", "psf.py", "resources/production_rc.yaml")
         hashes = {name: sha256(package / name) for name in names}
         runtime = (sys.version.split()[0], cv2.__version__, np.__version__)
         fingerprint = hashlib.sha256("|".join([*hashes.values(), *runtime]).encode("ascii")).hexdigest()
-        self._capabilities = PollenEDFCapabilities("PollenEDF 0.4", sys.executable,
+        self._capabilities = PollenEDFCapabilities("PollenEDF Lab 1.0-RC1", sys.executable,
                                                  fingerprint, hashes, *runtime)
         return self._capabilities
 

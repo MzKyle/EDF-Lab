@@ -116,6 +116,11 @@ def run(path: Path) -> None:
     def progress(message: str) -> None:
         print(message, flush=True)
 
+    if options.rc is not None:
+        from .rc_engine import fuse_rc
+
+        fuse_rc(path.parent, load, count, options, progress, _write_png, write_json)
+        return
     if options.detail is not None:
         _detail_worker(path.parent, load, count, options, progress)
         return

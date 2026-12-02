@@ -12,8 +12,10 @@ from PySide6.QtTest import QTest  # noqa: E402
 from PySide6.QtWidgets import QApplication, QDialog, QFileDialog  # noqa: E402
 
 from pollen_edf import ui  # noqa: E402
+from pollen_edf.cli import main as cli_main  # noqa: E402
 from pollen_edf.config import load_settings  # noqa: E402
 from pollen_edf.evaluation import ROI  # noqa: E402
+from pollen_edf.records import read_json  # noqa: E402
 from pollen_edf.ui_workers import LatestTask, WorkSession  # noqa: E402
 
 
@@ -71,6 +73,27 @@ def test_gui_starts_without_engine(app, tmp_path):
         assert window.dataset is None and window.tree.topLevelItemCount() == 0
     finally:
         window.close()
+
+
+def test_rc_preset_uses_same_yaml_in_gui_and_cli(app, tmp_path, synthetic_root):
+    options = tmp_path / "frozen.yaml"
+    options.write_text("mode: power\npower: 2\nadaptive_power: false\n", encoding="utf-8")
+    controls = ui.Parameters(90)
+    try:
+        controls.preset.setCurrentIndex(controls.preset.findData("PollenEDF-RC"))
+        controls.rc_config.setText(str(options))
+        gui = controls.trials()[0]
+        assert gui.preset == "PollenEDF-RC"
+
+        root = tmp_path / "cli"
+        code = cli_main(["fuse", "--input", str(synthetic_root / "dataset.json"), "--view", "XY_00_00",
+                         "--output", str(root), "--preset", "PollenEDF-RC", "--rc-config", str(options)])
+        record, = root.glob("*/manifest.json")
+        task, = read_json(record)["tasks"]
+        assert code == 0 and task["status"] == "success"
+        assert task["options"]["rc"] == gui.options.rc
+    finally:
+        controls.close()
 
 
 def test_gui_import_raw_result_depth_and_roi(app, tmp_path, synthetic_root, stub_engine, monkeypatch):

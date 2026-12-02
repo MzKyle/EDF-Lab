@@ -1,13 +1,15 @@
 from __future__ import annotations
 
 from dataclasses import asdict
+from pathlib import Path
 
-from PySide6.QtWidgets import (QCheckBox, QComboBox, QFormLayout, QGroupBox, QHBoxLayout, QLabel,
-                               QLineEdit, QVBoxLayout, QWidget)
+from PySide6.QtWidgets import (QCheckBox, QComboBox, QFileDialog, QFormLayout, QGroupBox, QHBoxLayout, QLabel,
+                               QLineEdit, QPushButton, QVBoxLayout, QWidget)
 
 from .engine import EngineCapabilities, EngineOptions
 from .experiments import POLLEN_PRESETS, PRESETS, trials_for
 from .pollen_algorithm import PollenEDFOptions
+from .rc_engine import RC_PRESET, load_rc_config
 from .sampling import SampleSpec
 
 
@@ -38,6 +40,11 @@ class Parameters(QWidget):
         self.batch_size = self._entry("默认 8")
         self.reference = self._entry("默认中间层，索引从 0 开始")
         self.timeout = QLineEdit(f"{timeout_s:g}")
+        self.rc_config = self._entry("使用冻结预设")
+        rc_browse = QPushButton("选择 YAML")
+        rc_browse.clicked.connect(self._browse_rc_config)
+        self.rc_row = self._pair(self.rc_config, rc_browse)
+        self.rc_label = QLabel("RC 参数")
         self.sample_mode = combo([("全部焦层", "all"), ("间隔抽取", "stride"), ("连续范围", "range"),
                                   ("指定编号", "list"), ("目标层数", "uniform")])
         self.sample_values = self._entry("")
@@ -53,6 +60,7 @@ class Parameters(QWidget):
         form.addRow(self._pair(self.transform, self.full_resolution_align))
         form.addRow(self._pair(self.whitebalance, self.contrast))
         form.addRow(self._pair(self.depth, self.intermediate))
+        form.addRow(self.rc_label, self.rc_row)
         layout.addWidget(algorithms)
         resources, form = self._group("运行资源")
         for label, field in (("计算模式", self.acceleration), ("线程数", self.threads),
@@ -120,6 +128,8 @@ class Parameters(QWidget):
 
     def _apply_preset(self) -> None:
         name = self.preset.currentData()
+        self.rc_row.setVisible(name == RC_PRESET)
+        self.rc_label.setVisible(name == RC_PRESET)
         pollen = name in POLLEN_PRESETS
         base = EngineOptions(**PRESETS.get(name, {}))
         selected = PollenEDFOptions(**POLLEN_PRESETS[name]) if pollen else base
@@ -137,6 +147,11 @@ class Parameters(QWidget):
         for name in ("alignment", "crop", "acceleration", "consistency", "denoise", "batch_size", "reference"):
             getattr(self, name).setEnabled(not pollen)
         self._align_fields()
+
+    def _browse_rc_config(self) -> None:
+        path, _ = QFileDialog.getOpenFileName(self, "选择 RC 参数", "", "YAML (*.yaml *.yml)")
+        if path:
+            self.rc_config.setText(path)
 
     def is_pollen(self) -> bool:
         return self.preset.currentData() in POLLEN_PRESETS
@@ -187,11 +202,19 @@ class Parameters(QWidget):
 
     def selected_options(self) -> EngineOptions | PollenEDFOptions:
         if self.is_pollen():
-            base = POLLEN_PRESETS[self.preset.currentData()]
+            name = self.preset.currentData()
+            base = POLLEN_PRESETS[name]
             try:
                 threads = int(self.threads.text().strip() or "8")
             except ValueError as error:
                 raise ValueError("threads 参数格式无效。") from error
+            if name == RC_PRESET and self.rc_config.text().strip():
+                path = Path(self.rc_config.text().strip())
+                try:
+                    values = load_rc_config(path)
+                except (OSError, UnicodeError) as error:
+                    raise ValueError(f"无法读取 RC 参数文件 ({error})。") from error
+                base = {**base, "rc": values}
             return PollenEDFOptions(**{**base, "threads": threads, "depth": self.depth.isChecked(),
                                        "intermediate": self.intermediate.isChecked()})
         values = {name: getattr(self, name).currentData() for name in ("alignment", "crop", "acceleration", "consistency")}
@@ -214,4 +237,9 @@ class Parameters(QWidget):
         base = asdict(trials_for([base_name])[0].options)
         current = asdict(self.selected_options())
         overrides = {name: value for name, value in current.items() if value != base[name]}
+        if "rc" in overrides:
+            return [trial for preset in names or [base_name]
+                    for trial in trials_for([preset], self.samples(),
+                                            {key: val for key, val in overrides.items()
+                                             if key != "rc" or preset == RC_PRESET})]
         return trials_for(names or [base_name], self.samples(), overrides)

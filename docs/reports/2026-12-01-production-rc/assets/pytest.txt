@@ -1,0 +1,19 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.11.16, pytest-9.2.0, pluggy-1.7.0
+rootdir: E:\Focus_stack\Pollen-EDF-Lab
+configfile: pyproject.toml
+testpaths: tests
+collected 55 items
+
+tests\test_dataset.py .....                                              [  9%]
+tests\test_detail_preserve.py .......                                    [ 21%]
+tests\test_experiments.py ....                                           [ 29%]
+tests\test_gui.py ....                                                   [ 36%]
+tests\test_native.py .                                                   [ 38%]
+tests\test_pollen_engine.py .......                                      [ 50%]
+tests\test_process_and_engine.py ........                                [ 65%]
+tests\test_rc.py .........                                               [ 81%]
+tests\test_restoration.py ........                                       [ 96%]
+tests\test_sampling_and_metrics.py ..                                    [100%]
+
+============================= 55 passed in 11.16s =============================

@@ -20,6 +20,7 @@ from .experiments import (POLLEN_PRESETS, PRESETS, ExperimentRunner, ensure_sepa
 from .images import Cancelled, absolute_path, check_cancel, display_path
 from .records import attach_reference, read_json, write_report
 from .pollen_engine import PollenEDFEngine
+from .rc_engine import RC_PRESET, load_rc_config
 from .sampling import SampleSpec
 from .synthetic import generate
 
@@ -58,6 +59,7 @@ def _add_fusion(parser: argparse.ArgumentParser, batch: bool) -> None:
     pollen.add_argument("--score-scale", type=int, help="清晰度图相对原始像素的最小降采样倍数")
     pollen.add_argument("--pyramid-levels", type=int, help="拉普拉斯金字塔层数，0 为关闭")
     pollen.add_argument("--detail-config", type=Path, help="DetailPreserve 参数 YAML 文件")
+    pollen.add_argument("--rc-config", type=Path, help="PollenEDF-RC 冻结参数 YAML 文件")
     for flag in ("noise-aware", "refine", "background", "defects", "soft", "halo-guard", "broad-pool", "weak-stack-anchor"):
         pollen.add_argument(f"--{flag}", action=argparse.BooleanOptionalAction, default=None)
     parser.add_argument("--sample", choices=("all", "stride", "range", "list", "uniform"), default="all")
@@ -212,6 +214,14 @@ def _run_command(args: argparse.Namespace, cancel: Event) -> int:
         if not isinstance(detail, dict):
             raise ValueError("--detail-config 必须包含 YAML 参数映射。")
         overrides["detail"] = detail
+    if args.rc_config:
+        if set(args.preset or ()) != {RC_PRESET}:
+            raise ValueError("--rc-config 用于单独运行 PollenEDF-RC。")
+        overrides["rc"] = load_rc_config(args.rc_config)
+    if set(args.preset or ()) == {RC_PRESET}:
+        unused = overrides.keys() - {"rc", "threads", "depth", "intermediate"}
+        if unused:
+            raise ValueError(f"PollenEDF-RC 使用冻结明场基础配置，请通过 --rc-config 配置 RC 参数 ({', '.join(sorted(unused))})。")
     def runner(backend: str) -> ExperimentRunner:
         engine = PollenEDFEngine() if backend == "pollen-edf" else FocusStackEngine(settings.engine)
         return ExperimentRunner(engine, args.output or settings.artifacts_dir)

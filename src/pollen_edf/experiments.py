@@ -10,6 +10,7 @@ from dataclasses import asdict, dataclass, fields
 from datetime import datetime, timezone
 from pathlib import Path
 from threading import Event
+from time import perf_counter
 from typing import Callable, Iterable
 from uuid import uuid4
 
@@ -24,6 +25,7 @@ from .engine import EngineOptions, FusionEngine, FusionRequest, FusionResult
 from .evaluation import measure_file
 from .images import Cancelled, absolute_path, canonical_path, check_cancel, sha256
 from .pollen_algorithm import PollenEDFOptions
+from .rc_engine import RC_PRESET, load_rc_config
 from .records import (artifact_path, experiment_lock, get_reference, read_json, relative_artifact, timestamp,
                       write_json, write_report, write_summary, write_text)
 from .sampling import SampleSpec
@@ -41,6 +43,7 @@ POLLEN_PRESETS = {
                                     "focus_context_px": 24, "pyramid_levels": 3},
     "PollenEDF-DetailPreserve": {"detail": yaml.safe_load((RESOURCES / "detail_preserve.yaml").read_text(encoding="utf-8")),
                                  "threads": 4, "intermediate": True},
+    RC_PRESET: {"rc": load_rc_config(RESOURCES / "production_rc.yaml"), "threads": 4},
 }
 
 
@@ -245,6 +248,9 @@ class ExperimentRunner:
         by_view = {stack.id: stack for stack in dataset.stacks}
         checks: dict[str, StackCheck] = {}
         options_type = _options_type(manifest_backend(manifest))
+        single_decode = options_type is PollenEDFOptions and all(
+            task["options"].get("rc") is not None and task["sampling"]["mode"] == "all" for task in tasks
+        )
         total = len(tasks)
         finished = sum(task["status"] == "success" for task in tasks)
         manifest["status"] = "running"
@@ -263,6 +269,7 @@ class ExperimentRunner:
             stack = by_view[task["xy"]]
             serial = len(task["attempts"]) + 1
             directory = f"{task['dir']}/attempt_{serial:03d}"
+            started = perf_counter()
             out = artifact_path(root, directory)
             attempt = {"dir": directory, "started_at": timestamp(), "status": "running",
                        "environment": len(manifest["environments"]) - 1}
@@ -275,7 +282,8 @@ class ExperimentRunner:
             try:
                 if stack.id not in checks:
                     checks[stack.id] = validate_stack(stack, hash_files=True, cancel=cancel,
-                                                       progress=lambda i, n: emit(f"{label} · 校验 {i}/{n}"))
+                                                       progress=lambda i, n: emit(f"{label} · 校验 {i}/{n}"),
+                                                       decode_images=not single_decode)
                 check = checks[stack.id]
                 manifest["validation"][stack.id] = {key: value for key, value in asdict(check).items() if key != "hashes"}
                 if check.errors:
@@ -291,6 +299,10 @@ class ExperimentRunner:
                                                          lambda message: emit(f"{label} · {message}"),
                                                          tuple(item["sha256"] for item in attempt["inputs"])))
                 self._record_result(root, out, attempt, result, cancel)
+                if single_decode and attempt["status"] == "success":
+                    info = attempt["files"]["fused.png"]
+                    manifest["validation"][stack.id].update(size=[info["width"], info["height"]],
+                                                             decoded_in_worker=True)
             except (Cancelled, OSError, ValueError, RuntimeError) as error:
                 status = "cancelled" if isinstance(error, Cancelled) else "failed"
                 log = out / "execution.log"
@@ -299,6 +311,8 @@ class ExperimentRunner:
                 attempt.update(status=status, diagnostic=str(error), log=relative_artifact(log, root),
                                output=None, depth=None, files={}, metrics=None)
             attempt["ended_at"] = timestamp()
+            if task["options"].get("rc") is not None:
+                attempt["end_to_end_s"] = perf_counter() - started
             task["status"] = attempt["status"]
             finished += 1
             write_json(root / "manifest.json", manifest)

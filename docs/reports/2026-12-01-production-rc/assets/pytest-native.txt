@@ -1,0 +1,10 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.11.16, pytest-9.2.0, pluggy-1.7.0
+rootdir: E:\Focus_stack\Pollen-EDF-Lab
+configfile: pyproject.toml
+testpaths: tests
+collected 55 items / 54 deselected / 1 selected
+
+tests\test_native.py .                                                   [100%]
+
+====================== 1 passed, 54 deselected in 1.46s =======================

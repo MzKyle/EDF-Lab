@@ -1,0 +1,54 @@
+{
+  "source": "real new-lighting raw stack",
+  "view": "20250423_000246_v004",
+  "tile_size": 384,
+  "method": "Refine independent 96 px padded windows spanning production tile boundaries; compare frozen RC07 full output.",
+  "fused_sha256": "1104e71cefaba304d8ad8e689c4bdacf10110beb8acec999460d4b375817934f",
+  "base_sha256": "c8bb752a764856f45cfed106de0c5915b6185f3d9d834a76e2af7fcfff487e43",
+  "cases": [
+    {
+      "roi": [
+        672,
+        672,
+        192,
+        192
+      ],
+      "pixels": 36864,
+      "changed_pixels": 0,
+      "max_abs_channel_delta": 0
+    },
+    {
+      "roi": [
+        1440,
+        1824,
+        192,
+        192
+      ],
+      "pixels": 36864,
+      "changed_pixels": 0,
+      "max_abs_channel_delta": 0
+    },
+    {
+      "roi": [
+        2592,
+        2208,
+        192,
+        192
+      ],
+      "pixels": 36864,
+      "changed_pixels": 0,
+      "max_abs_channel_delta": 0
+    },
+    {
+      "roi": [
+        2976,
+        2592,
+        192,
+        192
+      ],
+      "pixels": 36864,
+      "changed_pixels": 0,
+      "max_abs_channel_delta": 0
+    }
+  ]
+}

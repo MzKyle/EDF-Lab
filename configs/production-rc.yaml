@@ -1,0 +1,28 @@
+threads: 4
+timeout_s: 900
+helicon: 'D:\Helicon Focus 8\_HeliconFocus.exe'
+full_views:
+  - 20250423_000246_v004
+  - 20250423_000246_v008
+  - 20250423_000907_v009
+  - 20250423_004157_v005
+  - 20250423_004157_v014
+quality:
+  minimum_small_pairs: 5
+  minimum_d05_gain: 0.010
+  minimum_parent_gain: 0.005
+  tie: 0.005
+  severe_correlation_loss: 0.04
+  severe_amplitude_loss: 0.15
+  severe_shape_iou_loss: 0.05
+  background_rms_increase: 0.065
+  near_white_increase: 0.025
+  wiener_excursion_increase: 0.40
+  reversal_min_gain_luma: 20
+wiener:
+  wiener_sigma: 1.2
+  wiener_regularization: 0.035
+  wiener_strength: 0.8
+  wiener_noise: 0.005
+  wiener_max_delta: 0.04
+blind_seed: 20261201
