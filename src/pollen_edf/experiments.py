@@ -24,6 +24,7 @@ from .dataset import Dataset, StackCheck, validate_stack
 from .engine import EngineOptions, FusionEngine, FusionRequest, FusionResult
 from .evaluation import measure_file
 from .images import Cancelled, absolute_path, canonical_path, check_cancel, sha256
+from .native_engine import NATIVE_BACKEND, NATIVE_PRESET, NativeOptions
 from .pollen_algorithm import PollenEDFOptions
 from .rc_engine import RC_PRESET, load_rc_config
 from .records import (artifact_path, experiment_lock, get_reference, read_json, relative_artifact, timestamp,
@@ -45,13 +46,16 @@ POLLEN_PRESETS = {
                                  "threads": 4, "intermediate": True},
     RC_PRESET: {"rc": load_rc_config(RESOURCES / "production_rc.yaml"), "threads": 4},
 }
+NATIVE_PRESETS = {NATIVE_PRESET: {}}
 
 
 def manifest_backend(manifest: dict) -> str:
     return manifest["engine"].get("backend", "focus-stack")
 
 
-def _options_type(backend: str) -> type[EngineOptions] | type[PollenEDFOptions]:
+def _options_type(backend: str) -> type[EngineOptions] | type[PollenEDFOptions] | type[NativeOptions]:
+    if backend == NATIVE_BACKEND:
+        return NativeOptions
     if backend == "pollen-edf":
         return PollenEDFOptions
     if backend == "focus-stack":
@@ -62,11 +66,13 @@ def _options_type(backend: str) -> type[EngineOptions] | type[PollenEDFOptions]:
 @dataclass(frozen=True)
 class Trial:
     preset: str
-    options: EngineOptions | PollenEDFOptions
+    options: EngineOptions | PollenEDFOptions | NativeOptions
     sampling: SampleSpec = SampleSpec()
 
     @property
     def backend(self) -> str:
+        if isinstance(self.options, NativeOptions):
+            return NATIVE_BACKEND
         return "pollen-edf" if isinstance(self.options, PollenEDFOptions) else "focus-stack"
 
 
@@ -79,6 +85,8 @@ def trials_for(names: Iterable[str], samples: Iterable[SampleSpec] = (SampleSpec
             cls, values = EngineOptions, PRESETS[name]
         elif name in POLLEN_PRESETS:
             cls, values = PollenEDFOptions, POLLEN_PRESETS[name]
+        elif name in NATIVE_PRESETS:
+            cls, values = NativeOptions, NATIVE_PRESETS[name]
         else:
             raise ValueError(f"未知实验预设 {name}")
         extra = set(overrides or ()) - {field.name for field in fields(cls)}
@@ -225,8 +233,8 @@ class ExperimentRunner:
     @staticmethod
     def _outputs_match(root: Path, task: dict, cancel: Event, backend: str = "focus-stack") -> bool:
         attempt = task["attempts"][-1]
-        if backend == "pollen-edf":
-            expected = set(PollenEDFOptions(**task["options"]).output_names())
+        if backend in ("pollen-edf", NATIVE_BACKEND):
+            expected = set(_options_type(backend)(**task["options"]).output_names())
         else:
             expected = {"fused.png", "depth.png"} if task["options"]["depth"] else {"fused.png"}
         if set(attempt.get("files", {})) != expected:
@@ -248,9 +256,9 @@ class ExperimentRunner:
         by_view = {stack.id: stack for stack in dataset.stacks}
         checks: dict[str, StackCheck] = {}
         options_type = _options_type(manifest_backend(manifest))
-        single_decode = options_type is PollenEDFOptions and all(
-            task["options"].get("rc") is not None and task["sampling"]["mode"] == "all" for task in tasks
-        )
+        single_decode = all(task["sampling"]["mode"] == "all" and (
+            options_type is NativeOptions or task["options"].get("rc") is not None
+        ) for task in tasks)
         total = len(tasks)
         finished = sum(task["status"] == "success" for task in tasks)
         manifest["status"] = "running"
@@ -311,7 +319,7 @@ class ExperimentRunner:
                 attempt.update(status=status, diagnostic=str(error), log=relative_artifact(log, root),
                                output=None, depth=None, files={}, metrics=None)
             attempt["ended_at"] = timestamp()
-            if task["options"].get("rc") is not None:
+            if options_type is NativeOptions or task["options"].get("rc") is not None:
                 attempt["end_to_end_s"] = perf_counter() - started
             task["status"] = attempt["status"]
             finished += 1

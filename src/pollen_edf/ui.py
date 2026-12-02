@@ -14,8 +14,9 @@ from .config import Settings
 from .dataset import Dataset, Stack, load_dataset, manual_dataset, validate_stack
 from .engine import EngineCapabilities, FocusStackEngine
 from .evaluation import METRIC_LABELS, focus_curve, measure_file
-from .experiments import POLLEN_PRESETS, PRESETS, ExperimentRunner, ExperimentUpdate, ensure_separate_output, manifest_backend
+from .experiments import ExperimentRunner, ExperimentUpdate, ensure_separate_output, manifest_backend
 from .images import absolute_path, check_cancel, sha256
+from .native_engine import NATIVE_BACKEND, NativeEngine
 from .pollen_engine import PollenEDFEngine
 from .process_runner import log_tail
 from .records import artifact_path, attach_reference, get_reference, read_json, save_review, write_report
@@ -96,6 +97,7 @@ class MainWindow(QMainWindow):
         self.engine = FocusStackEngine(settings.engine)
         self.runner = ExperimentRunner(self.engine, settings.artifacts_dir)
         self.pollen_runner = ExperimentRunner(PollenEDFEngine(), settings.artifacts_dir)
+        self.native_runner = ExperimentRunner(NativeEngine(), settings.artifacts_dir)
         self.capabilities: EngineCapabilities | None = None
         self.dataset: Dataset | None = None
         self.stack: Stack | None = None
@@ -636,7 +638,7 @@ class MainWindow(QMainWindow):
         include_all = QCheckBox(f"处理全部 {len(all_views)} 个视野")
         include_all.setChecked(len(selected) < 2)
         layout.addWidget(include_all)
-        family = POLLEN_PRESETS if self.parameters.is_pollen() else PRESETS
+        family = self.parameters.preset_family()
         for preset in family:
             index = self.parameters.preset.findData(preset)
             option = QCheckBox(preset)
@@ -662,10 +664,13 @@ class MainWindow(QMainWindow):
         except ValueError as error:
             self._message(str(error))
             return
-        runner = self.pollen_runner if trials[0].backend == "pollen-edf" else self.runner
+        runner = self._runner_for(trials[0].backend)
         self._start(f"准备实验 · {len(views)} 视野 × {len(trials)} 组合",
                     lambda cancel, notify: self._read_run(runner.run(dataset, views, trials, timeout, cancel, notify)),
                     self._add_run)
+
+    def _runner_for(self, backend: str) -> ExperimentRunner:
+        return {"focus-stack": self.runner, "pollen-edf": self.pollen_runner, NATIVE_BACKEND: self.native_runner}[backend]
 
     def stop(self) -> None:
         self.work.stop()
@@ -705,7 +710,7 @@ class MainWindow(QMainWindow):
         if path:
             def resume(cancel, notify):
                 root, manifest = self._read_run(Path(path))
-                runner = self.pollen_runner if manifest_backend(manifest) == "pollen-edf" else self.runner
+                runner = self._runner_for(manifest_backend(manifest))
                 return self._read_run(runner.resume(root, cancel, notify))
 
             self._start("恢复实验", resume, self._add_run)

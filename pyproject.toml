@@ -31,7 +31,10 @@ pollen_edf = ["resources/*.yaml", "resources/*.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-markers = ["native: executes the pinned native focus-stack Windows release"]
+markers = [
+    "native: executes the pinned native focus-stack Windows release",
+    "native_v11: executes the locally built PollenEDF-Native Windows Release",
+]
 
 [tool.uv]
 environments = ["sys_platform == 'win32' or sys_platform == 'linux' or sys_platform == 'darwin'"]

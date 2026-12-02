@@ -15,9 +15,10 @@ import yaml
 from .config import load_settings
 from .dataset import Dataset, load_dataset, manual_dataset, validate_stack
 from .engine import FocusStackEngine
-from .experiments import (POLLEN_PRESETS, PRESETS, ExperimentRunner, ensure_separate_output,
+from .experiments import (NATIVE_PRESETS, POLLEN_PRESETS, PRESETS, ExperimentRunner, ensure_separate_output,
                           machine_information, manifest_backend, trials_for)
 from .images import Cancelled, absolute_path, check_cancel, display_path
+from .native_engine import NATIVE_BACKEND, NATIVE_PRESET, NativeEngine
 from .records import attach_reference, read_json, write_report
 from .pollen_engine import PollenEDFEngine
 from .rc_engine import RC_PRESET, load_rc_config
@@ -42,8 +43,9 @@ def _add_fusion(parser: argparse.ArgumentParser, batch: bool) -> None:
     _add_input(parser, required=not batch)
     if batch:
         parser.add_argument("--resume", type=Path, help="恢复已有实验目录")
-    parser.add_argument("--backend", choices=("focus-stack", "pollen-edf"), help="融合引擎，可由预设推断")
-    parser.add_argument("--preset", action="append", choices=(*PRESETS, *POLLEN_PRESETS), help="选择同引擎预设，可重复")
+    parser.add_argument("--backend", choices=("focus-stack", "pollen-edf", NATIVE_BACKEND), help="融合引擎，可由预设推断")
+    parser.add_argument("--preset", action="append", choices=(*PRESETS, *POLLEN_PRESETS, *NATIVE_PRESETS),
+                        help="选择同引擎预设，可重复")
     parser.add_argument("--output", type=Path, help="实验记录父目录")
     parser.add_argument("--timeout", type=float, help="单任务融合进程超时秒数")
     parser.add_argument("--alignment", choices=("default", "global", "none"))
@@ -60,6 +62,8 @@ def _add_fusion(parser: argparse.ArgumentParser, batch: bool) -> None:
     pollen.add_argument("--pyramid-levels", type=int, help="拉普拉斯金字塔层数，0 为关闭")
     pollen.add_argument("--detail-config", type=Path, help="DetailPreserve 参数 YAML 文件")
     pollen.add_argument("--rc-config", type=Path, help="PollenEDF-RC 冻结参数 YAML 文件")
+    pollen.add_argument("--tile-size", type=int, help="PollenEDF-Native 分块边长")
+    pollen.add_argument("--memory-mib", type=int, help="PollenEDF-Native 内存预算 (MiB)，0 为自动")
     for flag in ("noise-aware", "refine", "background", "defects", "soft", "halo-guard", "broad-pool", "weak-stack-anchor"):
         pollen.add_argument(f"--{flag}", action=argparse.BooleanOptionalAction, default=None)
     parser.add_argument("--sample", choices=("all", "stride", "range", "list", "uniform"), default="all")
@@ -77,7 +81,7 @@ def make_parser() -> argparse.ArgumentParser:
     subparsers = parser.add_subparsers(dest="action", required=True)
     doctor = subparsers.add_parser("doctor", help="检测环境和真实 native engine")
     doctor.add_argument("--json", action="store_true", help="输出完整探测记录")
-    doctor.add_argument("--backend", choices=("focus-stack", "pollen-edf"), default="focus-stack")
+    doctor.add_argument("--backend", choices=("focus-stack", "pollen-edf", NATIVE_BACKEND), default="focus-stack")
     gui = subparsers.add_parser("gui", help="启动 PySide6 工作台")
     inspect = subparsers.add_parser("inspect", help="导入并逐帧校验")
     _add_input(inspect)
@@ -149,7 +153,7 @@ def _samples(args: argparse.Namespace) -> list[SampleSpec]:
 ENGINE_FIELDS = ("alignment", "whitebalance", "contrast", "transform", "full_resolution_align", "consistency",
                  "denoise", "threads", "batch_size", "reference", "crop", "depth", "intermediate", "acceleration",
                  "scorer", "score_scale", "pyramid_levels", "noise_aware", "refine", "background", "defects", "soft",
-                 "halo_guard", "broad_pool", "weak_stack_anchor")
+                 "halo_guard", "broad_pool", "weak_stack_anchor", "tile_size", "memory_mib")
 
 
 def _run_command(args: argparse.Namespace, cancel: Event) -> int:
@@ -176,6 +180,11 @@ def _run_command(args: argparse.Namespace, cancel: Event) -> int:
         print(display_path(write_report(root, manifest, args.output)))
         return 0
     if args.action == "doctor":
+        if args.backend == NATIVE_BACKEND:
+            capabilities = NativeEngine().validate_environment()
+            print(json.dumps(capabilities.record(), ensure_ascii=False, indent=2) if args.json else
+                  f"{capabilities.version}\nABI {capabilities.abi}\nSHA-256 {capabilities.identity_sha256}")
+            return 0
         if args.backend == "pollen-edf":
             capabilities = PollenEDFEngine().validate_environment()
             if args.json:
@@ -223,7 +232,9 @@ def _run_command(args: argparse.Namespace, cancel: Event) -> int:
         if unused:
             raise ValueError(f"PollenEDF-RC 使用冻结明场基础配置，请通过 --rc-config 配置 RC 参数 ({', '.join(sorted(unused))})。")
     def runner(backend: str) -> ExperimentRunner:
-        engine = PollenEDFEngine() if backend == "pollen-edf" else FocusStackEngine(settings.engine)
+        factories = {"focus-stack": lambda: FocusStackEngine(settings.engine), "pollen-edf": PollenEDFEngine,
+                     NATIVE_BACKEND: NativeEngine}
+        engine = factories[backend]()
         return ExperimentRunner(engine, args.output or settings.artifacts_dir)
 
     def progress(update) -> None:
@@ -240,9 +251,11 @@ def _run_command(args: argparse.Namespace, cancel: Event) -> int:
         root = runner(backend).resume(args.resume, cancel, progress)
     else:
         dataset = _dataset(args, cancel)
-        backend = args.backend or ("pollen-edf" if any(name in POLLEN_PRESETS for name in args.preset or ()) else "focus-stack")
-        available = POLLEN_PRESETS if backend == "pollen-edf" else PRESETS
-        default = "PollenEDF-Adaptive" if backend == "pollen-edf" else "FS_Default"
+        inferred = trials_for([args.preset[0]])[0].backend if args.preset else "focus-stack"
+        backend = args.backend or inferred
+        available, default = {"focus-stack": (PRESETS, "FS_Default"),
+                              "pollen-edf": (POLLEN_PRESETS, "PollenEDF-Adaptive"),
+                              NATIVE_BACKEND: (NATIVE_PRESETS, NATIVE_PRESET)}[backend]
         presets = args.preset or ([default] if args.action == "fuse" else list(available))
         if any(preset not in available for preset in presets):
             raise ValueError("同一实验的预设必须使用同一种融合引擎。")

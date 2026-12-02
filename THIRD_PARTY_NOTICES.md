@@ -21,6 +21,10 @@ Petteri Aimonen 的上游程序采用 MIT，版权为 © 2019 Petteri Aimonen。
 
 该制品依赖 Windows 系统组件及 MSVC 运行库。Lab 也记录实际引擎构建与使用情况，随实验保留核对依据。第三方组件文本取自相应上游版本。 [发布构建流程](https://github.com/PetteriAimonen/focus-stack/blob/0cd289e224fe24aead5b146faeaa46950775f346/.github/workflows/release.yml)
 
+## PollenEDF-Native 1.1
+
+本轮 DLL 静态链接 OpenCV 4.14.0 的 core、imgproc 和 imgcodecs。构建使用 OpenCV 源码附带的 libjpeg-turbo 3.1.2-70、libpng 1.6.57、zlib 1.3.2、libtiff 4.7.1 和 libwebp。LLVM-MinGW UCRT 构建还包含 LLVM 运行时组件。Windows CNG 与 UCRT 由系统提供。发布 ZIP 附各组件自带许可证。 [OpenCV 源码和许可证](https://github.com/opencv/opencv/tree/4.14.0) · [LLVM-MinGW 源码和许可证](https://github.com/mstorsjo/llvm-mingw/tree/20261117)
+
 ## Python 环境
 
 | 依赖 | 本机锁定版本 | 许可证 |

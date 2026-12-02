@@ -119,7 +119,7 @@ def log_tail(path: Path, limit: int = 12_000) -> str:
 
 
 def run_process(command: list[str], *, cwd: Path, log: Path, timeout_s: float,
-                cancel: Event, progress: Progress | None = None) -> ProcessRun:
+                cancel: Event, progress: Progress | None = None, strict_deadline: bool = False) -> ProcessRun:
     started = time.monotonic()
     peak = None
     status = "failed"
@@ -162,14 +162,16 @@ def run_process(command: list[str], *, cwd: Path, log: Path, timeout_s: float,
                     if cancel.is_set():
                         status, diagnostic = "cancelled", "用户已取消，已回收进程树。"
                         break
-                    if proc.poll() is not None:
+                    expired = time.monotonic() - started >= timeout_s
+                    if (not strict_deadline or not expired) and proc.poll() is not None:
                         status = "success" if proc.returncode == 0 else "failed"
                         diagnostic = "" if proc.returncode == 0 else f"原生进程退出码 {proc.returncode}。"
                         break
-                    if time.monotonic() - started >= timeout_s:
+                    if expired:
                         status, diagnostic = "timed_out", f"原生进程超过 {timeout_s:g} 秒，已回收进程树。"
                         break
-                    cancel.wait(0.08)
+                    wait = min(0.08, max(0.0, started + timeout_s - time.monotonic())) if strict_deadline else 0.08
+                    cancel.wait(wait)
         except (OSError, psutil.Error) as error:
             diagnostic = f"无法运行或监控原生进程 ({error})"
         finally:

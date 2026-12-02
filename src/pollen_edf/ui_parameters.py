@@ -7,7 +7,8 @@ from PySide6.QtWidgets import (QCheckBox, QComboBox, QFileDialog, QFormLayout, Q
                                QLineEdit, QPushButton, QVBoxLayout, QWidget)
 
 from .engine import EngineCapabilities, EngineOptions
-from .experiments import POLLEN_PRESETS, PRESETS, trials_for
+from .experiments import NATIVE_PRESETS, POLLEN_PRESETS, PRESETS, trials_for
+from .native_engine import NATIVE_PRESET, NativeOptions
 from .pollen_algorithm import PollenEDFOptions
 from .rc_engine import RC_PRESET, load_rc_config
 from .sampling import SampleSpec
@@ -24,7 +25,7 @@ class Parameters(QWidget):
     def __init__(self, timeout_s: float, parent=None):
         super().__init__(parent)
         self.capabilities: EngineCapabilities | None = None
-        self.preset = combo([(key, key) for key in (*PRESETS, *POLLEN_PRESETS)])
+        self.preset = combo([(key, key) for key in (*PRESETS, *POLLEN_PRESETS, *NATIVE_PRESETS)])
         self.alignment = combo([("相邻帧", "default"), ("全局参考帧", "global"), ("关闭", "none")])
         self.crop = combo([("自动裁剪", "auto"), ("保留输入大小", "keep-size"), ("保留外推边界", "none")])
         self.acceleration = combo([("引擎默认", "auto"), ("强制 CPU", "cpu"), ("请求 OpenCL", "opencl")])
@@ -130,16 +131,17 @@ class Parameters(QWidget):
         name = self.preset.currentData()
         self.rc_row.setVisible(name == RC_PRESET)
         self.rc_label.setVisible(name == RC_PRESET)
-        pollen = name in POLLEN_PRESETS
+        pollen = self.is_pollen()
         base = EngineOptions(**PRESETS.get(name, {}))
-        selected = PollenEDFOptions(**POLLEN_PRESETS[name]) if pollen else base
+        selected = trials_for([name])[0].options
+        self.depth.setEnabled(name != NATIVE_PRESET)
         for name in ("alignment", "crop", "acceleration", "consistency"):
             widget = getattr(self, name)
             widget.setCurrentIndex(widget.findData(getattr(base, name)))
         for name in ("transform", "full_resolution_align", "whitebalance", "contrast"):
             getattr(self, name).setChecked(getattr(base, name))
         for name in ("depth", "intermediate"):
-            getattr(self, name).setChecked(getattr(selected, name))
+            getattr(self, name).setChecked(getattr(selected, name, False))
         for name in ("denoise", "batch_size", "reference"):
             value = getattr(base, name)
             getattr(self, name).setText("" if value is None else f"{value:g}")
@@ -154,7 +156,13 @@ class Parameters(QWidget):
             self.rc_config.setText(path)
 
     def is_pollen(self) -> bool:
-        return self.preset.currentData() in POLLEN_PRESETS
+        return self.preset.currentData() in (*POLLEN_PRESETS, *NATIVE_PRESETS)
+
+    def preset_family(self) -> dict:
+        name = self.preset.currentData()
+        if name in NATIVE_PRESETS:
+            return NATIVE_PRESETS
+        return POLLEN_PRESETS if name in POLLEN_PRESETS else PRESETS
 
     def _align_fields(self) -> None:
         enabled = not self.is_pollen() and self.alignment.currentData() != "none"
@@ -200,14 +208,17 @@ class Parameters(QWidget):
         except ValueError as error:
             raise ValueError("请按抽层输入框内的示例填写整数。") from error
 
-    def selected_options(self) -> EngineOptions | PollenEDFOptions:
+    def selected_options(self) -> EngineOptions | PollenEDFOptions | NativeOptions:
         if self.is_pollen():
             name = self.preset.currentData()
-            base = POLLEN_PRESETS[name]
             try:
-                threads = int(self.threads.text().strip() or "8")
+                default_threads = NativeOptions.threads if name == NATIVE_PRESET else PollenEDFOptions.threads
+                threads = int(self.threads.text().strip() or default_threads)
             except ValueError as error:
                 raise ValueError("threads 参数格式无效。") from error
+            if name == NATIVE_PRESET:
+                return NativeOptions(threads=threads, intermediate=self.intermediate.isChecked())
+            base = POLLEN_PRESETS[name]
             if name == RC_PRESET and self.rc_config.text().strip():
                 path = Path(self.rc_config.text().strip())
                 try:

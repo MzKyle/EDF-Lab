@@ -61,6 +61,8 @@ V0.4 新增实验预设 `PollenEDF-DetailPreserve`。GUI 和 CLI 可直接选择
 
 `PollenEDF-RC` 使用明场邻域融合和受原片证据约束的局部细节融合。可在 GUI 选择 RC 预设并加载 YAML，也可用 CLI 的 `--rc-config` 复跑冻结参数。 [RC1 实拍评价、参数与命令](docs/reports/2026-12-01-production-rc/README.md)
 
+`PollenEDF-Native` 是冻结 RC07 配方的 Windows x64 CPU 引擎。构建后在 GUI 选择同名预设，或用 CLI 的 `--preset PollenEDF-Native`。 [构建、运行和 C ABI](docs/pollen-edf-native-v11.md) · [V1.1 实拍实验报告](docs/reports/production-native-v11/report.html)
+
 以下命令使用固定的原生 focus-stack。
 
 ```powershell

@@ -17,6 +17,7 @@ from .images import FORMATS, Cancelled, absolute_path, check_cancel, png_info, s
 from .process_runner import Progress, log_tail, run_process
 
 if TYPE_CHECKING:
+    from .native_engine import NativeCapabilities, NativeOptions
     from .pollen_algorithm import PollenEDFOptions
     from .pollen_engine import PollenEDFCapabilities
 
@@ -112,7 +113,7 @@ class EngineOptions:
 class FusionRequest:
     inputs: tuple[Path, ...]
     output_dir: Path
-    options: EngineOptions | PollenEDFOptions = field(default_factory=EngineOptions)
+    options: EngineOptions | PollenEDFOptions | NativeOptions = field(default_factory=EngineOptions)
     timeout_s: float = 1200.0
     cancel: Event = field(default_factory=Event)
     progress: Progress | None = None
@@ -137,8 +138,8 @@ class FusionResult:
 
 
 class FusionEngine(Protocol):
-    def validate_environment(self) -> EngineCapabilities | PollenEDFCapabilities: ...
-    def get_capabilities(self) -> EngineCapabilities | PollenEDFCapabilities: ...
+    def validate_environment(self) -> EngineCapabilities | PollenEDFCapabilities | NativeCapabilities: ...
+    def get_capabilities(self) -> EngineCapabilities | PollenEDFCapabilities | NativeCapabilities: ...
     def fuse(self, request: FusionRequest) -> FusionResult: ...
     def cancel(self) -> None: ...
 
