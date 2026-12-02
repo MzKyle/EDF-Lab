@@ -1,0 +1,2349 @@
+{
+  "numerical": {
+    "20250423_000246_v004": {
+      "size": [
+        4096,
+        3000
+      ],
+      "equal_pixels": 12287733,
+      "equal_fraction": 0.999978271484375,
+      "max_channel_delta": 1,
+      "worst_xy": [
+        2224,
+        14
+      ],
+      "mae": 7.242838541666667e-06,
+      "rmse": 0.0026912522255757945,
+      "psnr_db": 99.53171556910434,
+      "ssim": 0.9999999170791986,
+      "hist_max_channel": [
+        12287733,
+        267
+      ],
+      "bgr_mean_signed_delta": [
+        8.138019325087953e-08,
+        -7.324218529447535e-07,
+        7.324218813664629e-07
+      ],
+      "tile_boundary": {
+        "pixels": 492720,
+        "max": 1,
+        "mean_max_channel": 1.8265952264978082e-05,
+        "interior_mean_max_channel": 2.1873156042077848e-05
+      },
+      "rc07_sha256": "1104e71cefaba304d8ad8e689c4bdacf10110beb8acec999460d4b375817934f",
+      "native_sha256": "eb2b2970829310f273bdcc88a61241a4c3b83a4c51915d841cfd52b5d89f444c",
+      "layers": 50,
+      "reference": "E:\\Focus_stack\\Pollen-EDF-Lab\\artifacts\\production-native-v11-20261202\\reference\\001-t4-20250423_000246_v004\\fused.png",
+      "candidate": "E:\\Focus_stack\\Pollen-EDF-Lab\\artifacts\\production-native-v11-20261202\\native-final\\001-t12-20250423_000246_v004\\fused.png",
+      "worst_crop": {
+        "rc07": {
+          "file": "rc07.png",
+          "sha256": "c92f647948af277d49234778849d5a9e37c8e72894133a50ae8214bda63345db"
+        },
+        "native": {
+          "file": "native.png",
+          "sha256": "4de7b756aedc35ed7a97fa1b1a96d271bd8bdb635df2faac50cf27c0945d543d"
+        },
+        "difference": {
+          "file": "difference.png",
+          "sha256": "494336b6ef48d83479847c41e190f04e240d74c489faeb7dc90633b0cf7a3e76"
+        }
+      }
+    },
+    "20250423_000246_v008": {
+      "size": [
+        4096,
+        3000
+      ],
+      "equal_pixels": 12287878,
+      "equal_fraction": 0.9999900716145833,
+      "max_channel_delta": 1,
+      "worst_xy": [
+        936,
+        0
+      ],
+      "mae": 3.3908420138888887e-06,
+      "rmse": 0.0018414239093399677,
+      "psnr_db": 102.82772805266953,
+      "ssim": 0.9999999488086025,
+      "hist_max_channel": [
+        12287878,
+        122
+      ],
+      "bgr_mean_signed_delta": [
+        -7.324218813664629e-07,
+        -8.951822962899314e-07,
+        -1.0579427112133999e-06
+      ],
+      "tile_boundary": {
+        "pixels": 492720,
+        "max": 1,
+        "mean_max_channel": 6.0886507549926935e-06,
+        "interior_mean_max_channel": 1.0088781275221954e-05
+      },
+      "rc07_sha256": "fc48244eb708475a122cd31523f6a268f8cec78f297740c3a87e370013e5422b",
+      "native_sha256": "d1e2312b94f74b62a9905463bc387e9c2fec43922b61fb5a66a8738b9787fd43",
+      "layers": 29,
+      "reference": "E:\\Focus_stack\\Pollen-EDF-Lab\\artifacts\\production-native-v11-20261202\\reference\\002-t4-20250423_000246_v008\\fused.png",
+      "candidate": "E:\\Focus_stack\\Pollen-EDF-Lab\\artifacts\\production-native-v11-20261202\\native-final\\002-t12-20250423_000246_v008\\fused.png",
+      "worst_crop": {
+        "rc07": {
+          "file": "rc07.png",
+          "sha256": "582897fcd41625b184ee048890c4845a68065534287a1eaeced939275dee6a54"
+        },
+        "native": {
+          "file": "native.png",
+          "sha256": "575d9597b73080637cc01b80bc6494c48db8ed92bc1187c91d95efa2c2582eb4"
+        },
+        "difference": {
+          "file": "difference.png",
+          "sha256": "97e96bb6bb4f6f4aaa3a54409ee4bb0e04de07d1c801a947d6bace63976198a2"
+        }
+      }
+    },
+    "20250423_000907_v009": {
+      "size": [
+        4096,
+        3000
+      ],
+      "equal_pixels": 12287879,
+      "equal_fraction": 0.9999901529947917,
+      "max_channel_delta": 1,
+      "worst_xy": [
+        1652,
+        2
+      ],
+      "mae": 3.2823350694444445e-06,
+      "rmse": 0.001811721576138134,
+      "psnr_db": 102.96897447958558,
+      "ssim": 0.9999999548252841,
+      "hist_max_channel": [
+        12287879,
+        121
+      ],
+      "bgr_mean_signed_delta": [
+        9.765625037516656e-07,
+        2.4414063659605745e-07,
+        -6.51041659693874e-07
+      ],
+      "tile_boundary": {
+        "pixels": 492720,
+        "max": 1,
+        "mean_max_channel": 1.6236402013313848e-05,
+        "interior_mean_max_channel": 9.58010322773177e-06
+      },
+      "rc07_sha256": "8cbf0588f4492259e26163c4234d935e0b417e17938fe918bc08cb5bf599e7a2",
+      "native_sha256": "e75fc5669eb2c21c407a67f540aa7652f19a73fb20d3ff60f9efd9794ee8e100",
+      "layers": 50,
+      "reference": "E:\\Focus_stack\\Pollen-EDF-Lab\\artifacts\\production-native-v11-20261202\\reference\\003-t4-20250423_000907_v009\\fused.png",
+      "candidate": "E:\\Focus_stack\\Pollen-EDF-Lab\\artifacts\\production-native-v11-20261202\\native-final\\003-t12-20250423_000907_v009\\fused.png",
+      "worst_crop": {
+        "rc07": {
+          "file": "rc07.png",
+          "sha256": "9161ac975d3a9f7b5542583963c47a807630cda12b6ae03c0127f721190303ed"
+        },
+        "native": {
+          "file": "native.png",
+          "sha256": "b9aae3637d716c6858e973c7a877bfda1268edd1b037f30b242f585beefe8256"
+        },
+        "difference": {
+          "file": "difference.png",
+          "sha256": "36cc7a58cad7c4a8318e7f5c21e5a7859b8a56eebc08d4630e3c910f5dba499e"
+        }
+      }
+    },
+    "20250423_004157_v005": {
+      "size": [
+        4096,
+        3000
+      ],
+      "equal_pixels": 12287846,
+      "equal_fraction": 0.9999874674479167,
+      "max_channel_delta": 1,
+      "worst_xy": [
+        3234,
+        55
+      ],
+      "mae": 4.177517361111111e-06,
+      "rmse": 0.002043897590661311,
+      "psnr_db": 101.92162097438546,
+      "ssim": 0.9999999554684295,
+      "hist_max_channel": [
+        12287846,
+        154
+      ],
+      "bgr_mean_signed_delta": [
+        8.138020746173424e-07,
+        -5.696614664429944e-07,
+        2.44140608174348e-07
+      ],
+      "tile_boundary": {
+        "pixels": 492720,
+        "max": 1,
+        "mean_max_channel": 1.6236402013313848e-05,
+        "interior_mean_max_channel": 1.2377832488927774e-05
+      },
+      "rc07_sha256": "db14a7d09ab5fe48167d8d72cf02f62b0460e67e09b7ebe282c187e5e5211e71",
+      "native_sha256": "ad13a449deaf4505adb33c33dbdf8ef23ae4f7c63ee72f5193f9436af462d72a",
+      "layers": 50,
+      "reference": "E:\\Focus_stack\\Pollen-EDF-Lab\\artifacts\\production-native-v11-20261202\\reference\\004-t4-20250423_004157_v005\\fused.png",
+      "candidate": "E:\\Focus_stack\\Pollen-EDF-Lab\\artifacts\\production-native-v11-20261202\\native-final\\004-t12-20250423_004157_v005\\fused.png",
+      "worst_crop": {
+        "rc07": {
+          "file": "rc07.png",
+          "sha256": "996e1f528af33d8b8b473aa9231a96438b6a1c0f0cd86e34daef4946bf254d22"
+        },
+        "native": {
+          "file": "native.png",
+          "sha256": "90899aa8099991648dea8d04e15113e1432e3456dd525f01f812f3c72c657634"
+        },
+        "difference": {
+          "file": "difference.png",
+          "sha256": "6149c0ecb4f459fd276a9bbb4ede12950edcf1427691170a768c85316dea4e26"
+        }
+      }
+    },
+    "20250423_004157_v014": {
+      "size": [
+        4096,
+        3000
+      ],
+      "equal_pixels": 12287858,
+      "equal_fraction": 0.9999884440104166,
+      "max_channel_delta": 1,
+      "worst_xy": [
+        1302,
+        28
+      ],
+      "mae": 3.851996527777778e-06,
+      "rmse": 0.001962650383480914,
+      "psnr_db": 102.27394473891954,
+      "ssim": 0.999999960016913,
+      "hist_max_channel": [
+        12287858,
+        142
+      ],
+      "bgr_mean_signed_delta": [
+        -9.765625037516656e-07,
+        -8.951822962899314e-07,
+        -8.138020746173424e-08
+      ],
+      "tile_boundary": {
+        "pixels": 492720,
+        "max": 1,
+        "mean_max_channel": 6.0886507549926935e-06,
+        "interior_mean_max_channel": 1.1784374766855894e-05
+      },
+      "rc07_sha256": "83c45240fda4d71d30d0d20cbe1e5a3f5bd085fd62ed3fe3e48bd8455651b224",
+      "native_sha256": "69fe9e1b691cdc6565eecdb3a25da57a98b70d397a63016b8cb13f540b27b9bc",
+      "layers": 50,
+      "reference": "E:\\Focus_stack\\Pollen-EDF-Lab\\artifacts\\production-native-v11-20261202\\reference\\005-t4-20250423_004157_v014\\fused.png",
+      "candidate": "E:\\Focus_stack\\Pollen-EDF-Lab\\artifacts\\production-native-v11-20261202\\native-final\\005-t12-20250423_004157_v014\\fused.png",
+      "worst_crop": {
+        "rc07": {
+          "file": "rc07.png",
+          "sha256": "a502e22be1f5ac62991f0b48fe35c079a5c248c25458ee543c238720cf469def"
+        },
+        "native": {
+          "file": "native.png",
+          "sha256": "7cd8fc102d9c71de31b535f2c051c784ff4517f415d154aa5e66a1c191f4dd49"
+        },
+        "difference": {
+          "file": "difference.png",
+          "sha256": "072b1af25db3d6c2f9fb81cc3a022bbb5e9a5e0118d069b1123d2052efd58869"
+        }
+      }
+    },
+    "20250423_000246_v001": {
+      "size": [
+        4096,
+        3000
+      ],
+      "equal_pixels": 12287762,
+      "equal_fraction": 0.9999806315104167,
+      "max_channel_delta": 1,
+      "worst_xy": [
+        1987,
+        95
+      ],
+      "mae": 6.456163194444444e-06,
+      "rmse": 0.0025408981078438478,
+      "psnr_db": 100.03105861218498,
+      "ssim": 0.9999999274893182,
+      "hist_max_channel": [
+        12287762,
+        238
+      ],
+      "bgr_mean_signed_delta": [
+        8.138020746173424e-07,
+        6.51041659693874e-07,
+        4.882812731921149e-07
+      ],
+      "tile_boundary": {
+        "pixels": 492720,
+        "max": 1,
+        "mean_max_channel": 1.8265952264978082e-05,
+        "interior_mean_max_channel": 1.9414545479208634e-05
+      },
+      "rc07_sha256": "8f8996dda5bab0254c6254fc20aca80a3b4259a8b27bf9b41b774a13f024ffb3",
+      "native_sha256": "3f5b4e2130664f7bc6744f143c439180c11e8c92e247edf5e7dc90037aa08935",
+      "layers": 50,
+      "reference": "E:\\Focus_stack\\Pollen-EDF-Lab\\artifacts\\production-native-v11-20261202\\reference-expanded\\001-t4-20250423_000246_v001\\fused.png",
+      "candidate": "E:\\Focus_stack\\Pollen-EDF-Lab\\artifacts\\production-native-v11-20261202\\soak-121\\001-20250423_000246_v001\\fused.png",
+      "worst_crop": {
+        "rc07": {
+          "file": "rc07.png",
+          "sha256": "a1fe50d4566fe940ec7f8fd5461f6a206f288964cee0f359b499bfdb597c70f1"
+        },
+        "native": {
+          "file": "native.png",
+          "sha256": "00e521d13263d49c348cdecb6e53750901cdd37082c67b5f7af05032d51d5901"
+        },
+        "difference": {
+          "file": "difference.png",
+          "sha256": "6149c0ecb4f459fd276a9bbb4ede12950edcf1427691170a768c85316dea4e26"
+        }
+      }
+    },
+    "20250423_000907_v004": {
+      "size": [
+        4096,
+        3000
+      ],
+      "equal_pixels": 12287863,
+      "equal_fraction": 0.9999888509114583,
+      "max_channel_delta": 1,
+      "worst_xy": [
+        1648,
+        87
+      ],
+      "mae": 3.716362847222222e-06,
+      "rmse": 0.0019277870336793488,
+      "psnr_db": 102.42962251118601,
+      "ssim": 0.9999999498184747,
+      "hist_max_channel": [
+        12287863,
+        137
+      ],
+      "bgr_mean_signed_delta": [
+        4.882812447704055e-07,
+        -3.25520829846937e-07,
+        -8.138020746173424e-08
+      ],
+      "tile_boundary": {
+        "pixels": 492720,
+        "max": 1,
+        "mean_max_channel": 8.118201006656924e-06,
+        "interior_mean_max_channel": 1.1275696719365712e-05
+      },
+      "rc07_sha256": "77d9b943d1fc0e52d5f058743b7fc3d23c7ec779fc10c971b185c3cbd38db67a",
+      "native_sha256": "48cf6c2b79955f6a0fb2e5c20160702647d80789eb9443f7f817b9c59b330926",
+      "layers": 50,
+      "reference": "E:\\Focus_stack\\Pollen-EDF-Lab\\artifacts\\production-native-v11-20261202\\reference-expanded\\002-t4-20250423_000907_v004\\fused.png",
+      "candidate": "E:\\Focus_stack\\Pollen-EDF-Lab\\artifacts\\production-native-v11-20261202\\soak-121\\003-20250423_000907_v004\\fused.png",
+      "worst_crop": {
+        "rc07": {
+          "file": "rc07.png",
+          "sha256": "7b28b64d1522f7f84ff602febd32ecd369c0d8ec6b8eb624f55c141fd9066ac4"
+        },
+        "native": {
+          "file": "native.png",
+          "sha256": "fb9c96008a5cb41e1bdb34728122d5f73de3a3b3f99763dacdbe58c5dd298987"
+        },
+        "difference": {
+          "file": "difference.png",
+          "sha256": "6149c0ecb4f459fd276a9bbb4ede12950edcf1427691170a768c85316dea4e26"
+        }
+      }
+    },
+    "20250423_000907_v015": {
+      "size": [
+        4096,
+        3000
+      ],
+      "equal_pixels": 12287901,
+      "equal_fraction": 0.999991943359375,
+      "max_channel_delta": 1,
+      "worst_xy": [
+        956,
+        5
+      ],
+      "mae": 2.685546875e-06,
+      "rmse": 0.0016387638252658618,
+      "psnr_db": 103.84047623677459,
+      "ssim": 0.9999999644285942,
+      "hist_max_channel": [
+        12287901,
+        99
+      ],
+      "bgr_mean_signed_delta": [
+        4.069010373086712e-07,
+        0.0,
+        8.138020888281972e-07
+      ],
+      "tile_boundary": {
+        "pixels": 492720,
+        "max": 1,
+        "mean_max_channel": 4.059100503328462e-06,
+        "interior_mean_max_channel": 8.223628434424617e-06
+      },
+      "rc07_sha256": "09e7940bccc5e972e360d9d49eaf1bfcc2470e3f6ce6d0e19257fefb0490052f",
+      "native_sha256": "fadcc3ed9061310cfb1ccc2449fa34b55a1e0e4f92bc81dac6e4895257a62d0f",
+      "layers": 50,
+      "reference": "E:\\Focus_stack\\Pollen-EDF-Lab\\artifacts\\production-native-v11-20261202\\reference-expanded\\003-t4-20250423_000907_v015\\fused.png",
+      "candidate": "E:\\Focus_stack\\Pollen-EDF-Lab\\artifacts\\production-native-v11-20261202\\soak-121\\005-20250423_000907_v015\\fused.png",
+      "worst_crop": {
+        "rc07": {
+          "file": "rc07.png",
+          "sha256": "e7b6b221aa7671a1533010b1ba6f98dd2b68d9f106751de31e6a015ae1662457"
+        },
+        "native": {
+          "file": "native.png",
+          "sha256": "8ee4db72fe5ddb032c47f0a61bcc33ab938d7e37bd747c61e31770e44d335345"
+        },
+        "difference": {
+          "file": "difference.png",
+          "sha256": "d39eafc68a45dde8c848553e239a9e76db9e50de4ca69bd704437c33abd4da2f"
+        }
+      }
+    },
+    "20250423_004157_v001": {
+      "size": [
+        4096,
+        3000
+      ],
+      "equal_pixels": 12287812,
+      "equal_fraction": 0.9999847005208333,
+      "max_channel_delta": 1,
+      "worst_xy": [
+        3320,
+        10
+      ],
+      "mae": 5.0998263888888885e-06,
+      "rmse": 0.0022582795196540418,
+      "psnr_db": 101.05524969011329,
+      "ssim": 0.999999941589576,
+      "hist_max_channel": [
+        12287812,
+        188
+      ],
+      "bgr_mean_signed_delta": [
+        -8.951822962899314e-07,
+        -8.138022167258896e-08,
+        8.138020746173424e-07
+      ],
+      "tile_boundary": {
+        "pixels": 492720,
+        "max": 1,
+        "mean_max_channel": 1.2177301509985387e-05,
+        "interior_mean_max_channel": 1.542990077386887e-05
+      },
+      "rc07_sha256": "3c51125f7204f88a2b4775ae92a0127666cc7885ebae4e7e72ddf00f5141a22f",
+      "native_sha256": "d5258837df9c01d8a726863d9d49685f864e9df54c9b3f0d15267c8000dff27a",
+      "layers": 50,
+      "reference": "E:\\Focus_stack\\Pollen-EDF-Lab\\artifacts\\production-native-v11-20261202\\reference-expanded\\004-t4-20250423_004157_v001\\fused.png",
+      "candidate": "E:\\Focus_stack\\Pollen-EDF-Lab\\artifacts\\production-native-v11-20261202\\soak-121\\006-20250423_004157_v001\\fused.png",
+      "worst_crop": {
+        "rc07": {
+          "file": "rc07.png",
+          "sha256": "0cf436df69cb794d6b63d500f6d56f8d4c6a14a2aa63154ff4d6aedba2a28641"
+        },
+        "native": {
+          "file": "native.png",
+          "sha256": "bb4386c1610c699a8b1dc27133524edde1436875d7cc26c3c75d7f8dab538bca"
+        },
+        "difference": {
+          "file": "difference.png",
+          "sha256": "146e10d3aaf37ecf601e6e8760ad4e5d8eb0426f93576b438387bd5b177946d3"
+        }
+      }
+    },
+    "20250423_004157_v002": {
+      "size": [
+        4096,
+        3000
+      ],
+      "equal_pixels": 12287831,
+      "equal_fraction": 0.9999862467447916,
+      "max_channel_delta": 1,
+      "worst_xy": [
+        3925,
+        26
+      ],
+      "mae": 4.584418402777778e-06,
+      "rmse": 0.00214112549907234,
+      "psnr_db": 101.51796113661335,
+      "ssim": 0.9999999502155008,
+      "hist_max_channel": [
+        12287831,
+        169
+      ],
+      "bgr_mean_signed_delta": [
+        -6.51041659693874e-07,
+        -1.627604149234685e-07,
+        -5.696614664429944e-07
+      ],
+      "tile_boundary": {
+        "pixels": 492720,
+        "max": 1,
+        "mean_max_channel": 2.0295502516642313e-05,
+        "interior_mean_max_channel": 1.3479968258489836e-05
+      },
+      "rc07_sha256": "994e0ba1f05140ec7703d67a2ae382a2154cc38278c38c41809f48da1338417f",
+      "native_sha256": "0a7fbc309336883352f20e1e48f53f5332fc835a0cd0ea47ca3fc9e1c0948113",
+      "layers": 50,
+      "reference": "E:\\Focus_stack\\Pollen-EDF-Lab\\artifacts\\production-native-v11-20261202\\reference-expanded\\005-t4-20250423_004157_v002\\fused.png",
+      "candidate": "E:\\Focus_stack\\Pollen-EDF-Lab\\artifacts\\production-native-v11-20261202\\soak-121\\007-20250423_004157_v002\\fused.png",
+      "worst_crop": {
+        "rc07": {
+          "file": "rc07.png",
+          "sha256": "eb1a5f7074f2d194c635669b5d7d70708cd0f60365e74d585c8da6d5896f78b3"
+        },
+        "native": {
+          "file": "native.png",
+          "sha256": "b3b1bf4b65e34ce259e66bc93701ad21c372eeaf7d881b192fe4f3cebcc91275"
+        },
+        "difference": {
+          "file": "difference.png",
+          "sha256": "f313d68252b330878fba2a8240d41916dd478208394b661293adec93308ce9e3"
+        }
+      }
+    },
+    "20250423_004157_v003": {
+      "size": [
+        4096,
+        3000
+      ],
+      "equal_pixels": 12287784,
+      "equal_fraction": 0.999982421875,
+      "max_channel_delta": 1,
+      "worst_xy": [
+        925,
+        4
+      ],
+      "mae": 5.859375e-06,
+      "rmse": 0.002420614591379636,
+      "psnr_db": 100.45229067124077,
+      "ssim": 0.9999999331417694,
+      "hist_max_channel": [
+        12287784,
+        216
+      ],
+      "bgr_mean_signed_delta": [
+        4.0690105151952594e-07,
+        1.2207031261368684e-06,
+        6.51041659693874e-07
+      ],
+      "tile_boundary": {
+        "pixels": 492720,
+        "max": 1,
+        "mean_max_channel": 2.4354603019970774e-05,
+        "interior_mean_max_channel": 1.7295053614666207e-05
+      },
+      "rc07_sha256": "d00add486e89415c3288bcc16e9b0a73ea890bf2e9269ed2e4c823ef8032ce11",
+      "native_sha256": "3b022d33af9ef9a65ccd12723b93760e02e9b67595df5b5b3776a2699f6ace06",
+      "layers": 50,
+      "reference": "E:\\Focus_stack\\Pollen-EDF-Lab\\artifacts\\production-native-v11-20261202\\reference-expanded\\006-t4-20250423_004157_v003\\fused.png",
+      "candidate": "E:\\Focus_stack\\Pollen-EDF-Lab\\artifacts\\production-native-v11-20261202\\soak-121\\008-20250423_004157_v003\\fused.png",
+      "worst_crop": {
+        "rc07": {
+          "file": "rc07.png",
+          "sha256": "ed14abcd425f36ff40f5803c5128e7a58bf2bd5201e3675309a38660ed5d28c0"
+        },
+        "native": {
+          "file": "native.png",
+          "sha256": "1b339367e01b3ca0eb8ea5d1ae6f5f7f71581d67e93e4c86aa0a20ef13f55457"
+        },
+        "difference": {
+          "file": "difference.png",
+          "sha256": "3c9f375ca63916dad5b2330d5187ccc187c818c27d982089d69add1a88de1d3c"
+        }
+      }
+    },
+    "20250423_004157_v004": {
+      "size": [
+        4096,
+        3000
+      ],
+      "equal_pixels": 12287844,
+      "equal_fraction": 0.9999873046875,
+      "max_channel_delta": 1,
+      "worst_xy": [
+        871,
+        76
+      ],
+      "mae": 4.231770833333333e-06,
+      "rmse": 0.002057126839388698,
+      "psnr_db": 101.86558219920548,
+      "ssim": 0.9999999529890123,
+      "hist_max_channel": [
+        12287844,
+        156
+      ],
+      "bgr_mean_signed_delta": [
+        7.324218813664629e-07,
+        -3.25520829846937e-07,
+        2.44140608174348e-07
+      ],
+      "tile_boundary": {
+        "pixels": 492720,
+        "max": 1,
+        "mean_max_channel": 1.2177301509985387e-05,
+        "interior_mean_max_channel": 1.2716951187254563e-05
+      },
+      "rc07_sha256": "a98f52975411049f3b4232459e41ef527fd201b006771a7b53781513f8527f5c",
+      "native_sha256": "7c05be4fb0c8fa8383f7f43a26742f1b7250c94f4cdbea8a682278a76eb8738d",
+      "layers": 50,
+      "reference": "E:\\Focus_stack\\Pollen-EDF-Lab\\artifacts\\production-native-v11-20261202\\reference-expanded\\007-t4-20250423_004157_v004\\fused.png",
+      "candidate": "E:\\Focus_stack\\Pollen-EDF-Lab\\artifacts\\production-native-v11-20261202\\soak-121\\009-20250423_004157_v004\\fused.png",
+      "worst_crop": {
+        "rc07": {
+          "file": "rc07.png",
+          "sha256": "94a73e2fe06070dc6cba15943cdd1165f5988ef5edab8d25b17fe9063323a09a"
+        },
+        "native": {
+          "file": "native.png",
+          "sha256": "1e7c0dde1083157e00145ff8fda6b38acd41d0fdba1beccd0997f0e23f2f90a3"
+        },
+        "difference": {
+          "file": "difference.png",
+          "sha256": "6149c0ecb4f459fd276a9bbb4ede12950edcf1427691170a768c85316dea4e26"
+        }
+      }
+    },
+    "20250423_004157_v006": {
+      "size": [
+        4096,
+        3000
+      ],
+      "equal_pixels": 12287817,
+      "equal_fraction": 0.999985107421875,
+      "max_channel_delta": 1,
+      "worst_xy": [
+        1954,
+        38
+      ],
+      "mae": 4.964192708333333e-06,
+      "rmse": 0.0022280468371049414,
+      "psnr_db": 101.1723172854458,
+      "ssim": 0.9999999448578811,
+      "hist_max_channel": [
+        12287817,
+        183
+      ],
+      "bgr_mean_signed_delta": [
+        -4.882812447704055e-07,
+        9.76562489540811e-07,
+        -2.4414063659605745e-07
+      ],
+      "tile_boundary": {
+        "pixels": 492720,
+        "max": 1,
+        "mean_max_channel": 1.2177301509985387e-05,
+        "interior_mean_max_channel": 1.5006002400960385e-05
+      },
+      "rc07_sha256": "b76431f9e6de1ab2469f2a2675009866f3e8e2997624440f8b2c028eaf016289",
+      "native_sha256": "512b6177dc71f4e1b075cd048850de68bd11e9f64b0104a84320edf7d7853ad9",
+      "layers": 50,
+      "reference": "E:\\Focus_stack\\Pollen-EDF-Lab\\artifacts\\production-native-v11-20261202\\reference-expanded\\008-t4-20250423_004157_v006\\fused.png",
+      "candidate": "E:\\Focus_stack\\Pollen-EDF-Lab\\artifacts\\production-native-v11-20261202\\soak-121\\011-20250423_004157_v006\\fused.png",
+      "worst_crop": {
+        "rc07": {
+          "file": "rc07.png",
+          "sha256": "178c0985f3fb7a8a55969e9bb0f2dab4834b385270c600ad582e6bb26f741ee7"
+        },
+        "native": {
+          "file": "native.png",
+          "sha256": "6cb79305b8bbc7f9821351c5b1f8de319be1325abf6f92b019a7804f513dce2a"
+        },
+        "difference": {
+          "file": "difference.png",
+          "sha256": "0010f06eb685be6a6be65856e8379a1a04516cbb06cb06ea6c69c6636a6a1241"
+        }
+      }
+    },
+    "20250423_004157_v007": {
+      "size": [
+        4096,
+        3000
+      ],
+      "equal_pixels": 12287851,
+      "equal_fraction": 0.9999878743489583,
+      "max_channel_delta": 1,
+      "worst_xy": [
+        1483,
+        78
+      ],
+      "mae": 4.041883680555556e-06,
+      "rmse": 0.0020104436526686234,
+      "psnr_db": 102.06496549862736,
+      "ssim": 0.9999999582023739,
+      "hist_max_channel": [
+        12287851,
+        149
+      ],
+      "bgr_mean_signed_delta": [
+        -2.44140608174348e-07,
+        -3.25520829846937e-07,
+        6.51041659693874e-07
+      ],
+      "tile_boundary": {
+        "pixels": 492720,
+        "max": 1,
+        "mean_max_channel": 2.6384153271635005e-05,
+        "interior_mean_max_channel": 1.1530035743110804e-05
+      },
+      "rc07_sha256": "b317c48fa2e7942089e71ea3d86deb81fd80720f0fe84d6304900791bef83ad6",
+      "native_sha256": "c489b7a76c860c8a7e530559a875961eac52c367e44111d7544dfd6053819d12",
+      "layers": 50,
+      "reference": "E:\\Focus_stack\\Pollen-EDF-Lab\\artifacts\\production-native-v11-20261202\\reference-expanded\\009-t4-20250423_004157_v007\\fused.png",
+      "candidate": "E:\\Focus_stack\\Pollen-EDF-Lab\\artifacts\\production-native-v11-20261202\\soak-121\\012-20250423_004157_v007\\fused.png",
+      "worst_crop": {
+        "rc07": {
+          "file": "rc07.png",
+          "sha256": "5d0e66ab0b3ede42a682a6a65e9896a6ac7c36d9494fbf286c95b85311b0e16f"
+        },
+        "native": {
+          "file": "native.png",
+          "sha256": "e2a3080e90afa5a5f441eb2c8e2f89dc33e201f179e6472f137b0d9ca990c1fa"
+        },
+        "difference": {
+          "file": "difference.png",
+          "sha256": "6149c0ecb4f459fd276a9bbb4ede12950edcf1427691170a768c85316dea4e26"
+        }
+      }
+    },
+    "20250423_004157_v008": {
+      "size": [
+        4096,
+        3000
+      ],
+      "equal_pixels": 12287820,
+      "equal_fraction": 0.9999853515625,
+      "max_channel_delta": 1,
+      "worst_xy": [
+        463,
+        92
+      ],
+      "mae": 4.8828125e-06,
+      "rmse": 0.0022097086912079614,
+      "psnr_db": 101.24410313171703,
+      "ssim": 0.9999999457930387,
+      "hist_max_channel": [
+        12287820,
+        180
+      ],
+      "bgr_mean_signed_delta": [
+        -1.627604149234685e-07,
+        -3.25520829846937e-07,
+        0.0
+      ],
+      "tile_boundary": {
+        "pixels": 492720,
+        "max": 1,
+        "mean_max_channel": 2.0295502516642313e-05,
+        "interior_mean_max_channel": 1.4412544678888505e-05
+      },
+      "rc07_sha256": "6753e62ec954c50216d3595b594c51c2c40e1c174b8493afa736f0d6caa8a00b",
+      "native_sha256": "de25de27bd7cd9b6c71c903c2ef261c05840b49051b347fc837aea07282e5620",
+      "layers": 50,
+      "reference": "E:\\Focus_stack\\Pollen-EDF-Lab\\artifacts\\production-native-v11-20261202\\reference-expanded\\010-t4-20250423_004157_v008\\fused.png",
+      "candidate": "E:\\Focus_stack\\Pollen-EDF-Lab\\artifacts\\production-native-v11-20261202\\soak-121\\013-20250423_004157_v008\\fused.png",
+      "worst_crop": {
+        "rc07": {
+          "file": "rc07.png",
+          "sha256": "1236bed096b25ca74e38b0b37d885e8d7d92f1f6d724c6e6552e111e4eb5fa98"
+        },
+        "native": {
+          "file": "native.png",
+          "sha256": "c9156f80fa5c1d32daf59d20e659f7fc4d67c6ad1d329c0b3cf5c3ef52c4b72b"
+        },
+        "difference": {
+          "file": "difference.png",
+          "sha256": "6149c0ecb4f459fd276a9bbb4ede12950edcf1427691170a768c85316dea4e26"
+        }
+      }
+    },
+    "20250423_004157_v009": {
+      "size": [
+        4096,
+        3000
+      ],
+      "equal_pixels": 12287859,
+      "equal_fraction": 0.999988525390625,
+      "max_channel_delta": 1,
+      "worst_xy": [
+        3937,
+        6
+      ],
+      "mae": 3.824869791666666e-06,
+      "rmse": 0.0019557274328665195,
+      "psnr_db": 102.30463705619628,
+      "ssim": 0.9999999591602542,
+      "hist_max_channel": [
+        12287859,
+        141
+      ],
+      "bgr_mean_signed_delta": [
+        2.44140608174348e-07,
+        8.951822962899314e-07,
+        -1.3834635410603369e-06
+      ],
+      "tile_boundary": {
+        "pixels": 492720,
+        "max": 1,
+        "mean_max_channel": 8.118201006656924e-06,
+        "interior_mean_max_channel": 1.16148154176925e-05
+      },
+      "rc07_sha256": "a23ecc9c7da3c4c3fe041ef0f4c05126416ac5cbcbcb48620cc21f61aacc48da",
+      "native_sha256": "7b84db526ac9e8055a4160624b400937772b3cd6c59f5bf5443df08e60abd17e",
+      "layers": 50,
+      "reference": "E:\\Focus_stack\\Pollen-EDF-Lab\\artifacts\\production-native-v11-20261202\\reference-expanded\\011-t4-20250423_004157_v009\\fused.png",
+      "candidate": "E:\\Focus_stack\\Pollen-EDF-Lab\\artifacts\\production-native-v11-20261202\\soak-121\\014-20250423_004157_v009\\fused.png",
+      "worst_crop": {
+        "rc07": {
+          "file": "rc07.png",
+          "sha256": "13ca7aa770eb3bc3ccea52bf642f2e02175413ae268a1ad10feb615df35d54ef"
+        },
+        "native": {
+          "file": "native.png",
+          "sha256": "e6eb858442d7600c8463a0678b3d36017b0daf9edab6039c76e16f609c22cb65"
+        },
+        "difference": {
+          "file": "difference.png",
+          "sha256": "a79d0cecd8f9a5ed9ce06364340db50a4253863454882a37c795fd88816c9032"
+        }
+      }
+    },
+    "20250423_004157_v010": {
+      "size": [
+        4096,
+        3000
+      ],
+      "equal_pixels": 12287851,
+      "equal_fraction": 0.9999878743489583,
+      "max_channel_delta": 1,
+      "worst_xy": [
+        1680,
+        38
+      ],
+      "mae": 4.041883680555556e-06,
+      "rmse": 0.0020104436526686234,
+      "psnr_db": 102.06496549862736,
+      "ssim": 0.9999999540848442,
+      "hist_max_channel": [
+        12287851,
+        149
+      ],
+      "bgr_mean_signed_delta": [
+        0.0,
+        -4.0690105151952594e-07,
+        4.882812447704055e-07
+      ],
+      "tile_boundary": {
+        "pixels": 492720,
+        "max": 1,
+        "mean_max_channel": 1.2177301509985387e-05,
+        "interior_mean_max_channel": 1.2123493465182683e-05
+      },
+      "rc07_sha256": "c448052b6e5d5172af983bf3981e93450489367b33fc39eb7c47bfad91fadd16",
+      "native_sha256": "2fee2abb783d520fb5a677e7e7808d13a6a9e9c1b3c26071f84c474ede716de5",
+      "layers": 50,
+      "reference": "E:\\Focus_stack\\Pollen-EDF-Lab\\artifacts\\production-native-v11-20261202\\reference-expanded\\012-t4-20250423_004157_v010\\fused.png",
+      "candidate": "E:\\Focus_stack\\Pollen-EDF-Lab\\artifacts\\production-native-v11-20261202\\soak-121\\015-20250423_004157_v010\\fused.png",
+      "worst_crop": {
+        "rc07": {
+          "file": "rc07.png",
+          "sha256": "08911044a419ca90f3d191b0c9a3afcdbfed957d3407721a66008b7da51921d6"
+        },
+        "native": {
+          "file": "native.png",
+          "sha256": "bb17fe78f1248356cb3af73f5340269b00b1fc4d2b234abeda0873ef57c0dace"
+        },
+        "difference": {
+          "file": "difference.png",
+          "sha256": "0010f06eb685be6a6be65856e8379a1a04516cbb06cb06ea6c69c6636a6a1241"
+        }
+      }
+    },
+    "20250423_004157_v011": {
+      "size": [
+        4096,
+        3000
+      ],
+      "equal_pixels": 12287832,
+      "equal_fraction": 0.999986328125,
+      "max_channel_delta": 1,
+      "worst_xy": [
+        3846,
+        42
+      ],
+      "mae": 4.557291666666667e-06,
+      "rmse": 0.0021347814095749166,
+      "psnr_db": 101.54373536549146,
+      "ssim": 0.9999999490830151,
+      "hist_max_channel": [
+        12287832,
+        168
+      ],
+      "bgr_mean_signed_delta": [
+        5.696614522321397e-07,
+        3.25520829846937e-07,
+        -1.2207031261368684e-06
+      ],
+      "tile_boundary": {
+        "pixels": 492720,
+        "max": 1,
+        "mean_max_channel": 1.4206851761649618e-05,
+        "interior_mean_max_channel": 1.3649527607653231e-05
+      },
+      "rc07_sha256": "3e81f84ebe78039d928eee1c99a5084b1969bb17b3e6996ebfa628ea9125895f",
+      "native_sha256": "f900f94d50a9ebe6aa3a21717be1359055f7ec6699fc141c193695b17932e4a2",
+      "layers": 50,
+      "reference": "E:\\Focus_stack\\Pollen-EDF-Lab\\artifacts\\production-native-v11-20261202\\reference-expanded\\013-t4-20250423_004157_v011\\fused.png",
+      "candidate": "E:\\Focus_stack\\Pollen-EDF-Lab\\artifacts\\production-native-v11-20261202\\soak-121\\016-20250423_004157_v011\\fused.png",
+      "worst_crop": {
+        "rc07": {
+          "file": "rc07.png",
+          "sha256": "381bd8cadb04acecfc841535d093aadda985447de1f4904b496d42a1d3473d4d"
+        },
+        "native": {
+          "file": "native.png",
+          "sha256": "ca5ef21ab1abb6c3c2408a5eedf6ea83f83b9a57c5435691e1daea048282ba3c"
+        },
+        "difference": {
+          "file": "difference.png",
+          "sha256": "11815f6545f17e933d63588033161b68396f026693f91a18b1b896456910c00b"
+        }
+      }
+    },
+    "20250423_004157_v012": {
+      "size": [
+        4096,
+        3000
+      ],
+      "equal_pixels": 12287845,
+      "equal_fraction": 0.9999873860677083,
+      "max_channel_delta": 1,
+      "worst_xy": [
+        583,
+        60
+      ],
+      "mae": 4.204644097222222e-06,
+      "rmse": 0.0020505228838572425,
+      "psnr_db": 101.89351120104718,
+      "ssim": 0.9999999558142642,
+      "hist_max_channel": [
+        12287845,
+        155
+      ],
+      "bgr_mean_signed_delta": [
+        7.324218529447535e-07,
+        1.627604149234685e-07,
+        -1.1393229044642794e-06
+      ],
+      "tile_boundary": {
+        "pixels": 492720,
+        "max": 1,
+        "mean_max_channel": 1.2177301509985387e-05,
+        "interior_mean_max_channel": 1.2632171512672866e-05
+      },
+      "rc07_sha256": "2958682e98d3686c54fef5181e73b224960745b1fb534672ea5c252b04ed4f08",
+      "native_sha256": "af9e2dc7b3b54d0bd5ffe627f41c4a393a998829487e482c058838c2a8232b29",
+      "layers": 50,
+      "reference": "E:\\Focus_stack\\Pollen-EDF-Lab\\artifacts\\production-native-v11-20261202\\reference-expanded\\014-t4-20250423_004157_v012\\fused.png",
+      "candidate": "E:\\Focus_stack\\Pollen-EDF-Lab\\artifacts\\production-native-v11-20261202\\soak-121\\017-20250423_004157_v012\\fused.png",
+      "worst_crop": {
+        "rc07": {
+          "file": "rc07.png",
+          "sha256": "bc1d6116efe22e00ef942228f4b43de251eca7bca436b1e30bbd6c08300aa44d"
+        },
+        "native": {
+          "file": "native.png",
+          "sha256": "a82ab6db6edf2676ef1c079aff5d0a1d6d756b462434fd8695a8aada314bfe32"
+        },
+        "difference": {
+          "file": "difference.png",
+          "sha256": "6149c0ecb4f459fd276a9bbb4ede12950edcf1427691170a768c85316dea4e26"
+        }
+      }
+    },
+    "20250423_004157_v013": {
+      "size": [
+        4096,
+        3000
+      ],
+      "equal_pixels": 12287869,
+      "equal_fraction": 0.9999893391927084,
+      "max_channel_delta": 1,
+      "worst_xy": [
+        621,
+        79
+      ],
+      "mae": 3.5536024305555557e-06,
+      "rmse": 0.001885100111547277,
+      "psnr_db": 102.62411522619246,
+      "ssim": 0.9999999607934602,
+      "hist_max_channel": [
+        12287869,
+        131
+      ],
+      "bgr_mean_signed_delta": [
+        -8.951822962899314e-07,
+        -5.696614664429944e-07,
+        -8.138022167258896e-08
+      ],
+      "tile_boundary": {
+        "pixels": 492720,
+        "max": 1,
+        "mean_max_channel": 8.118201006656924e-06,
+        "interior_mean_max_channel": 1.076701867187553e-05
+      },
+      "rc07_sha256": "1943b153734a92fc498a7e821fdb82e7649c95ccf76146102de2a37481d0c22f",
+      "native_sha256": "cb5b26c8a1a3c1fd6a25366e7c05dd0350a9d793f749b8e0db7c312ab05fa2e2",
+      "layers": 50,
+      "reference": "E:\\Focus_stack\\Pollen-EDF-Lab\\artifacts\\production-native-v11-20261202\\reference-expanded\\015-t4-20250423_004157_v013\\fused.png",
+      "candidate": "E:\\Focus_stack\\Pollen-EDF-Lab\\artifacts\\production-native-v11-20261202\\soak-121\\018-20250423_004157_v013\\fused.png",
+      "worst_crop": {
+        "rc07": {
+          "file": "rc07.png",
+          "sha256": "565c090febccf9e8ac29c1f75eed4fdde9d4e534ff905abfea0762bcac4eb514"
+        },
+        "native": {
+          "file": "native.png",
+          "sha256": "840b3ee927d65ce3031376cea829d1d13fcc52b60f239bba73eb58f889a233f4"
+        },
+        "difference": {
+          "file": "difference.png",
+          "sha256": "6149c0ecb4f459fd276a9bbb4ede12950edcf1427691170a768c85316dea4e26"
+        }
+      }
+    },
+    "20250423_004157_v015": {
+      "size": [
+        4096,
+        3000
+      ],
+      "equal_pixels": 12287839,
+      "equal_fraction": 0.9999868977864583,
+      "max_channel_delta": 1,
+      "worst_xy": [
+        678,
+        11
+      ],
+      "mae": 4.367404513888889e-06,
+      "rmse": 0.002089833609139467,
+      "psnr_db": 101.72856942243159,
+      "ssim": 0.9999999509995887,
+      "hist_max_channel": [
+        12287839,
+        161
+      ],
+      "bgr_mean_signed_delta": [
+        6.51041659693874e-07,
+        9.76562489540811e-07,
+        -8.138022167258896e-08
+      ],
+      "tile_boundary": {
+        "pixels": 492720,
+        "max": 1,
+        "mean_max_channel": 1.4206851761649618e-05,
+        "interior_mean_max_channel": 1.3056069885581351e-05
+      },
+      "rc07_sha256": "5b3d812f3798e67a065b7348da7a826f4c338e5d59032d7c0b068a98a49f595f",
+      "native_sha256": "1a42b13a87d3c0c7dd081d26b17945bec36e0a2281cf884b7ac286a89b463cce",
+      "layers": 50,
+      "reference": "E:\\Focus_stack\\Pollen-EDF-Lab\\artifacts\\production-native-v11-20261202\\reference-expanded\\016-t4-20250423_004157_v015\\fused.png",
+      "candidate": "E:\\Focus_stack\\Pollen-EDF-Lab\\artifacts\\production-native-v11-20261202\\soak-121\\020-20250423_004157_v015\\fused.png",
+      "worst_crop": {
+        "rc07": {
+          "file": "rc07.png",
+          "sha256": "34ef3c178c6ba1f7567a43eb19b84e2574f54c19b334e12309f39caeed6aac4e"
+        },
+        "native": {
+          "file": "native.png",
+          "sha256": "b8287c72db63e79ea939d7b2f30c34bab86e37160833daae85c9c4c2684601ad"
+        },
+        "difference": {
+          "file": "difference.png",
+          "sha256": "03db428c59474920f9ea73cc928f01e6ae323304f1121a1e520d13a181c885a4"
+        }
+      }
+    },
+    "20250423_004157_v016": {
+      "size": [
+        4096,
+        3000
+      ],
+      "equal_pixels": 12287874,
+      "equal_fraction": 0.99998974609375,
+      "max_channel_delta": 1,
+      "worst_xy": [
+        368,
+        63
+      ],
+      "mae": 3.41796875e-06,
+      "rmse": 0.0018487749322186303,
+      "psnr_db": 102.79312273157446,
+      "ssim": 0.9999999629300153,
+      "hist_max_channel": [
+        12287874,
+        126
+      ],
+      "bgr_mean_signed_delta": [
+        -3.25520829846937e-07,
+        -3.25520829846937e-07,
+        1.1393229044642794e-06
+      ],
+      "tile_boundary": {
+        "pixels": 492720,
+        "max": 1,
+        "mean_max_channel": 6.0886507549926935e-06,
+        "interior_mean_max_channel": 1.0427899973548742e-05
+      },
+      "rc07_sha256": "63457c42a479ea9526cdeec0920a124c6b117d71cc70adb074e520c7df7df9b0",
+      "native_sha256": "5f1163f5bae1c31b51e78cfd2adb0e1f41ee4d1be4b469dfd9c0916883d8ec82",
+      "layers": 50,
+      "reference": "E:\\Focus_stack\\Pollen-EDF-Lab\\artifacts\\production-native-v11-20261202\\reference-expanded\\017-t4-20250423_004157_v016\\fused.png",
+      "candidate": "E:\\Focus_stack\\Pollen-EDF-Lab\\artifacts\\production-native-v11-20261202\\soak-121\\021-20250423_004157_v016\\fused.png",
+      "worst_crop": {
+        "rc07": {
+          "file": "rc07.png",
+          "sha256": "53e41d4ef19ff727d5a02d7e2e27c679c041a17b6f7ee16bcbb988fb735146d5"
+        },
+        "native": {
+          "file": "native.png",
+          "sha256": "00f69befdc0cdd6dc61512ab580057b8758a313e44ef6d8f600d1321fdd81da6"
+        },
+        "difference": {
+          "file": "difference.png",
+          "sha256": "6149c0ecb4f459fd276a9bbb4ede12950edcf1427691170a768c85316dea4e26"
+        }
+      }
+    },
+    "20250423_000246_v002": {
+      "size": [
+        4096,
+        3000
+      ],
+      "equal_pixels": 12287753,
+      "equal_fraction": 0.9999798990885417,
+      "max_channel_delta": 1,
+      "worst_xy": [
+        2496,
+        37
+      ],
+      "mae": 6.7003038194444446e-06,
+      "rmse": 0.002588494508289412,
+      "psnr_db": 99.86985865015343,
+      "ssim": 0.9999999228850697,
+      "hist_max_channel": [
+        12287753,
+        247
+      ],
+      "bgr_mean_signed_delta": [
+        -4.0690105151952594e-07,
+        -8.138019325087953e-08,
+        4.0690105151952594e-07
+      ],
+      "tile_boundary": {
+        "pixels": 492720,
+        "max": 1,
+        "mean_max_channel": 1.6236402013313848e-05,
+        "interior_mean_max_channel": 2.0262342225025604e-05
+      },
+      "rc07_sha256": "6761cf1cc2924809fab07ddc825d07cfe13b1df283a4cf0f37e844fdb4c7508c",
+      "native_sha256": "e38333a36128819f59401087c17491cbbff0bda99d92fad9364b1d6569da5fe4",
+      "layers": 50,
+      "reference": "E:\\Focus_stack\\Pollen-EDF-Lab\\artifacts\\production-native-v11-20261202\\reference-expanded\\018-t4-20250423_000246_v002\\fused.png",
+      "candidate": "E:\\Focus_stack\\Pollen-EDF-Lab\\artifacts\\production-native-v11-20261202\\soak-121\\022-20250423_000246_v002\\fused.png",
+      "worst_crop": {
+        "rc07": {
+          "file": "rc07.png",
+          "sha256": "7644ea91799493a847647f5f7117fd8d17e4945f12897d01ed0fcf1f195a7f5b"
+        },
+        "native": {
+          "file": "native.png",
+          "sha256": "f6b37e8127144be423c7501ac4861fbd66f8d63a10903be7b6ac7b1f2de7c8fe"
+        },
+        "difference": {
+          "file": "difference.png",
+          "sha256": "5402f92fb440fd6517ce9357c8409d38f04ee24420d5b5e1fb1bf0d16552c770"
+        }
+      }
+    },
+    "20250423_000246_v003": {
+      "size": [
+        4096,
+        3000
+      ],
+      "equal_pixels": 12287766,
+      "equal_fraction": 0.99998095703125,
+      "max_channel_delta": 1,
+      "worst_xy": [
+        290,
+        20
+      ],
+      "mae": 6.34765625e-06,
+      "rmse": 0.002519455546343297,
+      "psnr_db": 100.10466960864866,
+      "ssim": 0.9999999320394114,
+      "hist_max_channel": [
+        12287766,
+        234
+      ],
+      "bgr_mean_signed_delta": [
+        9.76562489540811e-07,
+        7.324218813664629e-07,
+        7.324218813664629e-07
+      ],
+      "tile_boundary": {
+        "pixels": 492720,
+        "max": 1,
+        "mean_max_channel": 2.0295502516642313e-05,
+        "interior_mean_max_channel": 1.8990647106300147e-05
+      },
+      "rc07_sha256": "43081701610794cb6c46906bb64c418e4861de49f9e084501dd97908924f443a",
+      "native_sha256": "72e2ba1a5e2a25b80731b143a33a35c3f4da6a47b9c8acbee953b2d1d1140ccb",
+      "layers": 50,
+      "reference": "E:\\Focus_stack\\Pollen-EDF-Lab\\artifacts\\production-native-v11-20261202\\reference-expanded\\019-t4-20250423_000246_v003\\fused.png",
+      "candidate": "E:\\Focus_stack\\Pollen-EDF-Lab\\artifacts\\production-native-v11-20261202\\soak-121\\023-20250423_000246_v003\\fused.png",
+      "worst_crop": {
+        "rc07": {
+          "file": "rc07.png",
+          "sha256": "24b9f3b9f61db200cf4296a0b965ec2d8315c10562000f2ee46aededa0115119"
+        },
+        "native": {
+          "file": "native.png",
+          "sha256": "a054bb33ce1072073821fc464850d482023ea951c4ea436607b087710fa5a71b"
+        },
+        "difference": {
+          "file": "difference.png",
+          "sha256": "7c330e18baf4a73a8ddd0dc5050076776ea6fbe0c9d47ab92c37ddb7e947b92b"
+        }
+      }
+    },
+    "20250423_000246_v005": {
+      "size": [
+        4096,
+        3000
+      ],
+      "equal_pixels": 12287757,
+      "equal_fraction": 0.999980224609375,
+      "max_channel_delta": 1,
+      "worst_xy": [
+        4060,
+        3
+      ],
+      "mae": 6.7003038194444446e-06,
+      "rmse": 0.002588494508289412,
+      "psnr_db": 99.86985865015343,
+      "ssim": 0.9999999243683967,
+      "hist_max_channel": [
+        12287757,
+        243
+      ],
+      "bgr_mean_signed_delta": [
+        -4.882812447704055e-07,
+        -1.4648437343112164e-06,
+        -5.69661438021285e-07
+      ],
+      "tile_boundary": {
+        "pixels": 492720,
+        "max": 1,
+        "mean_max_channel": 2.0295502516642313e-05,
+        "interior_mean_max_channel": 1.975366417753542e-05
+      },
+      "rc07_sha256": "7f7eeadb6a7930c221603ce8345d0dab3911fb1f8eab8edae2cf9deee50161c0",
+      "native_sha256": "e735a9287cc519f79323596353da84c2d1469219433e864296bdc6090e6b84ca",
+      "layers": 50,
+      "reference": "E:\\Focus_stack\\Pollen-EDF-Lab\\artifacts\\production-native-v11-20261202\\reference-expanded\\020-t4-20250423_000246_v005\\fused.png",
+      "candidate": "E:\\Focus_stack\\Pollen-EDF-Lab\\artifacts\\production-native-v11-20261202\\soak-121\\024-20250423_000246_v005\\fused.png",
+      "worst_crop": {
+        "rc07": {
+          "file": "rc07.png",
+          "sha256": "091e0c313a1dca2243f898b4ba89a9235e8f7c6a5b755fd97fcb995f1e9de703"
+        },
+        "native": {
+          "file": "native.png",
+          "sha256": "1f1d31b3e6caebb66b8a911d5badbb6874f34afd6673d085e920579881ded531"
+        },
+        "difference": {
+          "file": "difference.png",
+          "sha256": "447f558fa93185e2ad080325ec1ea8245189739f88abd3a6b110da6aa2e31197"
+        }
+      }
+    },
+    "20250423_000246_v006": {
+      "size": [
+        4096,
+        3000
+      ],
+      "equal_pixels": 12287768,
+      "equal_fraction": 0.9999811197916667,
+      "max_channel_delta": 1,
+      "worst_xy": [
+        56,
+        26
+      ],
+      "mae": 6.293402777777778e-06,
+      "rmse": 0.0025086655372483953,
+      "psnr_db": 100.1419483338411,
+      "ssim": 0.9999999300201629,
+      "hist_max_channel": [
+        12287768,
+        232
+      ],
+      "bgr_mean_signed_delta": [
+        -4.069010230978165e-07,
+        3.25520829846937e-07,
+        8.951822962899314e-07
+      ],
+      "tile_boundary": {
+        "pixels": 492720,
+        "max": 1,
+        "mean_max_channel": 1.4206851761649618e-05,
+        "interior_mean_max_channel": 1.9075426780881844e-05
+      },
+      "rc07_sha256": "67c7e4a137cc6a7a472f60c60b9a30d4f3cc000e6549221db742889babb68a35",
+      "native_sha256": "37338e07899826d6d0529cbb2173d7118d1efd05a6e98970f0dd9a5f4027082c",
+      "layers": 50,
+      "reference": "E:\\Focus_stack\\Pollen-EDF-Lab\\artifacts\\production-native-v11-20261202\\reference-expanded\\021-t4-20250423_000246_v006\\fused.png",
+      "candidate": "E:\\Focus_stack\\Pollen-EDF-Lab\\artifacts\\production-native-v11-20261202\\soak-121\\025-20250423_000246_v006\\fused.png",
+      "worst_crop": {
+        "rc07": {
+          "file": "rc07.png",
+          "sha256": "6b78033f63e47c0f43a3b9a66012bb9631f2dfe667f5187f078dedd8af717643"
+        },
+        "native": {
+          "file": "native.png",
+          "sha256": "e91a6099e0f7666afc164754b9af6f70aaa6edf12d0134ca9bda656720c9eb7d"
+        },
+        "difference": {
+          "file": "difference.png",
+          "sha256": "f313d68252b330878fba2a8240d41916dd478208394b661293adec93308ce9e3"
+        }
+      }
+    },
+    "20250423_000246_v007": {
+      "size": [
+        4096,
+        3000
+      ],
+      "equal_pixels": 12287782,
+      "equal_fraction": 0.9999822591145834,
+      "max_channel_delta": 1,
+      "worst_xy": [
+        1729,
+        91
+      ],
+      "mae": 5.913628472222222e-06,
+      "rmse": 0.002431795318735157,
+      "psnr_db": 100.41226324670404,
+      "ssim": 0.9999999348898817,
+      "hist_max_channel": [
+        12287782,
+        218
+      ],
+      "bgr_mean_signed_delta": [
+        2.4414063659605745e-07,
+        8.138022167258896e-08,
+        1.627604149234685e-07
+      ],
+      "tile_boundary": {
+        "pixels": 492720,
+        "max": 1,
+        "mean_max_channel": 1.6236402013313848e-05,
+        "interior_mean_max_channel": 1.7803731662156387e-05
+      },
+      "rc07_sha256": "c5c3b5689bc2ee131f42881e70e6443241e8dd36ba9e8c70e18c5b1f98cd6a54",
+      "native_sha256": "c4d4b9765aa077fc9e3937a63e846f7b4370b5edd55cfbf91a8bec5c57d2baaf",
+      "layers": 50,
+      "reference": "E:\\Focus_stack\\Pollen-EDF-Lab\\artifacts\\production-native-v11-20261202\\reference-expanded\\022-t4-20250423_000246_v007\\fused.png",
+      "candidate": "E:\\Focus_stack\\Pollen-EDF-Lab\\artifacts\\production-native-v11-20261202\\soak-121\\026-20250423_000246_v007\\fused.png",
+      "worst_crop": {
+        "rc07": {
+          "file": "rc07.png",
+          "sha256": "b2b570972212224f804a72295ea346983ec9546b1e28a16de303c3d5d46986c2"
+        },
+        "native": {
+          "file": "native.png",
+          "sha256": "8d0f30f34dc463f9eb5de6d0223fec9d79d534fe100156f85fb0bee0c3669b55"
+        },
+        "difference": {
+          "file": "difference.png",
+          "sha256": "6149c0ecb4f459fd276a9bbb4ede12950edcf1427691170a768c85316dea4e26"
+        }
+      }
+    },
+    "20250423_000907_v001": {
+      "size": [
+        4096,
+        3000
+      ],
+      "equal_pixels": 12287869,
+      "equal_fraction": 0.9999893391927084,
+      "max_channel_delta": 1,
+      "worst_xy": [
+        3973,
+        88
+      ],
+      "mae": 3.5536024305555557e-06,
+      "rmse": 0.001885100111547277,
+      "psnr_db": 102.62411522619246,
+      "ssim": 0.9999999513943401,
+      "hist_max_channel": [
+        12287869,
+        131
+      ],
+      "bgr_mean_signed_delta": [
+        -1.627604291343232e-07,
+        7.324218671556082e-07,
+        1.627604149234685e-07
+      ],
+      "tile_boundary": {
+        "pixels": 492720,
+        "max": 1,
+        "mean_max_channel": 1.6236402013313848e-05,
+        "interior_mean_max_channel": 1.0427899973548742e-05
+      },
+      "rc07_sha256": "46a7f657f5b3bb68c1d94815ff47d25ee21d25cc80dc80e2d2289c1400bf4aaf",
+      "native_sha256": "c52aafb215868cce6bc860e7ea61137301fab370b7c43fca0a392a8973a118e4",
+      "layers": 50,
+      "reference": "E:\\Focus_stack\\Pollen-EDF-Lab\\artifacts\\production-native-v11-20261202\\reference-expanded\\023-t4-20250423_000907_v001\\fused.png",
+      "candidate": "E:\\Focus_stack\\Pollen-EDF-Lab\\artifacts\\production-native-v11-20261202\\soak-121\\027-20250423_000907_v001\\fused.png",
+      "worst_crop": {
+        "rc07": {
+          "file": "rc07.png",
+          "sha256": "da27173fcc86cd224090c14090a5720cde9c31f1d4a3bfb13ec74d19a4ab67a6"
+        },
+        "native": {
+          "file": "native.png",
+          "sha256": "a7815ad2d5bbbd71f645cfec0cc3c73cde58daf8061e13635ee022320596f779"
+        },
+        "difference": {
+          "file": "difference.png",
+          "sha256": "6149c0ecb4f459fd276a9bbb4ede12950edcf1427691170a768c85316dea4e26"
+        }
+      }
+    },
+    "20250423_000907_v002": {
+      "size": [
+        4096,
+        3000
+      ],
+      "equal_pixels": 12287886,
+      "equal_fraction": 0.99999072265625,
+      "max_channel_delta": 1,
+      "worst_xy": [
+        3442,
+        19
+      ],
+      "mae": 3.0924479166666666e-06,
+      "rmse": 0.0017585357308473055,
+      "psnr_db": 103.22777966938537,
+      "ssim": 0.9999999589026954,
+      "hist_max_channel": [
+        12287886,
+        114
+      ],
+      "bgr_mean_signed_delta": [
+        0.0,
+        4.069010373086712e-07,
+        1.0579426970025452e-06
+      ],
+      "tile_boundary": {
+        "pixels": 492720,
+        "max": 1,
+        "mean_max_channel": 1.0147751258321156e-05,
+        "interior_mean_max_channel": 9.240984529404982e-06
+      },
+      "rc07_sha256": "257c041e881825a98109f98023c4772547424a66138f05471df1e1b195f5486a",
+      "native_sha256": "ae1752447442a33d105b3e35a3c8a0fcae928e3dc4abfd76fdb1270bd2128529",
+      "layers": 50,
+      "reference": "E:\\Focus_stack\\Pollen-EDF-Lab\\artifacts\\production-native-v11-20261202\\reference-expanded\\024-t4-20250423_000907_v002\\fused.png",
+      "candidate": "E:\\Focus_stack\\Pollen-EDF-Lab\\artifacts\\production-native-v11-20261202\\soak-121\\028-20250423_000907_v002\\fused.png",
+      "worst_crop": {
+        "rc07": {
+          "file": "rc07.png",
+          "sha256": "0fd7f483e891ca17c72696ca857ac0ab1305456511a31470dceddc1b39a50dc2"
+        },
+        "native": {
+          "file": "native.png",
+          "sha256": "554d5bc4f8933a5dce6ce548a81c3efa71222df775f5bbbd41e704ff9a659ced"
+        },
+        "difference": {
+          "file": "difference.png",
+          "sha256": "2b36b2d932c252d317cb98c53816403c76c60c1505396ec48c764c123c4f374e"
+        }
+      }
+    },
+    "20250423_000907_v003": {
+      "size": [
+        4096,
+        3000
+      ],
+      "equal_pixels": 12287893,
+      "equal_fraction": 0.9999912923177083,
+      "max_channel_delta": 1,
+      "worst_xy": [
+        1410,
+        98
+      ],
+      "mae": 2.9025607638888887e-06,
+      "rmse": 0.0017036903368537633,
+      "psnr_db": 103.502990405898,
+      "ssim": 0.9999999608137534,
+      "hist_max_channel": [
+        12287893,
+        107
+      ],
+      "bgr_mean_signed_delta": [
+        -2.4414062238520273e-07,
+        -5.696614522321397e-07,
+        2.4414062238520273e-07
+      ],
+      "tile_boundary": {
+        "pixels": 492720,
+        "max": 1,
+        "mean_max_channel": 1.4206851761649618e-05,
+        "interior_mean_max_channel": 8.477967458169708e-06
+      },
+      "rc07_sha256": "768b18c843de8b67424580f3fabbe3f414e673da47c4b8cfeb7f4d85d1c3ca1d",
+      "native_sha256": "150891e53d40d975e750bb5c264e94d4f9b741bc1a6546141f9241b00fb69b16",
+      "layers": 50,
+      "reference": "E:\\Focus_stack\\Pollen-EDF-Lab\\artifacts\\production-native-v11-20261202\\reference-expanded\\025-t4-20250423_000907_v003\\fused.png",
+      "candidate": "E:\\Focus_stack\\Pollen-EDF-Lab\\artifacts\\production-native-v11-20261202\\soak-121\\029-20250423_000907_v003\\fused.png",
+      "worst_crop": {
+        "rc07": {
+          "file": "rc07.png",
+          "sha256": "2d6ef554c212286c9f0d6adb634274d92d47ee9303be700a6407ba01380c1c92"
+        },
+        "native": {
+          "file": "native.png",
+          "sha256": "34609c404b79067e35608ec8a40a01928889019bc40e53d98af05cdcf8b2032d"
+        },
+        "difference": {
+          "file": "difference.png",
+          "sha256": "6149c0ecb4f459fd276a9bbb4ede12950edcf1427691170a768c85316dea4e26"
+        }
+      }
+    },
+    "20250423_000907_v005": {
+      "size": [
+        4096,
+        3000
+      ],
+      "equal_pixels": 12287891,
+      "equal_fraction": 0.9999911295572916,
+      "max_channel_delta": 1,
+      "worst_xy": [
+        4067,
+        3
+      ],
+      "mae": 2.956814236111111e-06,
+      "rmse": 0.0017195389603353313,
+      "psnr_db": 103.42256320334386,
+      "ssim": 0.9999999603101731,
+      "hist_max_channel": [
+        12287891,
+        109
+      ],
+      "bgr_mean_signed_delta": [
+        2.4414062238520273e-07,
+        8.138020888281972e-07,
+        -1.1393229044642794e-06
+      ],
+      "tile_boundary": {
+        "pixels": 492720,
+        "max": 1,
+        "mean_max_channel": 1.2177301509985387e-05,
+        "interior_mean_max_channel": 8.7323064819148e-06
+      },
+      "rc07_sha256": "562722cdefd24a41b0bb8e669a7da87bcc430421687e9197b108b7ac5b1f264c",
+      "native_sha256": "7d18721a44e2b9469eb130bf882c9c531c991836629b8f5f585ccefbf90616ef",
+      "layers": 50,
+      "reference": "E:\\Focus_stack\\Pollen-EDF-Lab\\artifacts\\production-native-v11-20261202\\reference-expanded\\026-t4-20250423_000907_v005\\fused.png",
+      "candidate": "E:\\Focus_stack\\Pollen-EDF-Lab\\artifacts\\production-native-v11-20261202\\soak-121\\030-20250423_000907_v005\\fused.png",
+      "worst_crop": {
+        "rc07": {
+          "file": "rc07.png",
+          "sha256": "abab52d317e952277e399e2145d5f4b84159599cb22d27975069ff5a496420f0"
+        },
+        "native": {
+          "file": "native.png",
+          "sha256": "b0cfa155cfbe7848c7527ba9d9567d34b6979afc27278456c7306f83ec2f048a"
+        },
+        "difference": {
+          "file": "difference.png",
+          "sha256": "dd1be8e097a03c11ac28f592f45eab3f236ead535ee36cf8a3f8439e2f917b3c"
+        }
+      }
+    },
+    "20250423_000907_v006": {
+      "size": [
+        4096,
+        3000
+      ],
+      "equal_pixels": 12287895,
+      "equal_fraction": 0.999991455078125,
+      "max_channel_delta": 1,
+      "worst_xy": [
+        1755,
+        99
+      ],
+      "mae": 2.848307291666667e-06,
+      "rmse": 0.0016876928902103802,
+      "psnr_db": 103.58493519205071,
+      "ssim": 0.9999999610533065,
+      "hist_max_channel": [
+        12287895,
+        105
+      ],
+      "bgr_mean_signed_delta": [
+        2.4414062238520273e-07,
+        -1.627604149234685e-07,
+        4.882812447704055e-07
+      ],
+      "tile_boundary": {
+        "pixels": 492720,
+        "max": 1,
+        "mean_max_channel": 4.059100503328462e-06,
+        "interior_mean_max_channel": 8.7323064819148e-06
+      },
+      "rc07_sha256": "bb91c3ae4bc3a882709dc553bdf77b45ed7ed39365d1d6ec0894f8165ebbcff0",
+      "native_sha256": "34d213f20b87c66ec5067257d17039e85a6187fe217da32d09a762ee3888b417",
+      "layers": 50,
+      "reference": "E:\\Focus_stack\\Pollen-EDF-Lab\\artifacts\\production-native-v11-20261202\\reference-expanded\\027-t4-20250423_000907_v006\\fused.png",
+      "candidate": "E:\\Focus_stack\\Pollen-EDF-Lab\\artifacts\\production-native-v11-20261202\\soak-121\\031-20250423_000907_v006\\fused.png",
+      "worst_crop": {
+        "rc07": {
+          "file": "rc07.png",
+          "sha256": "fcfa0a7316210e61290ab81e2c3d22df06deb67fc76d5acabb5ddbf09d53f6dc"
+        },
+        "native": {
+          "file": "native.png",
+          "sha256": "db154afe557a2a5fb08831b6c603dbe04e4b8e4938991c8c18a8064695f13e31"
+        },
+        "difference": {
+          "file": "difference.png",
+          "sha256": "6149c0ecb4f459fd276a9bbb4ede12950edcf1427691170a768c85316dea4e26"
+        }
+      }
+    },
+    "20250423_000907_v007": {
+      "size": [
+        4096,
+        3000
+      ],
+      "equal_pixels": 12287894,
+      "equal_fraction": 0.9999913736979167,
+      "max_channel_delta": 1,
+      "worst_xy": [
+        2816,
+        33
+      ],
+      "mae": 2.8754340277777777e-06,
+      "rmse": 0.0016957104787603862,
+      "psnr_db": 103.5437695301024,
+      "ssim": 0.9999999608572511,
+      "hist_max_channel": [
+        12287894,
+        106
+      ],
+      "bgr_mean_signed_delta": [
+        -8.138020746173424e-08,
+        4.882812589812602e-07,
+        2.4414063659605745e-07
+      ],
+      "tile_boundary": {
+        "pixels": 492720,
+        "max": 1,
+        "mean_max_channel": 4.059100503328462e-06,
+        "interior_mean_max_channel": 8.817086156496497e-06
+      },
+      "rc07_sha256": "e548664905c5210b8d50555b3eb08fe43b62a3359c54541616bc96bc43b89ae5",
+      "native_sha256": "33e41a84d964239203df0d13f7373896beaa0d82af82b2086c672cafec3e1349",
+      "layers": 50,
+      "reference": "E:\\Focus_stack\\Pollen-EDF-Lab\\artifacts\\production-native-v11-20261202\\reference-expanded\\028-t4-20250423_000907_v007\\fused.png",
+      "candidate": "E:\\Focus_stack\\Pollen-EDF-Lab\\artifacts\\production-native-v11-20261202\\soak-121\\032-20250423_000907_v007\\fused.png",
+      "worst_crop": {
+        "rc07": {
+          "file": "rc07.png",
+          "sha256": "686fb4cdfcb03c09d843abd5dace34e8a6ee57aeae636edd8b0471b7e640fae7"
+        },
+        "native": {
+          "file": "native.png",
+          "sha256": "282c39f31e09a6dbc25cb4ba86e0d2506e1742eb66ceb2ef519aec7f0bbb43bf"
+        },
+        "difference": {
+          "file": "difference.png",
+          "sha256": "2d9804b6a5cc0fdd40a78078b51945653a5922f4069b94b2e2a45fedbef66dce"
+        }
+      }
+    },
+    "20250423_000907_v008": {
+      "size": [
+        4096,
+        3000
+      ],
+      "equal_pixels": 12287887,
+      "equal_fraction": 0.9999908040364583,
+      "max_channel_delta": 1,
+      "worst_xy": [
+        1011,
+        119
+      ],
+      "mae": 3.0653211805555556e-06,
+      "rmse": 0.0017508058660387097,
+      "psnr_db": 103.26604374791589,
+      "ssim": 0.9999999581893784,
+      "hist_max_channel": [
+        12287887,
+        113
+      ],
+      "bgr_mean_signed_delta": [
+        -1.627604149234685e-07,
+        1.627604149234685e-07,
+        4.069010373086712e-07
+      ],
+      "tile_boundary": {
+        "pixels": 492720,
+        "max": 1,
+        "mean_max_channel": 1.2177301509985387e-05,
+        "interior_mean_max_channel": 9.071425180241589e-06
+      },
+      "rc07_sha256": "576ef49cfb9f7820a12dd6bc8d5a0671580b06c2ce3ffd4a763f2c21d8bbb126",
+      "native_sha256": "54b0b85b6bfb242886dbe6d8effe13cfcddc24e3aa93884103f5e78590fa4b30",
+      "layers": 50,
+      "reference": "E:\\Focus_stack\\Pollen-EDF-Lab\\artifacts\\production-native-v11-20261202\\reference-expanded\\029-t4-20250423_000907_v008\\fused.png",
+      "candidate": "E:\\Focus_stack\\Pollen-EDF-Lab\\artifacts\\production-native-v11-20261202\\soak-121\\033-20250423_000907_v008\\fused.png",
+      "worst_crop": {
+        "rc07": {
+          "file": "rc07.png",
+          "sha256": "fa60dbee4e76b2161d6ceefa4bfbc3a6543ffddcc1371be726e56d80d3458aaf"
+        },
+        "native": {
+          "file": "native.png",
+          "sha256": "7962ff3db9db5890347df65b5487b60ad775065b697317d42fdaa8991d454847"
+        },
+        "difference": {
+          "file": "difference.png",
+          "sha256": "6149c0ecb4f459fd276a9bbb4ede12950edcf1427691170a768c85316dea4e26"
+        }
+      }
+    },
+    "20250423_000907_v010": {
+      "size": [
+        4096,
+        3000
+      ],
+      "equal_pixels": 12287887,
+      "equal_fraction": 0.9999908040364583,
+      "max_channel_delta": 1,
+      "worst_xy": [
+        3671,
+        32
+      ],
+      "mae": 3.0653211805555556e-06,
+      "rmse": 0.0017508058660387097,
+      "psnr_db": 103.26604374791589,
+      "ssim": 0.9999999591159874,
+      "hist_max_channel": [
+        12287887,
+        113
+      ],
+      "bgr_mean_signed_delta": [
+        -1.627604149234685e-07,
+        -1.1393229186751341e-06,
+        8.138020746173424e-08
+      ],
+      "tile_boundary": {
+        "pixels": 492720,
+        "max": 1,
+        "mean_max_channel": 1.2177301509985387e-05,
+        "interior_mean_max_channel": 9.071425180241589e-06
+      },
+      "rc07_sha256": "b0309b504bb7cec7ebb127138caf74e6ae581c2814b277648526e21268b63638",
+      "native_sha256": "881c3f71ce87769c81f2ba4c12bbb336babb2f943b9f984fd28890fa8ae468aa",
+      "layers": 50,
+      "reference": "E:\\Focus_stack\\Pollen-EDF-Lab\\artifacts\\production-native-v11-20261202\\reference-expanded\\030-t4-20250423_000907_v010\\fused.png",
+      "candidate": "E:\\Focus_stack\\Pollen-EDF-Lab\\artifacts\\production-native-v11-20261202\\soak-121\\034-20250423_000907_v010\\fused.png",
+      "worst_crop": {
+        "rc07": {
+          "file": "rc07.png",
+          "sha256": "fce6f0c31d2af3f55a00164f4d5fd45ef067aacc0e9adb2df81c538caf00217e"
+        },
+        "native": {
+          "file": "native.png",
+          "sha256": "e3299c022f63c9aa115c49b5dbeec05a3c718a82843d7b805bdec99a7012f815"
+        },
+        "difference": {
+          "file": "difference.png",
+          "sha256": "b54ef375c44f8379322f76db4971e45a94a756c486b0ce3d2ec2b559330511f4"
+        }
+      }
+    },
+    "20250423_000907_v011": {
+      "size": [
+        4096,
+        3000
+      ],
+      "equal_pixels": 12287895,
+      "equal_fraction": 0.999991455078125,
+      "max_channel_delta": 1,
+      "worst_xy": [
+        3826,
+        133
+      ],
+      "mae": 2.848307291666667e-06,
+      "rmse": 0.0016876928902103802,
+      "psnr_db": 103.58493519205071,
+      "ssim": 0.9999999618985714,
+      "hist_max_channel": [
+        12287895,
+        105
+      ],
+      "bgr_mean_signed_delta": [
+        -4.069010373086712e-07,
+        3.25520829846937e-07,
+        0.0
+      ],
+      "tile_boundary": {
+        "pixels": 492720,
+        "max": 1,
+        "mean_max_channel": 1.4206851761649618e-05,
+        "interior_mean_max_channel": 8.308408109006315e-06
+      },
+      "rc07_sha256": "2aa92e0efbd2004df088f1ca2c367464c844069af4b3fc92e187ec9cf67ebf5b",
+      "native_sha256": "0a2920d3d15bc0140e1594a572d2ae105bb60785f8c8de323830a371d35b88b0",
+      "layers": 50,
+      "reference": "E:\\Focus_stack\\Pollen-EDF-Lab\\artifacts\\production-native-v11-20261202\\reference-expanded\\031-t4-20250423_000907_v011\\fused.png",
+      "candidate": "E:\\Focus_stack\\Pollen-EDF-Lab\\artifacts\\production-native-v11-20261202\\soak-121\\035-20250423_000907_v011\\fused.png",
+      "worst_crop": {
+        "rc07": {
+          "file": "rc07.png",
+          "sha256": "6fac6a49c03d5f7b46bd7e4a8cef34492a2d79ae65c1376754325ee75664caa5"
+        },
+        "native": {
+          "file": "native.png",
+          "sha256": "85e922d483d751635ec4caea43f6b85032f99b666e93f1b26bfb6ac35e7e0066"
+        },
+        "difference": {
+          "file": "difference.png",
+          "sha256": "6149c0ecb4f459fd276a9bbb4ede12950edcf1427691170a768c85316dea4e26"
+        }
+      }
+    },
+    "20250423_000907_v012": {
+      "size": [
+        4096,
+        3000
+      ],
+      "equal_pixels": 12287889,
+      "equal_fraction": 0.999990966796875,
+      "max_channel_delta": 1,
+      "worst_xy": [
+        1890,
+        35
+      ],
+      "mae": 3.0110677083333333e-06,
+      "rmse": 0.001735242838433092,
+      "psnr_db": 103.34359839488351,
+      "ssim": 0.9999999604323357,
+      "hist_max_channel": [
+        12287889,
+        111
+      ],
+      "bgr_mean_signed_delta": [
+        -4.882812447704055e-07,
+        4.069010373086712e-07,
+        -4.882812447704055e-07
+      ],
+      "tile_boundary": {
+        "pixels": 492720,
+        "max": 1,
+        "mean_max_channel": 1.2177301509985387e-05,
+        "interior_mean_max_channel": 8.901865831078194e-06
+      },
+      "rc07_sha256": "a0b03feaebdf5a483a358f510f011bbb3d27ad3cc24e8ab51e5647070c8bcd4a",
+      "native_sha256": "c96f84e82764003dbccbabb280c2aca95b58bad2676beb3326e9d91c9be9a834",
+      "layers": 50,
+      "reference": "E:\\Focus_stack\\Pollen-EDF-Lab\\artifacts\\production-native-v11-20261202\\reference-expanded\\032-t4-20250423_000907_v012\\fused.png",
+      "candidate": "E:\\Focus_stack\\Pollen-EDF-Lab\\artifacts\\production-native-v11-20261202\\soak-121\\036-20250423_000907_v012\\fused.png",
+      "worst_crop": {
+        "rc07": {
+          "file": "rc07.png",
+          "sha256": "aa1af56da75f307f5a7d2c801b2e7c9e3bf454a6721fb84e4350907ab318ad17"
+        },
+        "native": {
+          "file": "native.png",
+          "sha256": "ffb7839f007b3c031b1cedc37393ed703e1a371a2a8880afab9a91312000754c"
+        },
+        "difference": {
+          "file": "difference.png",
+          "sha256": "c4df6c6eabd8607ef683ad982638d6e0889b2ad027bf2dccc3a222a8ed9ea5c4"
+        }
+      }
+    },
+    "20250423_000907_v013": {
+      "size": [
+        4096,
+        3000
+      ],
+      "equal_pixels": 12287643,
+      "equal_fraction": 0.999970947265625,
+      "max_channel_delta": 1,
+      "worst_xy": [
+        568,
+        4
+      ],
+      "mae": 9.711371527777778e-06,
+      "rmse": 0.0031163073545107485,
+      "psnr_db": 98.25799791631135,
+      "ssim": 0.9999998748441818,
+      "hist_max_channel": [
+        12287643,
+        357
+      ],
+      "bgr_mean_signed_delta": [
+        1.6276041634455396e-06,
+        -4.069010373086712e-07,
+        4.0690105151952594e-07
+      ],
+      "tile_boundary": {
+        "pixels": 492720,
+        "max": 1,
+        "mean_max_channel": 2.6384153271635005e-05,
+        "interior_mean_max_channel": 2.9164208056103796e-05
+      },
+      "rc07_sha256": "0d44afe4ef0b189cd711fd84daab894cec66d7d82434cc5582e267d21e599a7c",
+      "native_sha256": "4ddbb581df762187b7ca1e7bec73a71dda2478658700e9a93f6a9b66476384bf",
+      "layers": 50,
+      "reference": "E:\\Focus_stack\\Pollen-EDF-Lab\\artifacts\\production-native-v11-20261202\\reference-expanded\\033-t4-20250423_000907_v013\\fused.png",
+      "candidate": "E:\\Focus_stack\\Pollen-EDF-Lab\\artifacts\\production-native-v11-20261202\\soak-121\\037-20250423_000907_v013\\fused.png",
+      "worst_crop": {
+        "rc07": {
+          "file": "rc07.png",
+          "sha256": "6944c0aa0745dd1bb48f429c3a7c1a940f5a7440e339f3a8f8f4e12a7696c1e7"
+        },
+        "native": {
+          "file": "native.png",
+          "sha256": "5ef9cbf8673a2f81c5a2f47e5d8dc103cd1b1e756a7f5b3888f91b39b21d560b"
+        },
+        "difference": {
+          "file": "difference.png",
+          "sha256": "3c9f375ca63916dad5b2330d5187ccc187c818c27d982089d69add1a88de1d3c"
+        }
+      }
+    },
+    "20250423_000907_v014": {
+      "size": [
+        4096,
+        3000
+      ],
+      "equal_pixels": 12287889,
+      "equal_fraction": 0.999990966796875,
+      "max_channel_delta": 1,
+      "worst_xy": [
+        4095,
+        12
+      ],
+      "mae": 3.0110677083333333e-06,
+      "rmse": 0.001735242838433092,
+      "psnr_db": 103.34359839488351,
+      "ssim": 0.9999999605744505,
+      "hist_max_channel": [
+        12287889,
+        111
+      ],
+      "bgr_mean_signed_delta": [
+        1.627604149234685e-07,
+        0.0,
+        -8.138020746173424e-08
+      ],
+      "tile_boundary": {
+        "pixels": 492720,
+        "max": 1,
+        "mean_max_channel": 8.118201006656924e-06,
+        "interior_mean_max_channel": 9.071425180241589e-06
+      },
+      "rc07_sha256": "e18bfb7ab13e42325a3d3d46a145467dffe5444aaf8d234092e34b21e786975e",
+      "native_sha256": "abfb13a2146a7cc04a97eb50058821cbb7d35e3549af4ba07ac4c222da4c1e12",
+      "layers": 50,
+      "reference": "E:\\Focus_stack\\Pollen-EDF-Lab\\artifacts\\production-native-v11-20261202\\reference-expanded\\034-t4-20250423_000907_v014\\fused.png",
+      "candidate": "E:\\Focus_stack\\Pollen-EDF-Lab\\artifacts\\production-native-v11-20261202\\soak-121\\038-20250423_000907_v014\\fused.png",
+      "worst_crop": {
+        "rc07": {
+          "file": "rc07.png",
+          "sha256": "5d9ec5e3d2839ec6999c40924f1d5b82afd94f908ac0999193d009cb1e2876b1"
+        },
+        "native": {
+          "file": "native.png",
+          "sha256": "9712325b82108d765873b9b82aa22bb3cfb924d7a988fa970a45bb50c3041565"
+        },
+        "difference": {
+          "file": "difference.png",
+          "sha256": "4ad1e85a886defc1581dc8b953a390a680ef2ae090572b4a901f27730c2a9462"
+        }
+      }
+    },
+    "20250423_000907_v016": {
+      "size": [
+        4096,
+        3000
+      ],
+      "equal_pixels": 12287880,
+      "equal_fraction": 0.999990234375,
+      "max_channel_delta": 1,
+      "worst_xy": [
+        638,
+        38
+      ],
+      "mae": 3.2552083333333335e-06,
+      "rmse": 0.0018042195912175807,
+      "psnr_db": 103.00501572227384,
+      "ssim": 0.999999957179185,
+      "hist_max_channel": [
+        12287880,
+        120
+      ],
+      "bgr_mean_signed_delta": [
+        4.069010373086712e-07,
+        2.4414062238520273e-07,
+        4.882812589812602e-07
+      ],
+      "tile_boundary": {
+        "pixels": 492720,
+        "max": 1,
+        "mean_max_channel": 1.0147751258321156e-05,
+        "interior_mean_max_channel": 9.749662576895165e-06
+      },
+      "rc07_sha256": "330b953d33c96d726f954600016bd7ec49081491ea6ff6ae38c97992fef232cf",
+      "native_sha256": "43b7d6a122b2904bb1e19082d24864ce59a29d10963339a9bb2ff30708a9787e",
+      "layers": 50,
+      "reference": "E:\\Focus_stack\\Pollen-EDF-Lab\\artifacts\\production-native-v11-20261202\\reference-expanded\\035-t4-20250423_000907_v016\\fused.png",
+      "candidate": "E:\\Focus_stack\\Pollen-EDF-Lab\\artifacts\\production-native-v11-20261202\\soak-121\\039-20250423_000907_v016\\fused.png",
+      "worst_crop": {
+        "rc07": {
+          "file": "rc07.png",
+          "sha256": "3edc6e184dbc24e521feb8365d277e17887e7e3b4c70ce97044e69786b9bcfe7"
+        },
+        "native": {
+          "file": "native.png",
+          "sha256": "abf22c533f86ec5dc3c9f21ccbcc654ef4f193d446a72edc1a44476760e0e164"
+        },
+        "difference": {
+          "file": "difference.png",
+          "sha256": "0010f06eb685be6a6be65856e8379a1a04516cbb06cb06ea6c69c6636a6a1241"
+        }
+      }
+    }
+  },
+  "source_roi_comparison": {
+    "reference": "RC07",
+    "metrics": {
+      "near_white": {
+        "n": 70,
+        "groups": 48,
+        "median": 0.0,
+        "p10": -0.0,
+        "p90": 0.0,
+        "improved_ratio": 0.0,
+        "tied_ratio": 1.0,
+        "degraded_ratio": 0.0,
+        "worst": {
+          "roi": "20250423_000246_v004/wall",
+          "delta": -0.0
+        },
+        "positive": 0
+      },
+      "source_excursion_p95": {
+        "n": 69,
+        "groups": 48,
+        "median": 0.0,
+        "p10": -0.0,
+        "p90": 0.0,
+        "improved_ratio": 0.0,
+        "tied_ratio": 1.0,
+        "degraded_ratio": 0.0,
+        "worst": {
+          "roi": "20250423_000246_v004/wall",
+          "delta": -0.0
+        },
+        "positive": 0
+      },
+      "local_dark_threshold_iou": {
+        "n": 53,
+        "groups": 37,
+        "median": 0.0,
+        "p10": 0.0,
+        "p90": 0.0,
+        "improved_ratio": 0.0,
+        "tied_ratio": 1.0,
+        "degraded_ratio": 0.0,
+        "worst": {
+          "roi": "20250423_000246_v004/wall",
+          "delta": 0.0
+        },
+        "positive": 0
+      },
+      "wall_high_error": {
+        "n": 93,
+        "groups": 16,
+        "median": 0.0,
+        "p10": -0.0,
+        "p90": -0.0,
+        "improved_ratio": 0.0,
+        "tied_ratio": 1.0,
+        "degraded_ratio": 0.0,
+        "worst": {
+          "roi": "20250423_004157_v015/wall/anchor-13",
+          "delta": -6.174625631905073e-07
+        },
+        "positive": 0
+      },
+      "wall_mid_error": {
+        "n": 93,
+        "groups": 16,
+        "median": 0.0,
+        "p10": -0.0,
+        "p90": -0.0,
+        "improved_ratio": 0.0,
+        "tied_ratio": 1.0,
+        "degraded_ratio": 0.0,
+        "worst": {
+          "roi": "20250423_004157_v002/wall/anchor-8",
+          "delta": -1.647379422986539e-06
+        },
+        "positive": 0
+      },
+      "wall_high_corr": {
+        "n": 93,
+        "groups": 16,
+        "median": 0.0,
+        "p10": 0.0,
+        "p90": 0.0,
+        "improved_ratio": 0.0,
+        "tied_ratio": 1.0,
+        "degraded_ratio": 0.0,
+        "worst": {
+          "roi": "20250423_004157_v002/wall/anchor-8",
+          "delta": -4.0369552555263866e-06
+        },
+        "positive": 0
+      },
+      "wall_mid_corr": {
+        "n": 93,
+        "groups": 16,
+        "median": 0.0,
+        "p10": 0.0,
+        "p90": 0.0,
+        "improved_ratio": 0.0,
+        "tied_ratio": 1.0,
+        "degraded_ratio": 0.0,
+        "worst": {
+          "roi": "20250423_004157_v002/wall/anchor-8",
+          "delta": -3.0810315813090128e-06
+        },
+        "positive": 0
+      },
+      "wall_high_aligned_corr": {
+        "n": 93,
+        "groups": 16,
+        "median": 0.0,
+        "p10": 0.0,
+        "p90": 0.0,
+        "improved_ratio": 0.0,
+        "tied_ratio": 1.0,
+        "degraded_ratio": 0.0,
+        "worst": {
+          "roi": "20250423_004157_v002/wall/anchor-8",
+          "delta": -4.0369552555263866e-06
+        },
+        "positive": 0
+      },
+      "wall_mid_aligned_corr": {
+        "n": 93,
+        "groups": 16,
+        "median": 0.0,
+        "p10": 0.0,
+        "p90": 0.0,
+        "improved_ratio": 0.0,
+        "tied_ratio": 1.0,
+        "degraded_ratio": 0.0,
+        "worst": {
+          "roi": "20250423_004157_v002/wall/anchor-8",
+          "delta": -3.0810315813090128e-06
+        },
+        "positive": 0
+      },
+      "small_high_error": {
+        "n": 35,
+        "groups": 16,
+        "median": 0.0,
+        "p10": -0.0,
+        "p90": -0.0,
+        "improved_ratio": 0.0,
+        "tied_ratio": 1.0,
+        "degraded_ratio": 0.0,
+        "worst": {
+          "roi": "20250423_000246_v004/small/anchor-13",
+          "delta": -0.0
+        },
+        "positive": 0
+      },
+      "small_mid_error": {
+        "n": 35,
+        "groups": 16,
+        "median": 0.0,
+        "p10": -0.0,
+        "p90": -0.0,
+        "improved_ratio": 0.0,
+        "tied_ratio": 1.0,
+        "degraded_ratio": 0.0,
+        "worst": {
+          "roi": "20250423_000246_v004/small/anchor-13",
+          "delta": -0.0
+        },
+        "positive": 0
+      },
+      "small_high_corr": {
+        "n": 35,
+        "groups": 16,
+        "median": 0.0,
+        "p10": 0.0,
+        "p90": 0.0,
+        "improved_ratio": 0.0,
+        "tied_ratio": 1.0,
+        "degraded_ratio": 0.0,
+        "worst": {
+          "roi": "20250423_000246_v004/small/anchor-13",
+          "delta": 0.0
+        },
+        "positive": 0
+      },
+      "small_mid_corr": {
+        "n": 35,
+        "groups": 16,
+        "median": 0.0,
+        "p10": 0.0,
+        "p90": 0.0,
+        "improved_ratio": 0.0,
+        "tied_ratio": 1.0,
+        "degraded_ratio": 0.0,
+        "worst": {
+          "roi": "20250423_000246_v004/small/anchor-13",
+          "delta": 0.0
+        },
+        "positive": 0
+      },
+      "small_high_aligned_corr": {
+        "n": 35,
+        "groups": 16,
+        "median": 0.0,
+        "p10": 0.0,
+        "p90": 0.0,
+        "improved_ratio": 0.0,
+        "tied_ratio": 1.0,
+        "degraded_ratio": 0.0,
+        "worst": {
+          "roi": "20250423_000246_v004/small/anchor-13",
+          "delta": 0.0
+        },
+        "positive": 0
+      },
+      "small_mid_aligned_corr": {
+        "n": 35,
+        "groups": 16,
+        "median": 0.0,
+        "p10": 0.0,
+        "p90": 0.0,
+        "improved_ratio": 0.0,
+        "tied_ratio": 1.0,
+        "degraded_ratio": 0.0,
+        "worst": {
+          "roi": "20250423_000246_v004/small/anchor-13",
+          "delta": 0.0
+        },
+        "positive": 0
+      },
+      "reversal_luma_error": {
+        "n": 1,
+        "groups": 1,
+        "median": 0.0,
+        "p10": 0.0,
+        "p90": 0.0,
+        "improved_ratio": 0.0,
+        "tied_ratio": 1.0,
+        "degraded_ratio": 0.0,
+        "worst": {
+          "roi": "20250423_000246_v004/reversal/target",
+          "delta": 0.0
+        },
+        "positive": 0
+      },
+      "reversal_surround_corr": {
+        "n": 1,
+        "groups": 1,
+        "median": 0.0,
+        "p10": 0.0,
+        "p90": 0.0,
+        "improved_ratio": 0.0,
+        "tied_ratio": 1.0,
+        "degraded_ratio": 0.0,
+        "worst": {
+          "roi": "20250423_000246_v004/reversal/anchor-0",
+          "delta": 0.0
+        },
+        "positive": 0
+      },
+      "quiet_rms": {
+        "n": 19,
+        "groups": 16,
+        "median": 0.0,
+        "p10": -1.7881393432617188e-07,
+        "p90": 6.258487701416016e-07,
+        "improved_ratio": 0.0,
+        "tied_ratio": 1.0,
+        "degraded_ratio": 0.0,
+        "worst": {
+          "roi": "20250423_004157_v007/quiet",
+          "delta": -1.996755599975586e-06
+        },
+        "positive": 0
+      }
+    },
+    "severe": [],
+    "severe_roi_count": 0,
+    "new_double_edges": []
+  },
+  "roi_views": {
+    "20250423_000246_v004": "full field pair",
+    "20250423_000246_v008": "full field pair",
+    "20250423_000907_v009": "full field pair",
+    "20250423_004157_v005": "full field pair",
+    "20250423_004157_v014": "full field pair",
+    "20250423_000246_v001": "full field pair",
+    "20250423_000907_v004": "full field pair",
+    "20250423_000907_v015": "full field pair",
+    "20250423_004157_v001": "full field pair",
+    "20250423_004157_v002": "full field pair",
+    "20250423_004157_v003": "full field pair",
+    "20250423_004157_v004": "full field pair",
+    "20250423_004157_v006": "full field pair",
+    "20250423_004157_v007": "full field pair",
+    "20250423_004157_v008": "full field pair",
+    "20250423_004157_v009": "full field pair",
+    "20250423_004157_v010": "full field pair",
+    "20250423_004157_v011": "full field pair",
+    "20250423_004157_v012": "full field pair",
+    "20250423_004157_v013": "full field pair",
+    "20250423_004157_v015": "full field pair",
+    "20250423_004157_v016": "full field pair"
+  },
+  "views_without_reference": [],
+  "features_sha256": "714c58e97369c1a89252c44841c497efdc29796d066d66e98b7bfd34edcf4f43",
+  "difference_scale": "Black=0; colormap intensity 32 per BGR level, saturation at delta 8"
+}

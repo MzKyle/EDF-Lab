@@ -29,7 +29,7 @@ def ssim(left: np.ndarray, right: np.ndarray) -> float:
         return cv2.GaussianBlur(values, (11, 11), 1.5)
 
     def channel(a, b):
-        a, b = a.astype(np.float32), b.astype(np.float32)
+        a, b = a.astype(np.float64), b.astype(np.float64)
         ma, mb = smooth(a), smooth(b)
         va, vb, cov = smooth(a * a) - ma * ma, smooth(b * b) - mb * mb, smooth(a * b) - ma * mb
         c1, c2 = (0.01 * 255)**2, (0.03 * 255)**2
@@ -50,10 +50,13 @@ def numerical(reference: np.ndarray, candidate: np.ndarray, tile_size: int) -> t
     rmse = cv2.norm(reference, candidate, cv2.NORM_L2) / np.sqrt(delta.size)
     y, x = np.unravel_index(max_pixel.argmax(), max_pixel.shape)
     h, w = max_pixel.shape
-    row = np.arange(h) % tile_size
-    col = np.arange(w) % tile_size
-    seam = ((row[:, None] < 2) | (row[:, None] >= tile_size - 2) |
-            (col < 2) | (col >= tile_size - 2))
+    def near_seam(length):
+        at = np.arange(length)
+        offset = at % tile_size
+        return ((offset < 2) & (at >= tile_size)) | ((offset >= tile_size - 2) & (at - offset + tile_size < length))
+
+    seam = near_seam(h)[:, None] | near_seam(w)
+    boundary = max_pixel[seam]
     return {
         "size": [w, h], "equal_pixels": int(hist[0]), "equal_fraction": float(hist[0] / max_pixel.size),
         "max_channel_delta": int(max_pixel[y, x]), "worst_xy": [int(x), int(y)],
@@ -61,8 +64,8 @@ def numerical(reference: np.ndarray, candidate: np.ndarray, tile_size: int) -> t
         "psnr_db": float(20 * np.log10(255 / rmse)) if rmse else None,
         "ssim": ssim(reference, candidate), "hist_max_channel": hist[:int(max_pixel.max()) + 1].tolist(),
         "bgr_mean_signed_delta": (candidate.mean((0, 1)) - reference.mean((0, 1))).tolist(),
-        "tile_boundary": {"pixels": int(seam.sum()), "max": int(max_pixel[seam].max()),
-                          "mean_max_channel": float(max_pixel[seam].mean()),
+        "tile_boundary": {"pixels": int(boundary.size), "max": int(boundary.max(initial=0)),
+                          "mean_max_channel": float(boundary.mean()) if boundary.size else None,
                           "interior_mean_max_channel": float(max_pixel[~seam].mean()) if (~seam).any() else None},
     }, max_pixel
 
@@ -151,7 +154,7 @@ def trials(roots: list[Path]) -> dict:
     return rows
 
 
-def main() -> None:
+def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--reference", type=Path, action="append", required=True)
     parser.add_argument("--candidate", type=Path, action="append", required=True)
@@ -159,6 +162,7 @@ def main() -> None:
     parser.add_argument("--index", type=Path, action="append", default=[])
     parser.add_argument("--features", type=Path, help="Frozen RC07 feature-dataset/views.json")
     parser.add_argument("--historical", type=Path, help="Frozen RC07 /regression runs for additional source ROI pairs")
+    parser.add_argument("--require-full", action="store_true", help="Require a full-resolution pair for every candidate view.")
     args = parser.parse_args()
     if args.features and not args.index:
         parser.error("Pass the source indices to evaluate the frozen features.")
@@ -214,6 +218,7 @@ def main() -> None:
                              if view in records else "historical ROI comparison"), flush=True)
     gate = yaml.safe_load((REPO / "configs/production-rc.yaml").read_text(encoding="utf-8"))["quality"]
     quality = paired(case_runs, "Native", "RC07", gate)
+    missing = sorted(candidate.keys() - records.keys())
     write_json(root / "summary.json", {
         "numerical": records, "source_roi_comparison": quality,
         "roi_views": {view: record["scope"] for view, (_, record) in case_runs.items()},
@@ -221,7 +226,10 @@ def main() -> None:
         "features_sha256": sha256(args.features) if args.features else None,
         "difference_scale": "Black=0; colormap intensity 32 per BGR level, saturation at delta 8",
     })
+    if args.require_full and missing:
+        print(f"Missing complete pairs: {', '.join(missing)}")
+    return int(bool(quality["severe_roi_count"] or quality["new_double_edges"] or (args.require_full and missing)))
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

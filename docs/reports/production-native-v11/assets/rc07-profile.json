@@ -1,0 +1,106 @@
+{
+  "input_read": {
+    "seconds": 0.01731700007803738,
+    "calls": 50
+  },
+  "input_sha256": {
+    "seconds": 0.014050900004804134,
+    "calls": 50
+  },
+  "jpeg_decode": {
+    "seconds": 1.167085499735549,
+    "calls": 50
+  },
+  "stage_mmap_open": {
+    "seconds": 0.013490600045770407,
+    "calls": 1
+  },
+  "stage_mmap_flush": {
+    "seconds": 0.3134427999611944,
+    "calls": 1
+  },
+  "color": {
+    "seconds": 0.31228509987704456,
+    "calls": 100
+  },
+  "brightfield_score": {
+    "seconds": 1.7151040008757263,
+    "calls": 50
+  },
+  "rank": {
+    "seconds": 1.1185938001144677,
+    "calls": 3
+  },
+  "refine_labels": {
+    "seconds": 0.2863107998855412,
+    "calls": 1
+  },
+  "focal_weights": {
+    "seconds": 1.7502887998707592,
+    "calls": 1
+  },
+  "base_layer.pyr_down": {
+    "seconds": 1.1853895992971957,
+    "calls": 300
+  },
+  "base_layer.pyr_up": {
+    "seconds": 4.193131001899019,
+    "calls": 150
+  },
+  "base_layer": {
+    "seconds": 23.019621699117124,
+    "calls": 50
+  },
+  "base_merge.pyr_up": {
+    "seconds": 0.07570389984175563,
+    "calls": 3
+  },
+  "base_reconstruction": {
+    "seconds": 0.15906979981809855,
+    "calls": 1
+  },
+  "local_focus.candidate_bbox": {
+    "seconds": 0.21363749634474516,
+    "calls": 4400
+  },
+  "local_focus.color": {
+    "seconds": 1.5643189067486674,
+    "calls": 4400
+  },
+  "native_sml": {
+    "seconds": 11.663818602450192,
+    "calls": 4400
+  },
+  "local_focus": {
+    "seconds": 86.99552939995192,
+    "calls": 88
+  },
+  "weight_interpolation": {
+    "seconds": 32.356908603804186,
+    "calls": 4400
+  },
+  "weight_normalization": {
+    "seconds": 1.2575201985891908,
+    "calls": 88
+  },
+  "fine_delta.pyr_down": {
+    "seconds": 2.900036998325959,
+    "calls": 13200
+  },
+  "fine_delta.pyr_up": {
+    "seconds": 5.376318089896813,
+    "calls": 8888
+  },
+  "fine_delta": {
+    "seconds": 46.810437199193984,
+    "calls": 88
+  },
+  "png_encode": {
+    "seconds": 0.9461817999836057,
+    "calls": 1
+  },
+  "png_write": {
+    "seconds": 0.008610700024291873,
+    "calls": 1
+  }
+}

@@ -126,6 +126,33 @@ def gallery(assets, quality):
     return "".join(groups)
 
 
+def text_log(path):
+    data = path.read_bytes()
+    encoding = "utf-16" if data.startswith((b"\xff\xfe", b"\xfe\xff")) else "utf-8"
+    return data.decode(encoding).replace("\r\r\n", "\n").replace("\r\n", "\n")
+
+
+def verification(root, assets, output):
+    notes = []
+    for name in ("pytest.txt", "pytest-native.txt", "pytest-sanitize.txt"):
+        log = root / name
+        if log.is_file():
+            (assets / name).write_text(text_log(log), encoding="utf-8", newline="\n")
+            notes.append(link(assets / name, output, name))
+    text = "<p>" + " · ".join(notes) + "</p>" if notes else ""
+    fallback = root / "fallback/trials.json"
+    if fallback.is_file():
+        item = read_trials(fallback.parent)[0]
+        if item.get("fallback", {}).get("status") == "success":
+            path = Path(item["fallback"]["record"])
+            record = read_json(path)
+            size = record["png"]
+            text += (f'<p>29 层短栈强制超时后，Helicon B 8/4 实际返回 '
+                     f'{size["width"]}×{size["height"]}，耗时 {record["elapsed_s"]:.2f} 秒。'
+                     f'原生失败和回退分别记录。 {link(path, output, "回退证据")}</p>')
+    return text
+
+
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("study", type=Path)
@@ -152,8 +179,22 @@ def main() -> None:
         "binary": {key: val for key, val in engine["engine"].items() if key not in ("library", "executable")},
         "reference_version": read_json(root / "reference/run.json")["engine"],
     })
+    write_json(assets / "reference-freeze.json", {
+        "frozen_rc_sha256": engine["frozen_rc_sha256"],
+        "ordered_source_and_result_sha256": {
+            row["view"]: {"inputs": row["input_sha256"], "fused_png": row["files"]["fused.png"]["sha256"],
+                          "end_to_end_s": row["end_to_end_s"], "pixels": [row["files"]["fused.png"][dimension]
+                                                                        for dimension in ("width", "height")]}
+            for row in (*studies["reference"], *studies.get("reference-expanded", []))
+            if row["status"] == "success"
+        },
+        "engine_identities": {key: read_json(root / key / "run.json")["engine"]["identity_sha256"]
+                              for key in studies},
+    })
     for name, rel in (("rc07-profile.json", "rc-profile/profile.json"), ("focus-stack.json", "focus-stack-verification.json"),
-                      ("soak-summary.json", "soak-121/summary.json")):
+                      ("soak-summary.json", "soak-121/summary.json"), ("iteration-quality.json", "iteration-quality.json"),
+                      ("build-provenance.json", "build-provenance.json"),
+                      ("lab-cli-verification.json", "lab-cli-verification.json")):
         if (root / rel).is_file():
             copyfile(root / rel, assets / name)
     plot_tuning(assets, studies)
@@ -190,6 +231,10 @@ def main() -> None:
     numeric_table = table(("视野", "层", "完全相同", "最大差", "MAE", "RMSE", "PSNR dB", "SSIM", "全图差异",
                            "原尺寸", "原尺寸"),
                           numbers)
+    images = list(quality["numerical"].values())
+    total_pixels = sum(d["size"][0] * d["size"][1] for d in images)
+    equal_fraction = sum(d["equal_pixels"] for d in images) / total_pixels
+    max_delta = max(d["max_channel_delta"] for d in images)
     roi = quality["source_roi_comparison"]
     roi_rows = [(escape(key), data["n"], data["groups"], f'{data["median"]:.6f}', f'{data["worst"]["delta"]:.6f}')
                 for key, data in sorted(roi["metrics"].items()) if data["n"]]
@@ -204,6 +249,8 @@ def main() -> None:
                      f'稳态 P95 {info["after_first"]["p95_s"]:.3f} 秒，峰值工作集 {max(map(rss, soak)):.0f} MiB。</p>'
                      '<img class="chart" src="assets/soak.png" alt="连续运行耗时、常驻内存与私有提交">')
     machine = engine["machine"]
+    build_lock = assets / "build-provenance.json"
+    windows = read_json(build_lock)["windows_caption"] if build_lock.is_file() else machine["os"]
     status = "达到" if native_stats["p95_s"] <= 10 else "高于"
     sources = " · ".join(link(root / key / "trials.json", output, key) for key in studies)
     html = f"""<!doctype html>
@@ -226,7 +273,7 @@ code{{overflow-wrap:anywhere}}details{{padding:.45em 0}}summary{{cursor:pointer}
 目标工控机和独立生产批次待验收。</p></header>
 <h2>运行环境和口径</h2>
 <p>{escape(machine["cpu"])}，{machine["physical_cores"]} 核 {machine["logical_cores"]} 线程，
-{machine["memory_bytes"] / 1024**3:.1f} GiB，{escape(machine["os"])}。
+{machine["memory_bytes"] / 1024**3:.1f} GiB，{escape(windows)}。
 构建 <code>{escape(engine["engine"]["version"])}</code>，代码 <code>{escape(args.commit)}</code>。</p>
 <p>端到端包括读取并核对原片 SHA-256、解码、精评与权重、融合、PNG 编码及写入和结果校验。
 各组起始调用单列于原始记录。Windows 自行管理文件缓存，稳态百分位按其余运行计算。29 层短栈单独展示。</p>
@@ -240,7 +287,9 @@ R3 共用两类累加的拉普拉斯差值，增加 JPEG/PNG 解码前的尺寸�
 任务用时按线程累计，融合阶段墙钟为 {sample["tile_wall_seconds"]:.3f} 秒，
 平均占用 {sample["mean_cpu_cores"]:.2f} 个逻辑核心。保留实际的内存估计和峰值。</p>{phase_table}
 <h2>同进程连续运行</h2>{soak_note}
-<h2>数值回归</h2>{numeric_table}
+<h2>数值回归</h2>
+<p>{len(images)} 个原尺寸视野的逐像素一致率为 <strong>{equal_fraction:.6%}</strong>，
+最大通道差为 {max_delta} 级。</p>{numeric_table}
 <p>绝对差图按每像素三通道最大差显示。黑色表示一致，色图在 8 级处饱和。
 全量直方图、通道偏差、分块交界误差和 SHA-256 见下方质量记录。</p>
 <h2>固定坐标源焦层回归</h2>
@@ -248,10 +297,15 @@ R3 共用两类累加的拉普拉斯差值，增加 JPEG/PNG 解码前的尺寸�
 比较使用既有源焦层锚点和预设门槛。正向差值表示相对源层更接近。</p>
 <details><summary>逐指标和最差项</summary>{feature_table}</details>
 {gallery(assets, quality_path)}
+<h2>兼容路径和异常回退</h2>
+<p>关闭 AVX2 实测使用 SSE2 基线路径。指令路径改变后需复核目标工控机的画质及稳定性。</p>
+{verification(root, assets, output)}
 <h2>可复验记录</h2>
 <p><a href="assets/performance.csv">性能和哈希 CSV</a> · <a href="assets/quality.json">画质 JSON</a> ·
 <a href="assets/engine-lock.json">版本锁</a> · <a href="assets/rc07-profile.json">RC07 分段数据</a> ·
+<a href="assets/reference-freeze.json">RC07 成片与有序原片锁</a> ·
 <a href="assets/focus-stack.json">固定 focus-stack 核验</a></p>
+<p>{link(root / "PollenEDF-Native-1.1.0-Windows-x64.zip", output, "Windows x64 Release ZIP") if build_lock.is_file() else ""}</p>
 <p>{sources}</p>
 </main></html>
 """

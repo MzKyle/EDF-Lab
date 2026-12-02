@@ -1,0 +1,66 @@
+{
+  "git_commit": "26105312e412e37c06fe27f758293a1b9c5bd160",
+  "frozen_rc_sha256": "8fd318f7510c1924c53cacfcc5faeed6b580d3d114634b8542e3bd9742431e7e",
+  "machine": {
+    "python": "3.11.16 (main, Aug 25 2026, 13:59:19) [MSC v.1944 64 bit (AMD64)]",
+    "os": "Windows-10-10.0.26200-SP0",
+    "architecture": "AMD64",
+    "cpu": "Intel(R) Core(TM) i7-14700K",
+    "physical_cores": 20,
+    "logical_cores": 28,
+    "memory_bytes": 68422729728,
+    "lab_opencv": "4.14.0",
+    "gpu_inventory_source": "Win32_VideoController",
+    "display_adapters": [
+      {
+        "Name": "OrayIddDriver Device",
+        "DriverVersion": "17.50.19.949"
+      },
+      {
+        "Name": "ToDesk(R) Virtual Display Device",
+        "DriverVersion": "8.17.3.5"
+      },
+      {
+        "Name": "NVIDIA GeForce RTX 5070 Ti",
+        "DriverVersion": "32.0.15.9186"
+      }
+    ]
+  },
+  "binary": {
+    "backend": "pollen-native",
+    "version": "PollenEDF-Native 1.1.0 | OpenCV 4.14.0 | CPU SSE SSE2 *AVX2",
+    "exe_sha256": "80fd2842133853859fee113f3e671ef91c54bd297c82588ac3520c823c3b00c4",
+    "dll_sha256": "724f5813268c8c0edbbe8370cbc67d7eaaa89173ee0cd2b6c7482dd34358349f",
+    "identity_sha256": "4547c30a20e9a7094396ac1b5de4218bd0e06fe5b5ef7109186b973503b9379e",
+    "help_text": "Usage: pollen-edf-native --request PATH | --version | --help\r\nUTF-8 request: POLLEN_EDF_V1, threads, tile size, memory bytes (0=auto),\r\ndiagnostics (0 or 1), output directory, and ordered SHA256<TAB>path entries.\r\nUse one item per line and an empty hash field for an unverified input.",
+    "abi": 1
+  },
+  "reference_version": {
+    "backend": "pollen-edf",
+    "version": "PollenEDF Lab 1.0-RC1",
+    "interpreter": "E:\\Focus_stack\\Pollen-EDF-Lab\\.venv\\Scripts\\python.exe",
+    "identity_sha256": "e936f030ccc7047cc6eb931de63852f2f1fa68416390df6f20729fd2e54cb56b",
+    "source_hashes": {
+      "pollen_algorithm.py": "069e0d70f8ba5866e5285a606aeec4ea137a350d59360f6fcb4fe997302292b2",
+      "pollen_weights.py": "1e09c052e8cbbf6b99be28b722341c16efbc60ad53212c7d4f477c2a1b105331",
+      "pollen_brightfield.py": "c0384b8cc85544089be9627e8034030ed6cbee203efce1aaa5c23895f5ab2032",
+      "pollen_engine.py": "1090f3bffe5847dd19d6a47cedf7d62705a36f4bb0212a845341a231eba76cd0",
+      "pollen_worker.py": "4378613db9724959fb976dbe46393f807e4e6cc6a812716e43858611a89b0f0e",
+      "images.py": "e5a5d52ca211b708b032c78356b425e16ebfc2e4cba164d57f52170fc3e7bb76",
+      "focus_native.py": "74dd37a6e62ef8b74a82d3dca7a8df4a66494dae7b6b531944d6b92afba84258",
+      "detail_preserve.py": "1b58ee48109e4332ce332462922176dc789099df34f23058ed76709c742be9e4",
+      "detail_hybrid.py": "53d354bf2095b8ab8c629f6752d1b5305a065e8ae14971022e939469975837ca",
+      "detail_execution.py": "41bd0cc44af1a94dcb327d9515d00224d8def50bbe5820cb28db8deeb5e76bc7",
+      "resources/detail_preserve.yaml": "a9d1991fe3d6e2154019e9092f4c2bd4057ca569cc95302b1bd38502bcc1e6d4",
+      "rc_engine.py": "44b1cb6a36180119bef0b2378d0f3cb41a89579a279f65eee630f16d9c864e88",
+      "rc_focus.py": "96ed640379124c6f52d05b1d094e1d3f1f38fa295ca32dd8a9ab110bab1d0349",
+      "rc_fusion.py": "c9741a0b91886eccaf186fec34c6149ce03b820597f60d9c42cd33968d2fa3f0",
+      "deconvolution.py": "2674fc76e509d159907487475495413571d0fcf605a4dbc8dcda4e9a77816c76",
+      "psf.py": "037cc7ad1c8268b1cef9669c8b988127aaffe92eea5642e153ccfe1a79fcff9c",
+      "resources/production_rc.yaml": "8fd318f7510c1924c53cacfcc5faeed6b580d3d114634b8542e3bd9742431e7e"
+    },
+    "python": "3.11.16",
+    "opencv": "4.14.0",
+    "numpy": "2.4.6"
+  }
+}

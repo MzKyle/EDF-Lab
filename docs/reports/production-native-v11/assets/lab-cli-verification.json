@@ -1,0 +1,19 @@
+{
+  "status": "completed",
+  "view": "20250423_000246_v008",
+  "backend": "pollen-native",
+  "dll_sha256": "724f5813268c8c0edbbe8370cbc67d7eaaa89173ee0cd2b6c7482dd34358349f",
+  "fused_png_sha256": "d1e2312b94f74b62a9905463bc387e9c2fec43922b61fb5a66a8738b9787fd43",
+  "size": [
+    4096,
+    3000
+  ],
+  "diagnostic_pngs": [
+    "focus-index.png",
+    "focus-confidence.png",
+    "detail-weight.png",
+    "native-support.png"
+  ],
+  "production_png_equal": true,
+  "manifest": "E:\\Focus_stack\\Pollen-EDF-Lab\\artifacts\\production-native-v11-20261202\\lab-cli\\experiment_20261202T071657Z_cf6143bc\\manifest.json"
+}

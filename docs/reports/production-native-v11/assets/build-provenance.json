@@ -1,0 +1,35 @@
+{
+  "installed_release": {
+    "commit": "26105312e412e37c06fe27f758293a1b9c5bd160",
+    "version": "PollenEDF-Native 1.1.0",
+    "target": "Windows x64 Release",
+    "opencv": "4.14.0",
+    "compiler": "LLVM-MinGW 20261117 UCRT / Clang 23.1.6",
+    "nasm": "2.16.03",
+    "cmake": "4.2.3",
+    "ninja": "1.13.0",
+    "files": [
+      {
+        "file": "pollen-edf-native.exe",
+        "sha256": "80fd2842133853859fee113f3e671ef91c54bd297c82588ac3520c823c3b00c4"
+      },
+      {
+        "file": "pollen_edf_native.dll",
+        "sha256": "724f5813268c8c0edbbe8370cbc67d7eaaa89173ee0cd2b6c7482dd34358349f"
+      },
+      {
+        "file": "pollen_edf_native.h",
+        "sha256": "511d1077b81f36377af0ad339a94bdd39aa94dd4e5596e74eb0234e8e68a1eb4"
+      }
+    ]
+  },
+  "build_method": "LLVM-MinGW UCRT x64 CMake Ninja Release; OpenCV static CPU, SSE2 + dispatched AVX2",
+  "dependency_archive_sha256": {
+    "opencv-4.14.0.tar.gz": "ee8fb9b30eb60850431b4656447080e3737b56e45719c92b67f245950609f86e",
+    "llvm-mingw-20261117-ucrt-x86_64.zip": "4d002e330a0f703625aa5ccbc37e96f8f824413e163bfc7336774aabd2c3a412",
+    "nasm-2.16.03-win64.zip": "3ee4782247bcb874378d02f7eab4e294a84d3d15f3f6ee2de2f47a46aa7226e6"
+  },
+  "release_zip_sha256": "098be1d131e55cc020219c32810d9694078e409e735b2ffe311fed83d36a039f",
+  "windows_caption": "Microsoft Windows 11 Pro",
+  "windows_build": "10.0.26200"
+}
