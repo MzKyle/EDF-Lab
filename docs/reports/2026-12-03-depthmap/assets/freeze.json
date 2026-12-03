@@ -1,0 +1,66 @@
+{
+  "engine": "cfdcb6b1ebaec71edbab847679c1b152ebc2c83d5882188b337e7e48fb57ce0e",
+  "source_features": "714c58e97369c1a89252c44841c497efdc29796d066d66e98b7bfd34edcf4f43",
+  "input_indices": {
+    "dev": "8b9ceefba400fde7137b7fec70dbd181603d96c5b65db93befa80fd98d1a1a4b",
+    "holdout": "c78d38e1914fc7ba699d3131caeb2c9673ac8b4b0ead1588be77f33303b071e5",
+    "coverage": "a7f9e60480f1e3e54ccc9dabc62c30a5efdf156190255b2bf08cca4f7a059d6a"
+  },
+  "development": [
+    "20250423_000246_v001",
+    "20250423_000246_v004",
+    "20250423_000246_v008",
+    "20250423_000907_v004",
+    "20250423_000907_v009",
+    "20250423_000907_v015"
+  ],
+  "gate": {
+    "minimum_small_pairs": 5,
+    "minimum_d05_gain": 0.01,
+    "minimum_parent_gain": 0.005,
+    "tie": 0.005,
+    "severe_correlation_loss": 0.04,
+    "severe_amplitude_loss": 0.15,
+    "severe_shape_iou_loss": 0.05,
+    "background_rms_increase": 0.065,
+    "near_white_increase": 0.025,
+    "wiener_excursion_increase": 0.4,
+    "reversal_min_gain_luma": 20
+  },
+  "comparison_sha256": "09cd78125284ae6d7ba2f33fae6f870c5313c3afbc5f604a4880bafe58f4ac46",
+  "native_choice": "DM04",
+  "hybrid_choice": "DH02",
+  "parameters": {
+    "native": {
+      "threads": 12,
+      "tile_size": 192,
+      "memory_mib": 0,
+      "intermediate": false,
+      "method": "DM04",
+      "scorer": "noise",
+      "refinement": "guided",
+      "top_k": 3,
+      "window": 13,
+      "axial": 3,
+      "risk_percent": 65,
+      "compute_repeats": 1
+    },
+    "hybrid": {
+      "threads": 12,
+      "tile_size": 192,
+      "memory_mib": 0,
+      "intermediate": false,
+      "method": "DH02",
+      "scorer": "noise",
+      "refinement": "guided",
+      "top_k": 3,
+      "window": 13,
+      "axial": 3,
+      "risk_percent": 65,
+      "compute_repeats": 1
+    }
+  },
+  "rule": "Native: new double edges, severe ROI count, small aligned HF correlation, small fixed HF amplitude. Hybrid: prespecified gated multiscale DH02; DH01 is its no-fine-band ablation.",
+  "selection_scope": "Six development views only; no holdout tuning.",
+  "frozen_at": "2026-12-03T02:53:09+00:00"
+}

@@ -17,6 +17,7 @@ scripts/run.ps1 → pollen_edf.cli
 | `sampling.py`、`experiments.py` | 可复现抽层、格式化待运行计划、串行执行、超时与取消状态、恢复 |
 | `engine.py`、`process_runner.py` | 原生能力探测、明确参数映射、输入暂存、Windows Job Object、日志和 RSS 监控 |
 | `pollen_algorithm.py`、`pollen_engine.py`、`pollen_worker.py` | 自研清晰度评分、焦层选择和融合，复用可取消的工作进程与产物校验 |
+| `depthmap_engine.py`、`native/depthmap/` | Windows CPU 深度图原生进程、流式候选、有限候选深度优化及稀疏重建；GUI 与 CLI 共用参数、超时、进度、取消和 PNG 校验 |
 | `evaluation.py` | 真实像素 ROI、像素对应映射、辅助指标和焦层曲线 |
 | `records.py` | 原子更新、独占实验锁、Helicon 参考、人工审查、CSV 和 HTML |
 | `ui.py`、`ui_compare.py`、`ui_parameters.py` | 工作台、比较器、参数和抽层控件 |
@@ -52,3 +53,7 @@ artifacts/experiment_<UTC>_<id>/
 Manifest 保存原始有序焦层、实际选层和哈希、引擎版本与二进制 SHA-256、实际参数数组、硬件探测、输出哈希及不同尝试的状态。`success` 结果来自退出码 0 且通过完整性检查的 PNG。外部程序强制结束后，`running` 尝试可在恢复时转为 `interrupted`。恢复会复核已有输入及成功输出哈希，保留校验通过的任务并重试其余项。实验目录内报告使用相对链接，可在本地直接打开。另存到其他目录时报告引用原实验文件的本地路径。
 
 Helicon 关联记录以数据索引标识和 XY 视野为键存入 `artifacts/.references`。关联保存图片路径、SHA-256、尺寸、版本和已知参数，后续实验会把当前关联带入 Manifest。ROI 审查记录所看图像的路径与哈希、对应坐标、辅助指标和人工观察。
+
+深度图 CLI 使用独立的 UTF-8 请求协议 `POLLEN_DEPTHMAP_V1`。解码队列和 Tile 队列共用有界线程池，OpenCV 算子单线程运行。焦层 BGR 和灰度帧在核验后驻留内存，预算校验通过后才允许其余焦层解码。每个 Tile 的 FP32 焦点响应在固定长度的 Z 向环形缓冲中流动。生产计时只写成片和阶段统计，勾选“保留中间结果”另导出原始／优化标签、候选、源评分、权重、竞争峰和风险掩膜。
+
+工作台 YAML 的可选 `helicon_fallback` 指向已安装的 Helicon Focus 8.1.0 可执行文件。深度图失败或超时后，对有完整哈希的有序 JPEG 复核再运行 B 8/4。主引擎状态保存在尝试记录，商业成片和应用日志保存在 `helicon-fallback/`。恢复会重新尝试失败的主引擎。 [参数、基准和实拍裁片](reports/2026-12-03-depthmap/README.md)

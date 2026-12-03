@@ -148,7 +148,7 @@ def write_report(root: Path, manifest: dict, destination: Path | None = None) ->
         cells = (esc(task["xy"]), esc(task["preset"]), str(selection.get("layer_count", "—")),
                  esc(task["status"]), f"{elapsed:.3f}" if elapsed is not None else "—",
                  f"{rss / 1048576:.1f}" if rss is not None else "—", pair,
-                 link(last.get("output"), "融合图"),
+                 link(last.get("fallback_output"), "Helicon B 回退") if last.get("fallback_output") else link(last.get("output"), "融合图"),
                  link(last.get("depth"), "焦层图")
                  + (f" · {link(last['confidence'], '置信度')}" if last.get("confidence") else ""),
                  link(last.get("log"), "日志"))

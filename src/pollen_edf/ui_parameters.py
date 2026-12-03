@@ -9,6 +9,7 @@ from PySide6.QtWidgets import (QCheckBox, QComboBox, QFileDialog, QFormLayout, Q
 from .engine import EngineCapabilities, EngineOptions
 from .experiments import NATIVE_PRESETS, POLLEN_PRESETS, PRESETS, trials_for
 from .native_engine import NATIVE_PRESET, NativeOptions
+from .depthmap_engine import DEPTH_PRESETS, DepthMapOptions, depth_config
 from .pollen_algorithm import PollenEDFOptions
 from .rc_engine import RC_PRESET, load_rc_config
 from .sampling import SampleSpec
@@ -25,7 +26,7 @@ class Parameters(QWidget):
     def __init__(self, timeout_s: float, parent=None):
         super().__init__(parent)
         self.capabilities: EngineCapabilities | None = None
-        self.preset = combo([(key, key) for key in (*PRESETS, *POLLEN_PRESETS, *NATIVE_PRESETS)])
+        self.preset = combo([(key, key) for key in (*PRESETS, *POLLEN_PRESETS, *NATIVE_PRESETS, *DEPTH_PRESETS)])
         self.alignment = combo([("相邻帧", "default"), ("全局参考帧", "global"), ("关闭", "none")])
         self.crop = combo([("自动裁剪", "auto"), ("保留输入大小", "keep-size"), ("保留外推边界", "none")])
         self.acceleration = combo([("引擎默认", "auto"), ("强制 CPU", "cpu"), ("请求 OpenCL", "opencl")])
@@ -46,6 +47,8 @@ class Parameters(QWidget):
         rc_browse.clicked.connect(self._browse_rc_config)
         self.rc_row = self._pair(self.rc_config, rc_browse)
         self.rc_label = QLabel("RC 参数")
+        self._config_preset = None
+        self._config_paths = {}
         self.sample_mode = combo([("全部焦层", "all"), ("间隔抽取", "stride"), ("连续范围", "range"),
                                   ("指定编号", "list"), ("目标层数", "uniform")])
         self.sample_values = self._entry("")
@@ -77,6 +80,7 @@ class Parameters(QWidget):
         layout.addStretch()
 
         self.preset.currentIndexChanged.connect(self._apply_preset)
+        self.rc_config.textChanged.connect(self._load_depth_controls)
         self.alignment.currentIndexChanged.connect(self._align_fields)
         self.transform.toggled.connect(self._align_fields)
         self.sample_mode.currentIndexChanged.connect(self._sample_fields)
@@ -129,12 +133,16 @@ class Parameters(QWidget):
 
     def _apply_preset(self) -> None:
         name = self.preset.currentData()
-        self.rc_row.setVisible(name == RC_PRESET)
-        self.rc_label.setVisible(name == RC_PRESET)
+        if self._config_preset:
+            self._config_paths[self._config_preset] = self.rc_config.text()
+        self._config_preset = name if name == RC_PRESET or name in DEPTH_PRESETS else None
+        self.rc_row.setVisible(name == RC_PRESET or name in DEPTH_PRESETS)
+        self.rc_label.setVisible(name == RC_PRESET or name in DEPTH_PRESETS)
+        self.rc_label.setText("深度图参数" if name in DEPTH_PRESETS else "RC 参数")
         pollen = self.is_pollen()
         base = EngineOptions(**PRESETS.get(name, {}))
         selected = trials_for([name])[0].options
-        self.depth.setEnabled(name != NATIVE_PRESET)
+        self.depth.setEnabled(name != NATIVE_PRESET and name not in DEPTH_PRESETS)
         for name in ("alignment", "crop", "acceleration", "consistency"):
             widget = getattr(self, name)
             widget.setCurrentIndex(widget.findData(getattr(base, name)))
@@ -146,20 +154,35 @@ class Parameters(QWidget):
             value = getattr(base, name)
             getattr(self, name).setText("" if value is None else f"{value:g}")
         self.threads.setText("" if selected.threads is None else str(selected.threads))
+        self.rc_config.setText(self._config_paths.get(self._config_preset, ""))
+        self._load_depth_controls(self.rc_config.text())
         for name in ("alignment", "crop", "acceleration", "consistency", "denoise", "batch_size", "reference"):
             getattr(self, name).setEnabled(not pollen)
         self._align_fields()
 
+    def _load_depth_controls(self, path: str) -> None:
+        if path and self.preset.currentData() in DEPTH_PRESETS:
+            try:
+                options = depth_config(Path(path))
+            except ValueError:
+                return  # The full validation message is shown when starting a trial.
+            if "threads" in options:
+                self.threads.setText(str(options["threads"]))
+            if "intermediate" in options:
+                self.intermediate.setChecked(options["intermediate"])
+
     def _browse_rc_config(self) -> None:
-        path, _ = QFileDialog.getOpenFileName(self, "选择 RC 参数", "", "YAML (*.yaml *.yml)")
+        path, _ = QFileDialog.getOpenFileName(self, "选择算法参数", "", "YAML (*.yaml *.yml)")
         if path:
             self.rc_config.setText(path)
 
     def is_pollen(self) -> bool:
-        return self.preset.currentData() in (*POLLEN_PRESETS, *NATIVE_PRESETS)
+        return self.preset.currentData() in (*POLLEN_PRESETS, *NATIVE_PRESETS, *DEPTH_PRESETS)
 
     def preset_family(self) -> dict:
         name = self.preset.currentData()
+        if name in DEPTH_PRESETS:
+            return DEPTH_PRESETS
         if name in NATIVE_PRESETS:
             return NATIVE_PRESETS
         return POLLEN_PRESETS if name in POLLEN_PRESETS else PRESETS
@@ -212,12 +235,17 @@ class Parameters(QWidget):
         if self.is_pollen():
             name = self.preset.currentData()
             try:
-                default_threads = NativeOptions.threads if name == NATIVE_PRESET else PollenEDFOptions.threads
+                default_threads = trials_for([name])[0].options.threads
                 threads = int(self.threads.text().strip() or default_threads)
             except ValueError as error:
                 raise ValueError("threads 参数格式无效。") from error
             if name == NATIVE_PRESET:
                 return NativeOptions(threads=threads, intermediate=self.intermediate.isChecked())
+            if name in DEPTH_PRESETS:
+                path = self.rc_config.text().strip()
+                values = depth_config(Path(path)) if path else {}
+                return DepthMapOptions(**{**DEPTH_PRESETS[name], **values, "threads": threads,
+                                          "intermediate": self.intermediate.isChecked()})
             base = POLLEN_PRESETS[name]
             if name == RC_PRESET and self.rc_config.text().strip():
                 path = Path(self.rc_config.text().strip())
@@ -248,6 +276,9 @@ class Parameters(QWidget):
         base = asdict(trials_for([base_name])[0].options)
         current = asdict(self.selected_options())
         overrides = {name: value for name, value in current.items() if value != base[name]}
+        if base_name in DEPTH_PRESETS:
+            return [trial for preset in names or [base_name] for trial in trials_for(
+                [preset], self.samples(), {k: v for k, v in overrides.items() if k != "method" or preset == base_name})]
         if "rc" in overrides:
             return [trial for preset in names or [base_name]
                     for trial in trials_for([preset], self.samples(),

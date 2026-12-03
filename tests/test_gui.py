@@ -75,6 +75,25 @@ def test_gui_starts_without_engine(app, tmp_path):
         window.close()
 
 
+def test_depthmap_gui_loads_frozen_controls(app, tmp_path):
+    from pollen_edf.depthmap_engine import DEPTH_HYBRID, DEPTH_NATIVE
+
+    path = tmp_path/"hybrid.yaml"
+    path.write_text("method: DH02\nthreads: 3\ntop_k: 5\nintermediate: true\n", encoding="utf-8")
+    controls = ui.Parameters(90)
+    try:
+        controls.preset.setCurrentIndex(controls.preset.findData(DEPTH_HYBRID))
+        controls.rc_config.setText(str(path))
+        opt = controls.trials()[0].options
+        assert (opt.threads, opt.top_k, opt.intermediate) == (3, 5, True)
+        controls.preset.setCurrentIndex(controls.preset.findData(DEPTH_NATIVE))
+        assert controls.trials()[0].options.method == "DM04"
+        controls.preset.setCurrentIndex(controls.preset.findData(DEPTH_HYBRID))
+        assert controls.trials()[0].options == opt
+    finally:
+        controls.close()
+
+
 def test_rc_preset_uses_same_yaml_in_gui_and_cli(app, tmp_path, synthetic_root):
     options = tmp_path / "frozen.yaml"
     options.write_text("mode: power\npower: 2\nadaptive_power: false\n", encoding="utf-8")

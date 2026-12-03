@@ -63,6 +63,8 @@ V0.4 新增实验预设 `PollenEDF-DetailPreserve`。GUI 和 CLI 可直接选择
 
 `PollenEDF-Native` 是冻结 RC07 配方的 Windows x64 CPU 引擎。构建后在 GUI 选择同名预设，或用 CLI 的 `--preset PollenEDF-Native`。 [构建、运行和 C ABI](docs/pollen-edf-native-v11.md) · [V1.1 实拍实验报告](docs/reports/production-native-v11/report.html)
 
+`PollenEDF-DepthMap-Native` 和 `PollenEDF-DepthMap-Hybrid` 为独立的深度图研究引擎。冻结候选使用 DM04 普通 Top-K 和 DH02 独立峰局部多尺度。两者在开发机上达到 50 层整图端到端 P95 约 2.15 秒，短栈双暗谷和反转问题仍使两者未过画质门槛。使用与 RC07 原生移植相同的构建脚本即可生成 `pollen-edf-depthmap.exe`。GUI 的“深度图参数”和 CLI 的 `--depthmap-config` 接受报告随附的同一份 YAML。 [实拍报告](docs/reports/2026-12-03-depthmap/README.md) · [离线 HTML](docs/reports/2026-12-03-depthmap/report.html)
+
 以下命令使用固定的原生 focus-stack。
 
 ```powershell

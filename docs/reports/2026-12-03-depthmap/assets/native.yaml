@@ -1,0 +1,12 @@
+threads: 12
+tile_size: 192
+memory_mib: 0
+intermediate: false
+method: DM04
+scorer: noise
+refinement: guided
+top_k: 3
+window: 13
+axial: 3
+risk_percent: 65
+compute_repeats: 1

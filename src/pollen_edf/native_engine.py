@@ -10,12 +10,15 @@ import re
 import subprocess
 from tempfile import TemporaryDirectory
 from threading import Lock
-from typing import ClassVar
+from typing import ClassVar, TYPE_CHECKING
 
 from .engine import FusionRequest, FusionResult, _probe
 from .images import Cancelled, absolute_path, check_cancel, sha256
 from .pollen_engine import PollenEDFEngine
 from .process_runner import log_tail, run_process
+
+if TYPE_CHECKING:
+    from .depthmap_engine import DepthMapCapabilities
 
 
 NATIVE_PRESET = "PollenEDF-Native"
@@ -45,6 +48,10 @@ class NativeOptions:
     def output_names(self) -> tuple[str, ...]:
         return ("fused.png", *(NATIVE_MAPS if self.intermediate else ()), "stages.json")
 
+    def request_header(self, output: Path) -> list[str]:
+        return ["POLLEN_EDF_V1", str(self.threads), str(self.tile_size), str(self.memory_mib * 1024**2),
+                str(int(self.intermediate)), str(output)]
+
 
 @dataclass(frozen=True)
 class NativeCapabilities:
@@ -67,15 +74,16 @@ class NativeEngine:
     fuse = PollenEDFEngine.fuse
     cancel = PollenEDFEngine.cancel
     _verify_files = staticmethod(PollenEDFEngine._verify_files)
+    options_type = NativeOptions
 
     def __init__(self, executable: Path | None = None) -> None:
         default = Path(__file__).resolve().parents[2] / "build/pollen-native/engine/bin/pollen-edf-native.exe"
         self.executable = absolute_path(executable or Path(os.environ.get("POLLEN_EDF_NATIVE_EXE", default)))
-        self._capabilities: NativeCapabilities | None = None
+        self._capabilities: NativeCapabilities | DepthMapCapabilities | None = None
         self._active = None
         self._lock = Lock()
 
-    def validate_environment(self) -> NativeCapabilities:
+    def validate_environment(self) -> NativeCapabilities | DepthMapCapabilities:
         library = self.executable.with_name("pollen_edf_native.dll")
         if os.name != "nt" or not self.executable.is_file() or not library.is_file():
             raise ValueError("需要 Windows x64 PollenEDF-Native EXE 和同目录 DLL。请检查构建目录或 POLLEN_EDF_NATIVE_EXE。")
@@ -94,13 +102,13 @@ class NativeEngine:
                                                 library_hash, identity, help_text)
         return self._capabilities
 
-    def get_capabilities(self) -> NativeCapabilities:
+    def get_capabilities(self) -> NativeCapabilities | DepthMapCapabilities:
         return self._capabilities or self.validate_environment()
 
     def _fuse(self, request: FusionRequest) -> FusionResult:
         options = request.options
-        if not isinstance(options, NativeOptions):
-            raise ValueError("PollenEDF-Native 需要 NativeOptions。")
+        if type(options) is not self.options_type:
+            raise ValueError(f"引擎需要 {self.options_type.__name__}。")
         options.validate(len(request.inputs))
         if not math.isfinite(request.timeout_s) or request.timeout_s <= 0:
             raise ValueError("融合超时必须是正的有限秒数。")
@@ -132,8 +140,7 @@ class NativeEngine:
                 spec = work / "request.txt"
                 hashes = request.input_hashes or ("",) * len(paths)
                 spec.write_text("\n".join((
-                    "POLLEN_EDF_V1", str(options.threads), str(options.tile_size),
-                    str(options.memory_mib * 1024**2), str(int(options.intermediate)), str(output),
+                    *options.request_header(output),
                     *(f"{digest}\t{path}" for digest, path in zip(hashes, paths)), "",
                 )), encoding="utf-8", newline="\n")
                 command = (str(self.executable), "--request", str(spec))
@@ -158,7 +165,8 @@ class NativeEngine:
             with log.open("a", encoding="utf-8") as stream:
                 stream.write(f"\n[PollenEDF-Native] {status} | {diagnostic}\n")
             files = {}
-        return FusionResult(status, diagnostic, destination / "fused.png" if files else None, None, log,
+        depth = destination / "depth-index.png" if "depth-index.png" in files else None
+        return FusionResult(status, diagnostic, destination / "fused.png" if files else None, depth, log,
                             process.elapsed_s if process else None, process.peak_rss_bytes if process else None,
                             command, caps.version, process.returncode if process else None,
                             "cpu" if process else "unknown", ("Native CPU / OpenCV single-thread operators",) if process else (),

@@ -17,6 +17,7 @@ from .evaluation import METRIC_LABELS, focus_curve, measure_file
 from .experiments import ExperimentRunner, ExperimentUpdate, ensure_separate_output, manifest_backend
 from .images import absolute_path, check_cancel, sha256
 from .native_engine import NATIVE_BACKEND, NativeEngine
+from .depthmap_engine import DEPTH_BACKEND, DepthMapEngine
 from .pollen_engine import PollenEDFEngine
 from .process_runner import log_tail
 from .records import artifact_path, attach_reference, get_reference, read_json, save_review, write_report
@@ -83,7 +84,8 @@ class ShownResult:
             detail = f" · Z {sampling['start']}–{sampling['end']}"
         else:
             detail = ""
-        return f"{self.task['preset']} · {selected} 层{detail} · {self.task['status']}"
+        fallback = " · Helicon B 回退" if self.attempt.get("fallback_output") else ""
+        return f"{self.task['preset']} · {selected} 层{detail} · {self.task['status']}{fallback}"
 
     def file(self, field: str) -> Path | None:
         value = self.attempt.get(field)
@@ -98,6 +100,7 @@ class MainWindow(QMainWindow):
         self.runner = ExperimentRunner(self.engine, settings.artifacts_dir)
         self.pollen_runner = ExperimentRunner(PollenEDFEngine(), settings.artifacts_dir)
         self.native_runner = ExperimentRunner(NativeEngine(), settings.artifacts_dir)
+        self.depthmap_runner = ExperimentRunner(DepthMapEngine(helicon_fallback=settings.helicon_fallback), settings.artifacts_dir)
         self.capabilities: EngineCapabilities | None = None
         self.dataset: Dataset | None = None
         self.stack: Stack | None = None
@@ -539,6 +542,8 @@ class MainWindow(QMainWindow):
         else:
             left = self.results[left_index].file("output") if isinstance(left_index, int) else None
         right = self.selected_result.file("output") if self.selected_result and self.selected_result.task["status"] == "success" else None
+        if right is None and self.selected_result:
+            right = self.selected_result.file("fallback_output")
         self.compare.set_sources(left, right)
         self._tab_changed(self.tabs.currentIndex())
         self._result_metrics()
@@ -670,7 +675,8 @@ class MainWindow(QMainWindow):
                     self._add_run)
 
     def _runner_for(self, backend: str) -> ExperimentRunner:
-        return {"focus-stack": self.runner, "pollen-edf": self.pollen_runner, NATIVE_BACKEND: self.native_runner}[backend]
+        return {"focus-stack": self.runner, "pollen-edf": self.pollen_runner, NATIVE_BACKEND: self.native_runner,
+                DEPTH_BACKEND: self.depthmap_runner}[backend]
 
     def stop(self) -> None:
         self.work.stop()

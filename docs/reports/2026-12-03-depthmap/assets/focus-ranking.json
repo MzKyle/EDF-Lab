@@ -1,0 +1,348 @@
+{
+  "dev_index": "8b9ceefba400fde7137b7fec70dbd181603d96c5b65db93befa80fd98d1a1a4b",
+  "features": "714c58e97369c1a89252c44841c497efdc29796d066d66e98b7bfd34edcf4f43",
+  "rank": [
+    {
+      "scorer": "noise",
+      "window": 13,
+      "axial": 1,
+      "coverage": 0.8606150628041904
+    },
+    {
+      "scorer": "noise",
+      "window": 13,
+      "axial": 5,
+      "coverage": 0.8602186414930554
+    },
+    {
+      "scorer": "multiscale",
+      "window": 13,
+      "axial": 1,
+      "coverage": 0.8593252676504628
+    },
+    {
+      "scorer": "multiscale",
+      "window": 13,
+      "axial": 5,
+      "coverage": 0.8592636335420624
+    },
+    {
+      "scorer": "noise",
+      "window": 13,
+      "axial": 3,
+      "coverage": 0.8592630848246081
+    },
+    {
+      "scorer": "multiscale",
+      "window": 13,
+      "axial": 3,
+      "coverage": 0.858432519809473
+    },
+    {
+      "scorer": "tenengrad",
+      "window": 13,
+      "axial": 3,
+      "coverage": 0.8500722065799106
+    },
+    {
+      "scorer": "tenengrad",
+      "window": 13,
+      "axial": 1,
+      "coverage": 0.8495116414658516
+    },
+    {
+      "scorer": "tenengrad",
+      "window": 13,
+      "axial": 5,
+      "coverage": 0.8490227264858342
+    },
+    {
+      "scorer": "dog",
+      "window": 13,
+      "axial": 3,
+      "coverage": 0.8461262711696739
+    },
+    {
+      "scorer": "dog",
+      "window": 13,
+      "axial": 5,
+      "coverage": 0.8456080191268994
+    },
+    {
+      "scorer": "dog",
+      "window": 13,
+      "axial": 1,
+      "coverage": 0.837663958320968
+    },
+    {
+      "scorer": "noise",
+      "window": 7,
+      "axial": 3,
+      "coverage": 0.8300404953481125
+    },
+    {
+      "scorer": "noise",
+      "window": 7,
+      "axial": 5,
+      "coverage": 0.829279153744757
+    },
+    {
+      "scorer": "multiscale",
+      "window": 7,
+      "axial": 5,
+      "coverage": 0.8226443946116254
+    },
+    {
+      "scorer": "multiscale",
+      "window": 7,
+      "axial": 3,
+      "coverage": 0.8223202648929645
+    },
+    {
+      "scorer": "noise",
+      "window": 7,
+      "axial": 1,
+      "coverage": 0.821452263436313
+    },
+    {
+      "scorer": "tenengrad",
+      "window": 7,
+      "axial": 1,
+      "coverage": 0.817781289569484
+    },
+    {
+      "scorer": "tenengrad",
+      "window": 7,
+      "axial": 3,
+      "coverage": 0.8157750471742443
+    },
+    {
+      "scorer": "tenengrad",
+      "window": 7,
+      "axial": 5,
+      "coverage": 0.8137022631271763
+    },
+    {
+      "scorer": "multiscale",
+      "window": 7,
+      "axial": 1,
+      "coverage": 0.807894745790796
+    },
+    {
+      "scorer": "sml",
+      "window": 13,
+      "axial": 5,
+      "coverage": 0.8000646018197016
+    },
+    {
+      "scorer": "sml",
+      "window": 13,
+      "axial": 3,
+      "coverage": 0.7991579660172325
+    },
+    {
+      "scorer": "variance",
+      "window": 13,
+      "axial": 1,
+      "coverage": 0.7984744572797958
+    },
+    {
+      "scorer": "variance",
+      "window": 13,
+      "axial": 3,
+      "coverage": 0.7930635158228475
+    },
+    {
+      "scorer": "variance",
+      "window": 13,
+      "axial": 5,
+      "coverage": 0.7885973885377098
+    },
+    {
+      "scorer": "dog",
+      "window": 7,
+      "axial": 5,
+      "coverage": 0.7783794348735755
+    },
+    {
+      "scorer": "dog",
+      "window": 7,
+      "axial": 3,
+      "coverage": 0.7774633704049937
+    },
+    {
+      "scorer": "variance",
+      "window": 7,
+      "axial": 1,
+      "coverage": 0.7748597138137069
+    },
+    {
+      "scorer": "variance",
+      "window": 7,
+      "axial": 3,
+      "coverage": 0.7729583073658595
+    },
+    {
+      "scorer": "variance",
+      "window": 7,
+      "axial": 5,
+      "coverage": 0.7707594651442308
+    },
+    {
+      "scorer": "sml",
+      "window": 13,
+      "axial": 1,
+      "coverage": 0.759248454935304
+    },
+    {
+      "scorer": "tenengrad",
+      "window": 3,
+      "axial": 3,
+      "coverage": 0.7460089615607194
+    },
+    {
+      "scorer": "tenengrad",
+      "window": 3,
+      "axial": 5,
+      "coverage": 0.7452440185160455
+    },
+    {
+      "scorer": "tenengrad",
+      "window": 3,
+      "axial": 1,
+      "coverage": 0.7428586510020972
+    },
+    {
+      "scorer": "dog",
+      "window": 7,
+      "axial": 1,
+      "coverage": 0.7428452344739238
+    },
+    {
+      "scorer": "noise",
+      "window": 3,
+      "axial": 5,
+      "coverage": 0.7300206024082977
+    },
+    {
+      "scorer": "noise",
+      "window": 3,
+      "axial": 3,
+      "coverage": 0.7267307398627927
+    },
+    {
+      "scorer": "multiscale",
+      "window": 3,
+      "axial": 5,
+      "coverage": 0.7173275156917734
+    },
+    {
+      "scorer": "multiscale",
+      "window": 3,
+      "axial": 3,
+      "coverage": 0.7130664155240978
+    },
+    {
+      "scorer": "sml",
+      "window": 7,
+      "axial": 5,
+      "coverage": 0.7061510685615504
+    },
+    {
+      "scorer": "noise",
+      "window": 3,
+      "axial": 1,
+      "coverage": 0.7010652847024375
+    },
+    {
+      "scorer": "sml",
+      "window": 7,
+      "axial": 3,
+      "coverage": 0.6986076178676005
+    },
+    {
+      "scorer": "multiscale",
+      "window": 3,
+      "axial": 1,
+      "coverage": 0.6798561108267055
+    },
+    {
+      "scorer": "variance",
+      "window": 3,
+      "axial": 5,
+      "coverage": 0.6599427911819405
+    },
+    {
+      "scorer": "variance",
+      "window": 3,
+      "axial": 3,
+      "coverage": 0.6593331583620212
+    },
+    {
+      "scorer": "dog",
+      "window": 3,
+      "axial": 5,
+      "coverage": 0.6400920716974319
+    },
+    {
+      "scorer": "variance",
+      "window": 3,
+      "axial": 1,
+      "coverage": 0.6383459677459243
+    },
+    {
+      "scorer": "dog",
+      "window": 3,
+      "axial": 3,
+      "coverage": 0.6353050683562836
+    },
+    {
+      "scorer": "sml",
+      "window": 7,
+      "axial": 1,
+      "coverage": 0.6333165240310422
+    },
+    {
+      "scorer": "dog",
+      "window": 3,
+      "axial": 1,
+      "coverage": 0.5937675280448719
+    },
+    {
+      "scorer": "sml",
+      "window": 3,
+      "axial": 5,
+      "coverage": 0.5891496765194681
+    },
+    {
+      "scorer": "sml",
+      "window": 3,
+      "axial": 3,
+      "coverage": 0.577257214938964
+    },
+    {
+      "scorer": "sml",
+      "window": 3,
+      "axial": 1,
+      "coverage": 0.5147186733341248
+    },
+    {
+      "scorer": "ml",
+      "window": 1,
+      "axial": 5,
+      "coverage": 0.46728271407090843
+    },
+    {
+      "scorer": "ml",
+      "window": 1,
+      "axial": 3,
+      "coverage": 0.4606726008527224
+    },
+    {
+      "scorer": "ml",
+      "window": 1,
+      "axial": 1,
+      "coverage": 0.41896788719976646
+    }
+  ]
+}

@@ -22,6 +22,7 @@ class Settings:
     artifacts_dir: Path
     timeout_s: float
     preview_cache_mib: int
+    helicon_fallback: Path | None = None
 
 
 def load_settings(path: str | Path | None = None) -> Settings:
@@ -34,7 +35,7 @@ def load_settings(path: str | Path | None = None) -> Settings:
             override = {}
         if not isinstance(override, dict):
             raise ValueError("配置文件必须是 YAML 映射。")
-        unknown = override.keys() - (defaults.keys() | {"engine"})
+        unknown = override.keys() - (defaults.keys() | {"engine", "helicon_fallback"})
         if unknown:
             raise ValueError(f"未知配置项 {sorted(map(str, unknown))}")
         base = path.parent
@@ -47,4 +48,6 @@ def load_settings(path: str | Path | None = None) -> Settings:
         raise ValueError("timeout_s 必须是正的有限数。")
     if type(cache) is not int or cache < 8:
         raise ValueError("preview_cache_mib 必须是至少为 8 的整数。")
-    return Settings(base / engine, base / Path(defaults["artifacts_dir"]), float(timeout), cache)
+    fallback = defaults.get("helicon_fallback")
+    return Settings(base / engine, base / Path(defaults["artifacts_dir"]), float(timeout), cache,
+                    base / Path(fallback) if fallback else None)

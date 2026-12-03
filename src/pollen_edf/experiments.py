@@ -21,6 +21,7 @@ import yaml
 from . import __version__
 from .config import RESOURCES
 from .dataset import Dataset, StackCheck, validate_stack
+from .depthmap_engine import DEPTH_BACKEND, DEPTH_PRESETS, DepthMapOptions
 from .engine import EngineOptions, FusionEngine, FusionRequest, FusionResult
 from .evaluation import measure_file
 from .images import Cancelled, absolute_path, canonical_path, check_cancel, sha256
@@ -54,6 +55,8 @@ def manifest_backend(manifest: dict) -> str:
 
 
 def _options_type(backend: str) -> type[EngineOptions] | type[PollenEDFOptions] | type[NativeOptions]:
+    if backend == DEPTH_BACKEND:
+        return DepthMapOptions
     if backend == NATIVE_BACKEND:
         return NativeOptions
     if backend == "pollen-edf":
@@ -71,6 +74,8 @@ class Trial:
 
     @property
     def backend(self) -> str:
+        if isinstance(self.options, DepthMapOptions):
+            return DEPTH_BACKEND
         if isinstance(self.options, NativeOptions):
             return NATIVE_BACKEND
         return "pollen-edf" if isinstance(self.options, PollenEDFOptions) else "focus-stack"
@@ -87,6 +92,10 @@ def trials_for(names: Iterable[str], samples: Iterable[SampleSpec] = (SampleSpec
             cls, values = PollenEDFOptions, POLLEN_PRESETS[name]
         elif name in NATIVE_PRESETS:
             cls, values = NativeOptions, NATIVE_PRESETS[name]
+        elif name in DEPTH_PRESETS:
+            cls, values = DepthMapOptions, DEPTH_PRESETS[name]
+            if not str((overrides or {}).get("method", values["method"])).startswith(values["method"][:2]):
+                raise ValueError(f"{name} 的方法须属于 {values['method'][:2]} 系列。")
         else:
             raise ValueError(f"未知实验预设 {name}")
         extra = set(overrides or ()) - {field.name for field in fields(cls)}
@@ -233,7 +242,7 @@ class ExperimentRunner:
     @staticmethod
     def _outputs_match(root: Path, task: dict, cancel: Event, backend: str = "focus-stack") -> bool:
         attempt = task["attempts"][-1]
-        if backend in ("pollen-edf", NATIVE_BACKEND):
+        if backend in ("pollen-edf", NATIVE_BACKEND, DEPTH_BACKEND):
             expected = set(_options_type(backend)(**task["options"]).output_names())
         else:
             expected = {"fused.png", "depth.png"} if task["options"]["depth"] else {"fused.png"}
@@ -257,7 +266,7 @@ class ExperimentRunner:
         checks: dict[str, StackCheck] = {}
         options_type = _options_type(manifest_backend(manifest))
         single_decode = all(task["sampling"]["mode"] == "all" and (
-            options_type is NativeOptions or task["options"].get("rc") is not None
+            issubclass(options_type, NativeOptions) or task["options"].get("rc") is not None
         ) for task in tasks)
         total = len(tasks)
         finished = sum(task["status"] == "success" for task in tasks)
@@ -319,7 +328,7 @@ class ExperimentRunner:
                 attempt.update(status=status, diagnostic=str(error), log=relative_artifact(log, root),
                                output=None, depth=None, files={}, metrics=None)
             attempt["ended_at"] = timestamp()
-            if options_type is NativeOptions or task["options"].get("rc") is not None:
+            if issubclass(options_type, NativeOptions) or task["options"].get("rc") is not None:
                 attempt["end_to_end_s"] = perf_counter() - started
             task["status"] = attempt["status"]
             finished += 1
@@ -344,6 +353,10 @@ class ExperimentRunner:
                        peak_rss_bytes=result.peak_rss_bytes, acceleration=result.acceleration,
                        acceleration_evidence=list(result.acceleration_evidence), log=relative_artifact(result.log, root),
                        output=None, depth=None, files={})
+        if result.fallback:
+            attempt["fallback"] = dict(result.fallback)
+            if result.fallback.get("output"):
+                attempt["fallback_output"] = relative_artifact(out/result.fallback["output"], root)
         if result.status == "success" and result.output:
             check_cancel(cancel)
             metrics = measure_file(result.output)
