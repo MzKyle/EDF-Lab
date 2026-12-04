@@ -1,0 +1,18 @@
+{
+  "started": "2026-12-04T07:45:52+00:00",
+  "finished": "2026-12-04T07:53:44+00:00",
+  "attempt": "E:\\Focus_stack\\Pollen-EDF-Lab\\artifacts\\source-v13-20261204\\soak\\attempt-01",
+  "requested": 121,
+  "success": 121,
+  "latency": {
+    "n": 121,
+    "p50_s": 3.6550936999265105,
+    "p90_s": 5.287899399874732,
+    "p95_s": 6.888062400044873,
+    "p99_s": 7.385708080092445,
+    "max_s": 7.393421299988404
+  },
+  "compared": 63,
+  "peak_working_set": 2970071040,
+  "failure": ""
+}

@@ -1,0 +1,35 @@
+baselines:
+  V13-00: RC07-native
+  V13-01: V1.2
+common:
+  threads: 12
+  tile_size: 192
+  memory_mib: 0
+  intermediate: false
+  top_k: 3
+  power: 4
+  expanded: false
+  adaptive: false
+  independent: false
+  small: false
+  guard: false
+variants:
+  V13-02: {expanded: true, top_k: 7}
+  V13-03: {adaptive: true}
+  V13-04: {independent: true}
+  V13-05: {small: true}
+  V13-06: {expanded: true, adaptive: true, top_k: 7}
+  V13-07: {expanded: true, independent: true, top_k: 7}
+  V13-08: {expanded: true, adaptive: true, independent: true, small: true, top_k: 7}
+  V13-09: {expanded: true, adaptive: true, independent: true, small: true, guard: true, top_k: 7}
+  V13-K3: {expanded: true, adaptive: true, independent: true, small: true, guard: true, top_k: 3}
+  V13-K5: {expanded: true, adaptive: true, independent: true, small: true, guard: true, top_k: 5}
+  V13-K9: {expanded: true, adaptive: true, independent: true, small: true, guard: true, top_k: 9}
+  V13-P1: {expanded: true, independent: true, small: true, guard: true, top_k: 7, power: 1}
+  V13-P2: {expanded: true, independent: true, small: true, guard: true, top_k: 7, power: 2}
+  V13-P4: {expanded: true, independent: true, small: true, guard: true, top_k: 7, power: 4}
+  V13-P6: {expanded: true, independent: true, small: true, guard: true, top_k: 7, power: 6}
+  V13-P8: {expanded: true, independent: true, small: true, guard: true, top_k: 7, power: 8}
+  V13-R2-bands: {expanded: true, adaptive: true, independent: true, small: true, guard: true, top_k: 7, verify_bands: true}
+  V13-R2-phase: {expanded: true, adaptive: true, independent: true, small: true, guard: true, top_k: 7, recover_phase: true}
+  V13-R2-both: {expanded: true, adaptive: true, independent: true, small: true, guard: true, top_k: 7, verify_bands: true, recover_phase: true}

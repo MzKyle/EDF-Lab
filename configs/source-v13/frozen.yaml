@@ -1,0 +1,13 @@
+threads: 12
+tile_size: 192
+memory_mib: 0
+intermediate: false
+top_k: 7
+power: 4
+expanded: true
+adaptive: true
+independent: true
+small: true
+guard: true
+verify_bands: false
+recover_phase: false

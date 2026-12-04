@@ -1,0 +1,251 @@
+{
+  "snapshot_views": 312,
+  "snapshot_frames": 15519,
+  "breakdown": {
+    "continuous-11x11x50-optimized-20261204-123753": 61,
+    "continuous-recovery-20261204-131101": 64,
+    "baseline-phase-20261204-122351": 1,
+    "continuous-fast-pilot-20261204-123627": 4,
+    "fast-phase-20261204-122554": 1,
+    "pollen-11x11x50-20261204-111914": 6,
+    "pollen-11x11x50-resume-20261204-120708": 25,
+    "stepped-11x11x50-verified-20261204-132225": 105,
+    "stepped-fast-pilot-20261204-122936": 5,
+    "Images_000246": 8,
+    "Images_000907龙岗变倍桂林20倍": 16,
+    "Images_004157桂林变倍桂林20倍": 16
+  },
+  "groups": [
+    [
+      "dev",
+      44,
+      44,
+      "9916ab692f1c99f74f66b01f9f8cb4cbd38919e4b935c13c31c5ac5416865034"
+    ],
+    [
+      "validation",
+      22,
+      22,
+      "9b45ceaa25aef3fa359a86038256b552e6108ce24e74d5d27125829f7062406f"
+    ],
+    [
+      "heldout",
+      33,
+      33,
+      "86af32a281a803dbe5b46774a730ff0d327184194d9a516491a270baec35713a"
+    ],
+    [
+      "guard",
+      22,
+      22,
+      "0ff768aff7080474557a37d539d49fa15167277b477df7f69a1b55b3cf7790c5"
+    ]
+  ],
+  "xy_p95": 6.258079985213197,
+  "scale_p95": 0.5141821212530651,
+  "geometry_views": 107,
+  "geometry_layer_median": 7.0,
+  "top_drift": [
+    {
+      "view": "N034",
+      "capture": "continuous-11x11x50-optimized-20261204-123753",
+      "split": "dev",
+      "paired_primary": null,
+      "nominal_xy_stage_deg": [
+        -6000,
+        -2450
+      ],
+      "grid": [
+        4,
+        11
+      ],
+      "frames": 50,
+      "eligible_at_snapshot": true,
+      "missing": [],
+      "duplicate": [],
+      "resolution_ok": true,
+      "order_ok": true,
+      "capture_settings": {
+        "Mode": "ContinuousRange",
+        "StartZ": -0.1220703125,
+        "EndZ": 139.8779296875,
+        "Reversed": false,
+        "SweepRpm": 12.0,
+        "ExposureMs": 20.0,
+        "Width": 4096,
+        "Height": 3000,
+        "RequestedFrameCount": 50,
+        "MissingFrames": 0,
+        "CandidateCount": 68,
+        "FrameNumberGaps": 0,
+        "FrameNumberResets": 0,
+        "CoverageMissingFrames": 0,
+        "Dropped": 0,
+        "StopwatchFrequency": 10000000
+      },
+      "z_feedback_monotonic": null,
+      "physical_particle_id": null,
+      "specimen_batch": null,
+      "z_step_um": null,
+      "pixel_size_um": null,
+      "objective_na": null,
+      "peak_global_z": 5,
+      "active_cells": 89,
+      "endpoint_cell_fraction": 0.1797752808988764,
+      "luma_span": 1.2089674479166632,
+      "near_white_peak": 0.0,
+      "quiet_noise_dn_proxy": 0.6630396232708534,
+      "geometry_valid": 7,
+      "xy_max_px": 89.22098744611505,
+      "scale_max_percent": 0.0912579973145311
+    },
+    {
+      "view": "N033",
+      "capture": "continuous-11x11x50-optimized-20261204-123753",
+      "split": "dev",
+      "paired_primary": null,
+      "nominal_xy_stage_deg": [
+        -6000,
+        -2800
+      ],
+      "grid": [
+        3,
+        11
+      ],
+      "frames": 50,
+      "eligible_at_snapshot": true,
+      "missing": [],
+      "duplicate": [],
+      "resolution_ok": true,
+      "order_ok": true,
+      "capture_settings": {
+        "Mode": "ContinuousRange",
+        "StartZ": -0.1220703125,
+        "EndZ": 139.8779296875,
+        "Reversed": false,
+        "SweepRpm": 12.0,
+        "ExposureMs": 20.0,
+        "Width": 4096,
+        "Height": 3000,
+        "RequestedFrameCount": 50,
+        "MissingFrames": 0,
+        "CandidateCount": 69,
+        "FrameNumberGaps": 0,
+        "FrameNumberResets": 0,
+        "CoverageMissingFrames": 0,
+        "Dropped": 0,
+        "StopwatchFrequency": 10000000
+      },
+      "z_feedback_monotonic": null,
+      "physical_particle_id": null,
+      "specimen_batch": null,
+      "z_step_um": null,
+      "pixel_size_um": null,
+      "objective_na": null,
+      "peak_global_z": 7,
+      "active_cells": 158,
+      "endpoint_cell_fraction": 0.05063291139240506,
+      "luma_span": 1.5186341145833353,
+      "near_white_peak": 0.0,
+      "quiet_noise_dn_proxy": 0.6630396232708534,
+      "geometry_valid": 10,
+      "xy_max_px": 37.06681158515272,
+      "scale_max_percent": 0.12932493641468756
+    },
+    {
+      "view": "N056",
+      "capture": "continuous-11x11x50-optimized-20261204-123753",
+      "split": "validation",
+      "paired_primary": null,
+      "nominal_xy_stage_deg": [
+        -6000,
+        -1750
+      ],
+      "grid": [
+        6,
+        11
+      ],
+      "frames": 50,
+      "eligible_at_snapshot": true,
+      "missing": [],
+      "duplicate": [],
+      "resolution_ok": true,
+      "order_ok": true,
+      "capture_settings": {
+        "Mode": "ContinuousRange",
+        "StartZ": -0.1220703125,
+        "EndZ": 139.8779296875,
+        "Reversed": false,
+        "SweepRpm": 12.0,
+        "ExposureMs": 20.0,
+        "Width": 4096,
+        "Height": 3000,
+        "RequestedFrameCount": 50,
+        "MissingFrames": 0,
+        "CandidateCount": 68,
+        "FrameNumberGaps": 0,
+        "FrameNumberResets": 0,
+        "CoverageMissingFrames": 0,
+        "Dropped": 0,
+        "StopwatchFrequency": 10000000
+      },
+      "z_feedback_monotonic": null,
+      "physical_particle_id": null,
+      "specimen_batch": null,
+      "z_step_um": null,
+      "pixel_size_um": null,
+      "objective_na": null,
+      "peak_global_z": 5,
+      "active_cells": 72,
+      "endpoint_cell_fraction": 0.125,
+      "luma_span": 0.8672708333333361,
+      "near_white_peak": 0.0,
+      "quiet_noise_dn_proxy": 0.6630396232708534,
+      "geometry_valid": 6,
+      "xy_max_px": 16.71587458660574,
+      "scale_max_percent": 0.0509842659553561
+    }
+  ],
+  "global_endpoints": 29,
+  "local_endpoint_median": 0.13020833333333334,
+  "luma_span_median": 1.939591145833333,
+  "near_white_p95": 0.015197916666666667,
+  "noise_median": 0.6630396232708534,
+  "history_noise_median": 0.3315198116354267,
+  "history_local_endpoint_median": 0.0,
+  "history_near_white_p95": 0.13122832031249998,
+  "exposure_ms": [
+    20.0
+  ],
+  "rpm_groups": {
+    "12.0": {
+      "views": 61,
+      "split": {
+        "dev": 44,
+        "guard": 11,
+        "validation": 6
+      },
+      "raw_counter_gaps": 2
+    },
+    "11.25": {
+      "views": 60,
+      "split": {
+        "heldout": 33,
+        "validation": 16,
+        "guard": 11
+      },
+      "raw_counter_gaps": 0
+    }
+  },
+  "stepped": 121,
+  "stepped_valid": 121,
+  "stepped_monotonic": 121,
+  "stepped_frames": 6050,
+  "paired_endpoints": {
+    "neither": 80,
+    "both": 27,
+    "stepped_only": 12,
+    "continuous_only": 2
+  },
+  "primary_cross_split_duplicate": 0
+}

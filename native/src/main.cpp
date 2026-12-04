@@ -2,6 +2,9 @@
 #ifdef POLLEN_STRUCTURE_V12
 #include "../structure/structure.hpp"
 #endif
+#ifdef POLLEN_SOURCE_V13
+#include "../source/source.hpp"
+#endif
 
 #include <array>
 #include <charconv>
@@ -42,8 +45,38 @@ int __cdecl progress(void *, const char *phase) {
     return 0;
 }
 
+#ifdef POLLEN_SOURCE_V13
+bool flag(std::istream &input) {
+    const auto value = number<uint32_t>(input);
+    if (value > 1)
+        throw std::invalid_argument("V1.3 flags must be 0 or 1");
+    return value != 0;
+}
+
+pollen::source::Options read_options(std::istream &input, bool refinement) {
+    pollen::source::Options opt;
+    opt.top_k = number<uint32_t>(input);
+    opt.power = number<uint32_t>(input);
+    if (opt.top_k < 3 || opt.top_k > pollen::source::max_candidates || opt.top_k % 2 != 1 ||
+        (opt.power != 1 && opt.power != 2 && opt.power != 4 && opt.power != 6 && opt.power != 8))
+        throw std::invalid_argument("V1.3 top K must be 3, 5, 7 or 9 and power must be 1, 2, 4, 6 or 8");
+    opt.expanded = flag(input);
+    opt.adaptive = flag(input);
+    opt.independent = flag(input);
+    opt.small = flag(input);
+    opt.guard = flag(input);
+    if (refinement) {
+        opt.verify_bands = flag(input);
+        opt.recover_phase = flag(input);
+    }
+    return opt;
+}
+#endif
+
 void stats(const fs::path &output, const PollenEdfResultV1 &data, uint32_t count, uint32_t extent
-#ifdef POLLEN_STRUCTURE_V12
+#ifdef POLLEN_SOURCE_V13
+           , const pollen::source::Options &options, const pollen::source::Stats &source
+#elif defined(POLLEN_STRUCTURE_V12)
            , pollen::structure::Method method, const pollen::structure::Stats &structure
 #endif
 ) {
@@ -85,7 +118,19 @@ void stats(const fs::path &output, const PollenEdfResultV1 &data, uint32_t count
         stream << "\n    \"" << names[i] << "\": " << data.phase_seconds[i];
     }
     stream << "\n  }";
-#ifdef POLLEN_STRUCTURE_V12
+#ifdef POLLEN_SOURCE_V13
+    stream << ",\n  \"source_guided\": {"
+           << "\n    \"phase_wall_s\": " << source.phase_wall << ','
+           << "\n    \"selection_wall_s\": " << source.selection_wall << ','
+           << "\n    \"reconstruction_wall_s\": " << source.reconstruction_wall << ','
+           << "\n    \"grid_spacing\": " << pollen::source::spacing << ','
+           << "\n    \"top_k\": " << options.top_k << ','
+           << "\n    \"tested_planes\": " << source.tested << ','
+           << "\n    \"active_anchors\": " << source.active << ','
+           << "\n    \"protected_anchors\": " << source.protected_anchors << ','
+           << "\n    \"phase_anchors\": " << source.phase_anchors << ','
+           << "\n    \"changed_pixels\": " << source.changed << "\n  }";
+#elif defined(POLLEN_STRUCTURE_V12)
     stream << ",\n  \"structure\": {"
            << "\n    \"method\": \"" << pollen::structure::method_name(method) << "\","
            << "\n    \"baseline_tile_size\": 192,"
@@ -109,6 +154,12 @@ void stats(const fs::path &output, const PollenEdfResultV1 &data, uint32_t count
 
 int run(const fs::path &spec) {
     std::ifstream input(spec, std::ios::binary);
+#ifdef POLLEN_SOURCE_V13
+    const auto protocol = line(input);
+    const bool refinement = protocol == "POLLEN_SOURCE_V13_R2";
+    if (protocol != "POLLEN_SOURCE_V13" && !refinement)
+        throw std::invalid_argument("Unknown request format");
+#else
 #ifdef POLLEN_STRUCTURE_V12
     const std::string_view protocol = "POLLEN_STRUCTURE_V12";
 #else
@@ -116,6 +167,7 @@ int run(const fs::path &spec) {
 #endif
     if (line(input) != protocol)
         throw std::invalid_argument("Unknown request format");
+#endif
     PollenEdfRequestV1 request{};
     request.struct_size = sizeof(request);
     request.abi_version = POLLEN_EDF_ABI_V1;
@@ -124,7 +176,9 @@ int run(const fs::path &spec) {
     request.memory_budget = number<uint64_t>(input);
     request.diagnostics = number<uint32_t>(input);
     const auto output = line(input);
-#ifdef POLLEN_STRUCTURE_V12
+#ifdef POLLEN_SOURCE_V13
+    const auto options = read_options(input, refinement);
+#elif defined(POLLEN_STRUCTURE_V12)
     const auto method = pollen::structure::method_from_string(line(input));
 #endif
     request.output_dir_utf8 = output.c_str();
@@ -147,7 +201,10 @@ int run(const fs::path &spec) {
     PollenEdfResultV1 result{};
     result.struct_size = sizeof(result);
     std::array<char, 4096> error{};
-#ifdef POLLEN_STRUCTURE_V12
+#ifdef POLLEN_SOURCE_V13
+    pollen::source::Stats source;
+    const auto status = pollen::source::fuse_v13(&request, &result, options, source, error.data(), error.size());
+#elif defined(POLLEN_STRUCTURE_V12)
     pollen::structure::Stats structure;
     const auto status = pollen::structure::fuse_v12(&request, &result, method, structure, error.data(), error.size());
 #else
@@ -159,7 +216,9 @@ int run(const fs::path &spec) {
         return status;
     }
     stats(fs::u8path(output) / "stages.json", result, request.frame_count, request.tile_size
-#ifdef POLLEN_STRUCTURE_V12
+#ifdef POLLEN_SOURCE_V13
+          , options, source
+#elif defined(POLLEN_STRUCTURE_V12)
           , method, structure
 #endif
     );
@@ -170,7 +229,9 @@ int run(const fs::path &spec) {
 int wmain(int argc, wchar_t **argv) {
     try {
         if (argc == 2 && std::wstring(argv[1]) == L"--version") {
-#ifdef POLLEN_STRUCTURE_V12
+#ifdef POLLEN_SOURCE_V13
+            std::cout << "PollenEDF-Source 1.3.0 / OpenCV " << CV_VERSION << " / CPU\n";
+#elif defined(POLLEN_STRUCTURE_V12)
             std::cout << "PollenEDF-Structure 1.2.0 / OpenCV " << CV_VERSION << " / CPU\n";
 #else
             std::cout << pollen_edf_build_info() << "\nABI " << pollen_edf_abi_version() << '\n';
@@ -194,9 +255,16 @@ int wmain(int argc, wchar_t **argv) {
             }
             return 0;
         }
+#ifdef POLLEN_SOURCE_V13
+        std::cout << "Usage: pollen-edf-source --request PATH | --session | --version | --help\n"
+                  << "POLLEN_SOURCE_V13 UTF-8 lines: threads, tile size, memory bytes, diagnostics, output,\n"
+                  << "top K, power, expanded, adaptive, independent, small, guard, SHA256<TAB>path ...\n"
+                  << "POLLEN_SOURCE_V13_R2 adds verify bands and recover phase flags before the inputs.\n";
+#else
         std::cout << "Usage: pollen-edf-structure --request PATH | --session | --version | --help\n"
                   << "POLLEN_STRUCTURE_V12 UTF-8 lines: threads, tile size, memory bytes, diagnostics, output,\n"
                   << "method (detail, bands, phase-fine, phase, phase-soft), SHA256<TAB>path ...\n";
+#endif
 #else
         std::cout << "Usage: pollen-edf-native --request PATH | --version | --help\n"
                   << "UTF-8 request: POLLEN_EDF_V1, threads, tile size, memory bytes (0=auto),\n"

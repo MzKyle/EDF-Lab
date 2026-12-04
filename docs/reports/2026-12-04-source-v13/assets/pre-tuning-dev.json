@@ -1,0 +1,907 @@
+{
+  "absolute": {
+    "Helicon-B8-4": {
+      "quiet": {
+        "high_error": 1.0246735779271954,
+        "high_corr": -0.026513817423784745,
+        "mid_error": 1.0028853772478983,
+        "mid_corr": -0.0031562267406816994,
+        "shape_iou": null,
+        "noise_rms": 0.4575929641723633,
+        "phase_error": null,
+        "mean_luma_delta": 2.4382286071777344,
+        "source_gradient_coverage": null,
+        "n": 1,
+        "phase_reversed": 0
+      }
+    },
+    "RC07-native": {
+      "quiet": {
+        "high_error": 0.9491865382848899,
+        "high_corr": 0.08711185558384521,
+        "mid_error": 0.7175458642796922,
+        "mid_corr": 0.4376574619642591,
+        "shape_iou": null,
+        "noise_rms": 0.32741253077983856,
+        "phase_error": null,
+        "mean_luma_delta": 0.039516448974609375,
+        "source_gradient_coverage": null,
+        "n": 6,
+        "phase_reversed": 0
+      },
+      "phase": {
+        "high_error": 0.12252937475632131,
+        "high_corr": 0.925133315123909,
+        "mid_error": 0.014501501116397808,
+        "mid_corr": 0.9715353768990351,
+        "shape_iou": null,
+        "noise_rms": 1.692232608795166,
+        "phase_error": 20.2596435546875,
+        "mean_luma_delta": 0.0016326904296875,
+        "source_gradient_coverage": null,
+        "n": 3,
+        "phase_reversed": 2
+      },
+      "small": {
+        "high_error": 0.15345354591787774,
+        "high_corr": 0.8758043771073744,
+        "mid_error": 0.0549230612505166,
+        "mid_corr": 0.9678667088653905,
+        "shape_iou": 0.6730699891831258,
+        "noise_rms": 1.2342729568481445,
+        "phase_error": null,
+        "mean_luma_delta": 0.030582427978515625,
+        "source_gradient_coverage": null,
+        "n": 10,
+        "phase_reversed": 0
+      },
+      "wall-like": {
+        "high_error": 0.1263100096230309,
+        "high_corr": 0.9358665424128967,
+        "mid_error": 0.054595264915761554,
+        "mid_corr": 0.9776835391459977,
+        "shape_iou": 0.8585069444444444,
+        "noise_rms": 1.4581584334373474,
+        "phase_error": null,
+        "mean_luma_delta": -0.04099273681640625,
+        "source_gradient_coverage": 1.0,
+        "n": 6,
+        "phase_reversed": 0
+      },
+      "pore-like": {
+        "high_error": 0.14064553515088463,
+        "high_corr": 0.8375376358134209,
+        "mid_error": 0.04013583423168754,
+        "mid_corr": 0.9511197870390057,
+        "shape_iou": 0.9578947368421052,
+        "noise_rms": 1.2550036907196045,
+        "phase_error": null,
+        "mean_luma_delta": -0.5769424438476562,
+        "source_gradient_coverage": 1.0,
+        "n": 1,
+        "phase_reversed": 0
+      },
+      "texture": {
+        "high_error": 0.1969470019195052,
+        "high_corr": 0.8637497316002081,
+        "mid_error": 0.036335983823494344,
+        "mid_corr": 0.9359352236144086,
+        "shape_iou": null,
+        "noise_rms": 1.8826627731323242,
+        "phase_error": null,
+        "mean_luma_delta": -0.41611480712890625,
+        "source_gradient_coverage": null,
+        "n": 5,
+        "phase_reversed": 0
+      },
+      "low-contrast": {
+        "high_error": 0.4707249571500759,
+        "high_corr": 0.5911875569294108,
+        "mid_error": 0.16678167564245283,
+        "mid_corr": 0.743135902896026,
+        "shape_iou": 0.21391752577319587,
+        "noise_rms": 0.8573083281517029,
+        "phase_error": null,
+        "mean_luma_delta": -4.494804382324219,
+        "source_gradient_coverage": null,
+        "n": 1,
+        "phase_reversed": 0
+      }
+    },
+    "V1.2": {
+      "quiet": {
+        "high_error": 0.9491865382848899,
+        "high_corr": 0.08711185558384521,
+        "mid_error": 0.7175458642796922,
+        "mid_corr": 0.4376574619642591,
+        "shape_iou": null,
+        "noise_rms": 0.32741253077983856,
+        "phase_error": null,
+        "mean_luma_delta": 0.039516448974609375,
+        "source_gradient_coverage": null,
+        "n": 6,
+        "phase_reversed": 0
+      },
+      "phase": {
+        "high_error": 0.12252937475632131,
+        "high_corr": 0.925133315123909,
+        "mid_error": 0.0145260094194265,
+        "mid_corr": 0.9715353768990351,
+        "shape_iou": null,
+        "noise_rms": 1.692232608795166,
+        "phase_error": 20.2596435546875,
+        "mean_luma_delta": 0.00266265869140625,
+        "source_gradient_coverage": null,
+        "n": 3,
+        "phase_reversed": 2
+      },
+      "small": {
+        "high_error": 0.15345354591787774,
+        "high_corr": 0.8754021771736785,
+        "mid_error": 0.055352857997229776,
+        "mid_corr": 0.967529068585139,
+        "shape_iou": 0.6730699891831258,
+        "noise_rms": 1.2342729568481445,
+        "phase_error": null,
+        "mean_luma_delta": 0.03160858154296875,
+        "source_gradient_coverage": null,
+        "n": 10,
+        "phase_reversed": 0
+      },
+      "wall-like": {
+        "high_error": 0.1258668175831973,
+        "high_corr": 0.9348330428881402,
+        "mid_error": 0.05507108289234114,
+        "mid_corr": 0.977683558785392,
+        "shape_iou": 0.8614818886097153,
+        "noise_rms": 1.4604123830795288,
+        "phase_error": null,
+        "mean_luma_delta": -0.039653778076171875,
+        "source_gradient_coverage": 1.0,
+        "n": 6,
+        "phase_reversed": 0
+      },
+      "pore-like": {
+        "high_error": 0.14064553515088463,
+        "high_corr": 0.8375376358134209,
+        "mid_error": 0.04013583423168754,
+        "mid_corr": 0.9511197870390057,
+        "shape_iou": 0.9578947368421052,
+        "noise_rms": 1.2550036907196045,
+        "phase_error": null,
+        "mean_luma_delta": -0.5769424438476562,
+        "source_gradient_coverage": 1.0,
+        "n": 1,
+        "phase_reversed": 0
+      },
+      "texture": {
+        "high_error": 0.1969470019195052,
+        "high_corr": 0.8637497316002081,
+        "mid_error": 0.03614971735261696,
+        "mid_corr": 0.9359352236144086,
+        "shape_iou": null,
+        "noise_rms": 1.8826627731323242,
+        "phase_error": null,
+        "mean_luma_delta": -0.41611480712890625,
+        "source_gradient_coverage": null,
+        "n": 5,
+        "phase_reversed": 0
+      },
+      "low-contrast": {
+        "high_error": 0.4653846082980301,
+        "high_corr": 0.5911320174056677,
+        "mid_error": 0.15732185607509575,
+        "mid_corr": 0.7472464531388758,
+        "shape_iou": 0.21079691516709512,
+        "noise_rms": 0.8660399317741394,
+        "phase_error": null,
+        "mean_luma_delta": -4.497734069824219,
+        "source_gradient_coverage": null,
+        "n": 1,
+        "phase_reversed": 0
+      }
+    }
+  },
+  "paired": {
+    "RC07-native": {
+      "V1.2": {
+        "structures": {
+          "quiet": {
+            "amp": 0.0,
+            "corr": 0.0,
+            "iou": 0.0,
+            "base_error": 0.9491865382848899,
+            "error": 0.9491865382848899,
+            "coverage_delta": 0.0,
+            "phase_error_delta": 0.0,
+            "mid_corr_delta": 0.0,
+            "n": 6,
+            "new_reversals": 0,
+            "worst_amplitude": {
+              "probe": "N003/quiet-01",
+              "amp": 0.0,
+              "corr": 0.0,
+              "iou": 0,
+              "base_error": 0.8966884044736344,
+              "error": 0.8966884044736344,
+              "coverage_delta": 0,
+              "phase_error_delta": 0,
+              "new_reversal": false,
+              "mid_corr_delta": 0.0
+            },
+            "best_amplitude": {
+              "probe": "N003/quiet-01",
+              "amp": 0.0,
+              "corr": 0.0,
+              "iou": 0,
+              "base_error": 0.8966884044736344,
+              "error": 0.8966884044736344,
+              "coverage_delta": 0,
+              "phase_error_delta": 0,
+              "new_reversal": false,
+              "mid_corr_delta": 0.0
+            }
+          },
+          "phase": {
+            "amp": 0.0,
+            "corr": 0.0,
+            "iou": 0.0,
+            "base_error": 0.12252937475632131,
+            "error": 0.12252937475632131,
+            "coverage_delta": 0.0,
+            "phase_error_delta": 0.0,
+            "mid_corr_delta": 0.0,
+            "n": 3,
+            "new_reversals": 0,
+            "worst_amplitude": {
+              "probe": "N033/phase-01",
+              "amp": -0.0004957856946445904,
+              "corr": -0.000597029310267172,
+              "iou": 0,
+              "base_error": 0.07017559598594703,
+              "error": 0.07067138168059162,
+              "coverage_delta": 0,
+              "phase_error_delta": 0.0,
+              "new_reversal": false,
+              "mid_corr_delta": 1.4555884540801145e-05
+            },
+            "best_amplitude": {
+              "probe": "N014/phase-01",
+              "amp": 0.0,
+              "corr": 0.0,
+              "iou": 0,
+              "base_error": 0.12252937475632131,
+              "error": 0.12252937475632131,
+              "coverage_delta": 0,
+              "phase_error_delta": 0.0,
+              "new_reversal": false,
+              "mid_corr_delta": 0.0
+            }
+          },
+          "small": {
+            "amp": 0.0,
+            "corr": 0.0,
+            "iou": 0.0,
+            "base_error": 0.15345354591787774,
+            "error": 0.15345354591787774,
+            "coverage_delta": 0.0,
+            "phase_error_delta": 0.0,
+            "mid_corr_delta": 0.0,
+            "n": 10,
+            "new_reversals": 0,
+            "worst_amplitude": {
+              "probe": "N033/small-02",
+              "amp": -0.002848863443082439,
+              "corr": -0.0062316057594237195,
+              "iou": 0.0,
+              "base_error": 0.2601204652550515,
+              "error": 0.26296932869813394,
+              "coverage_delta": 0,
+              "phase_error_delta": 0,
+              "new_reversal": false,
+              "mid_corr_delta": -0.0006758535735269522
+            },
+            "best_amplitude": {
+              "probe": "N033/small-03",
+              "amp": 0.012613107286723713,
+              "corr": 0.011132850888257662,
+              "iou": -0.008980160111381807,
+              "base_error": 0.36047263721692957,
+              "error": 0.34785952993020586,
+              "coverage_delta": 0,
+              "phase_error_delta": 0,
+              "new_reversal": false,
+              "mid_corr_delta": -0.00020035734419920903
+            }
+          },
+          "wall-like": {
+            "amp": 0.0,
+            "corr": 0.0,
+            "iou": 0.0,
+            "base_error": 0.1263100096230309,
+            "error": 0.1258668175831973,
+            "coverage_delta": 0.0,
+            "phase_error_delta": 0.0,
+            "mid_corr_delta": 0.0,
+            "n": 6,
+            "new_reversals": 0,
+            "worst_amplitude": {
+              "probe": "N033/wall-like-02",
+              "amp": -0.003336669792756597,
+              "corr": -0.005876792992941415,
+              "iou": 0.01041666666666663,
+              "base_error": 0.40908258993552027,
+              "error": 0.41241925972827687,
+              "coverage_delta": 0.0,
+              "phase_error_delta": 0,
+              "new_reversal": false,
+              "mid_corr_delta": 0.0005039387224101688
+            },
+            "best_amplitude": {
+              "probe": "N033/wall-like-03",
+              "amp": 0.004658415336145305,
+              "corr": 0.007036681968391134,
+              "iou": 0.0,
+              "base_error": 0.29505666912582673,
+              "error": 0.2903982537896814,
+              "coverage_delta": 0.0,
+              "phase_error_delta": 0,
+              "new_reversal": false,
+              "mid_corr_delta": -2.3712615229043443e-05
+            }
+          },
+          "pore-like": {
+            "amp": 0.0,
+            "corr": 0.0,
+            "iou": 0.0,
+            "base_error": 0.14064553515088463,
+            "error": 0.14064553515088463,
+            "coverage_delta": 0.0,
+            "phase_error_delta": 0.0,
+            "mid_corr_delta": 0.0,
+            "n": 1,
+            "new_reversals": 0,
+            "worst_amplitude": {
+              "probe": "N014/pore-like-01",
+              "amp": 0.0,
+              "corr": 0.0,
+              "iou": 0.0,
+              "base_error": 0.14064553515088463,
+              "error": 0.14064553515088463,
+              "coverage_delta": 0.0,
+              "phase_error_delta": 0,
+              "new_reversal": false,
+              "mid_corr_delta": 0.0
+            },
+            "best_amplitude": {
+              "probe": "N014/pore-like-01",
+              "amp": 0.0,
+              "corr": 0.0,
+              "iou": 0.0,
+              "base_error": 0.14064553515088463,
+              "error": 0.14064553515088463,
+              "coverage_delta": 0.0,
+              "phase_error_delta": 0,
+              "new_reversal": false,
+              "mid_corr_delta": 0.0
+            }
+          },
+          "texture": {
+            "amp": 0.0,
+            "corr": 0.0,
+            "iou": 0.0,
+            "base_error": 0.1969470019195052,
+            "error": 0.1969470019195052,
+            "coverage_delta": 0.0,
+            "phase_error_delta": 0.0,
+            "mid_corr_delta": 0.0,
+            "n": 5,
+            "new_reversals": 0,
+            "worst_amplitude": {
+              "probe": "N033/texture-01",
+              "amp": -0.0014751592105854971,
+              "corr": -0.0024105096633670886,
+              "iou": 0,
+              "base_error": 0.30595991887573704,
+              "error": 0.30743507808632253,
+              "coverage_delta": 0,
+              "phase_error_delta": 0,
+              "new_reversal": false,
+              "mid_corr_delta": 2.1155446857212823e-05
+            },
+            "best_amplitude": {
+              "probe": "N033/texture-02",
+              "amp": 0.00033320922477142467,
+              "corr": 0.0003599882002238708,
+              "iou": 0,
+              "base_error": 0.4467072811079481,
+              "error": 0.4463740718831767,
+              "coverage_delta": 0,
+              "phase_error_delta": 0,
+              "new_reversal": false,
+              "mid_corr_delta": 6.235530566622849e-05
+            }
+          },
+          "low-contrast": {
+            "amp": 0.0053403488520458176,
+            "corr": -5.5539523743153296e-05,
+            "iou": -0.003120610606100749,
+            "base_error": 0.4707249571500759,
+            "error": 0.4653846082980301,
+            "coverage_delta": 0.0,
+            "phase_error_delta": 0.0,
+            "mid_corr_delta": 0.004110550242849786,
+            "n": 1,
+            "new_reversals": 0,
+            "worst_amplitude": {
+              "probe": "N033/low-contrast-01",
+              "amp": 0.0053403488520458176,
+              "corr": -5.5539523743153296e-05,
+              "iou": -0.003120610606100749,
+              "base_error": 0.4707249571500759,
+              "error": 0.4653846082980301,
+              "coverage_delta": 0,
+              "phase_error_delta": 0,
+              "new_reversal": false,
+              "mid_corr_delta": 0.004110550242849786
+            },
+            "best_amplitude": {
+              "probe": "N033/low-contrast-01",
+              "amp": 0.0053403488520458176,
+              "corr": -5.5539523743153296e-05,
+              "iou": -0.003120610606100749,
+              "base_error": 0.4707249571500759,
+              "error": 0.4653846082980301,
+              "coverage_delta": 0,
+              "phase_error_delta": 0,
+              "new_reversal": false,
+              "mid_corr_delta": 0.004110550242849786
+            }
+          }
+        },
+        "severe": [],
+        "contours": [],
+        "small_relative_hf_gain": 0.0,
+        "repair_counts": {
+          "distorted": 4,
+          "acted": 0,
+          "repaired": 0
+        },
+        "repair_precision": null,
+        "repair_recall": 0.0,
+        "repair_ids": {
+          "distorted": [
+            "N014/small-04",
+            "N033/small-02",
+            "N033/small-03",
+            "N033/small-05"
+          ],
+          "acted": [],
+          "repaired": []
+        }
+      },
+      "Helicon-B8-4": {
+        "structures": {
+          "quiet": {
+            "amp": -0.07008673264586907,
+            "corr": -0.09415686623372407,
+            "iou": 0.0,
+            "base_error": 0.9545868452813263,
+            "error": 1.0246735779271954,
+            "coverage_delta": 0.0,
+            "phase_error_delta": 0.0,
+            "mid_corr_delta": -0.23714152163188185,
+            "n": 1,
+            "new_reversals": 0,
+            "worst_amplitude": {
+              "probe": "N003/quiet-02",
+              "amp": -0.07008673264586907,
+              "corr": -0.09415686623372407,
+              "iou": 0,
+              "base_error": 0.9545868452813263,
+              "error": 1.0246735779271954,
+              "coverage_delta": 0,
+              "phase_error_delta": 0,
+              "new_reversal": false,
+              "mid_corr_delta": -0.23714152163188185
+            },
+            "best_amplitude": {
+              "probe": "N003/quiet-02",
+              "amp": -0.07008673264586907,
+              "corr": -0.09415686623372407,
+              "iou": 0,
+              "base_error": 0.9545868452813263,
+              "error": 1.0246735779271954,
+              "coverage_delta": 0,
+              "phase_error_delta": 0,
+              "new_reversal": false,
+              "mid_corr_delta": -0.23714152163188185
+            }
+          }
+        },
+        "severe": [],
+        "contours": [],
+        "small_relative_hf_gain": null,
+        "repair_counts": {
+          "distorted": 0,
+          "acted": 0,
+          "repaired": 0
+        },
+        "repair_precision": null,
+        "repair_recall": null,
+        "repair_ids": {
+          "distorted": [],
+          "acted": [],
+          "repaired": []
+        }
+      }
+    },
+    "V1.2": {
+      "RC07-native": {
+        "structures": {
+          "quiet": {
+            "amp": 0.0,
+            "corr": 0.0,
+            "iou": 0.0,
+            "base_error": 0.9491865382848899,
+            "error": 0.9491865382848899,
+            "coverage_delta": 0.0,
+            "phase_error_delta": 0.0,
+            "mid_corr_delta": 0.0,
+            "n": 6,
+            "new_reversals": 0,
+            "worst_amplitude": {
+              "probe": "N003/quiet-01",
+              "amp": 0.0,
+              "corr": 0.0,
+              "iou": 0,
+              "base_error": 0.8966884044736344,
+              "error": 0.8966884044736344,
+              "coverage_delta": 0,
+              "phase_error_delta": 0,
+              "new_reversal": false,
+              "mid_corr_delta": 0.0
+            },
+            "best_amplitude": {
+              "probe": "N003/quiet-01",
+              "amp": 0.0,
+              "corr": 0.0,
+              "iou": 0,
+              "base_error": 0.8966884044736344,
+              "error": 0.8966884044736344,
+              "coverage_delta": 0,
+              "phase_error_delta": 0,
+              "new_reversal": false,
+              "mid_corr_delta": 0.0
+            }
+          },
+          "phase": {
+            "amp": 0.0,
+            "corr": 0.0,
+            "iou": 0.0,
+            "base_error": 0.12252937475632131,
+            "error": 0.12252937475632131,
+            "coverage_delta": 0.0,
+            "phase_error_delta": 0.0,
+            "mid_corr_delta": 0.0,
+            "n": 3,
+            "new_reversals": 0,
+            "worst_amplitude": {
+              "probe": "N014/phase-01",
+              "amp": 0.0,
+              "corr": 0.0,
+              "iou": 0,
+              "base_error": 0.12252937475632131,
+              "error": 0.12252937475632131,
+              "coverage_delta": 0,
+              "phase_error_delta": 0.0,
+              "new_reversal": false,
+              "mid_corr_delta": 0.0
+            },
+            "best_amplitude": {
+              "probe": "N033/phase-01",
+              "amp": 0.0004957856946445904,
+              "corr": 0.000597029310267172,
+              "iou": 0,
+              "base_error": 0.07067138168059162,
+              "error": 0.07017559598594703,
+              "coverage_delta": 0,
+              "phase_error_delta": 0.0,
+              "new_reversal": false,
+              "mid_corr_delta": -1.4555884540801145e-05
+            }
+          },
+          "small": {
+            "amp": 0.0,
+            "corr": 0.0,
+            "iou": 0.0,
+            "base_error": 0.15345354591787774,
+            "error": 0.15345354591787774,
+            "coverage_delta": 0.0,
+            "phase_error_delta": 0.0,
+            "mid_corr_delta": 0.0,
+            "n": 10,
+            "new_reversals": 0,
+            "worst_amplitude": {
+              "probe": "N033/small-03",
+              "amp": -0.012613107286723713,
+              "corr": -0.011132850888257662,
+              "iou": 0.008980160111381807,
+              "base_error": 0.34785952993020586,
+              "error": 0.36047263721692957,
+              "coverage_delta": 0,
+              "phase_error_delta": 0,
+              "new_reversal": false,
+              "mid_corr_delta": 0.00020035734419920903
+            },
+            "best_amplitude": {
+              "probe": "N033/small-02",
+              "amp": 0.002848863443082439,
+              "corr": 0.0062316057594237195,
+              "iou": 0.0,
+              "base_error": 0.26296932869813394,
+              "error": 0.2601204652550515,
+              "coverage_delta": 0,
+              "phase_error_delta": 0,
+              "new_reversal": false,
+              "mid_corr_delta": 0.0006758535735269522
+            }
+          },
+          "wall-like": {
+            "amp": 0.0,
+            "corr": 0.0,
+            "iou": 0.0,
+            "base_error": 0.1258668175831973,
+            "error": 0.1263100096230309,
+            "coverage_delta": 0.0,
+            "phase_error_delta": 0.0,
+            "mid_corr_delta": 0.0,
+            "n": 6,
+            "new_reversals": 0,
+            "worst_amplitude": {
+              "probe": "N033/wall-like-03",
+              "amp": -0.004658415336145305,
+              "corr": -0.007036681968391134,
+              "iou": 0.0,
+              "base_error": 0.2903982537896814,
+              "error": 0.29505666912582673,
+              "coverage_delta": 0.0,
+              "phase_error_delta": 0,
+              "new_reversal": false,
+              "mid_corr_delta": 2.3712615229043443e-05
+            },
+            "best_amplitude": {
+              "probe": "N033/wall-like-02",
+              "amp": 0.003336669792756597,
+              "corr": 0.005876792992941415,
+              "iou": -0.01041666666666663,
+              "base_error": 0.41241925972827687,
+              "error": 0.40908258993552027,
+              "coverage_delta": 0.0,
+              "phase_error_delta": 0,
+              "new_reversal": false,
+              "mid_corr_delta": -0.0005039387224101688
+            }
+          },
+          "pore-like": {
+            "amp": 0.0,
+            "corr": 0.0,
+            "iou": 0.0,
+            "base_error": 0.14064553515088463,
+            "error": 0.14064553515088463,
+            "coverage_delta": 0.0,
+            "phase_error_delta": 0.0,
+            "mid_corr_delta": 0.0,
+            "n": 1,
+            "new_reversals": 0,
+            "worst_amplitude": {
+              "probe": "N014/pore-like-01",
+              "amp": 0.0,
+              "corr": 0.0,
+              "iou": 0.0,
+              "base_error": 0.14064553515088463,
+              "error": 0.14064553515088463,
+              "coverage_delta": 0.0,
+              "phase_error_delta": 0,
+              "new_reversal": false,
+              "mid_corr_delta": 0.0
+            },
+            "best_amplitude": {
+              "probe": "N014/pore-like-01",
+              "amp": 0.0,
+              "corr": 0.0,
+              "iou": 0.0,
+              "base_error": 0.14064553515088463,
+              "error": 0.14064553515088463,
+              "coverage_delta": 0.0,
+              "phase_error_delta": 0,
+              "new_reversal": false,
+              "mid_corr_delta": 0.0
+            }
+          },
+          "texture": {
+            "amp": 0.0,
+            "corr": 0.0,
+            "iou": 0.0,
+            "base_error": 0.1969470019195052,
+            "error": 0.1969470019195052,
+            "coverage_delta": 0.0,
+            "phase_error_delta": 0.0,
+            "mid_corr_delta": 0.0,
+            "n": 5,
+            "new_reversals": 0,
+            "worst_amplitude": {
+              "probe": "N033/texture-02",
+              "amp": -0.00033320922477142467,
+              "corr": -0.0003599882002238708,
+              "iou": 0,
+              "base_error": 0.4463740718831767,
+              "error": 0.4467072811079481,
+              "coverage_delta": 0,
+              "phase_error_delta": 0,
+              "new_reversal": false,
+              "mid_corr_delta": -6.235530566622849e-05
+            },
+            "best_amplitude": {
+              "probe": "N033/texture-01",
+              "amp": 0.0014751592105854971,
+              "corr": 0.0024105096633670886,
+              "iou": 0,
+              "base_error": 0.30743507808632253,
+              "error": 0.30595991887573704,
+              "coverage_delta": 0,
+              "phase_error_delta": 0,
+              "new_reversal": false,
+              "mid_corr_delta": -2.1155446857212823e-05
+            }
+          },
+          "low-contrast": {
+            "amp": -0.0053403488520458176,
+            "corr": 5.5539523743153296e-05,
+            "iou": 0.003120610606100749,
+            "base_error": 0.4653846082980301,
+            "error": 0.4707249571500759,
+            "coverage_delta": 0.0,
+            "phase_error_delta": 0.0,
+            "mid_corr_delta": -0.004110550242849786,
+            "n": 1,
+            "new_reversals": 0,
+            "worst_amplitude": {
+              "probe": "N033/low-contrast-01",
+              "amp": -0.0053403488520458176,
+              "corr": 5.5539523743153296e-05,
+              "iou": 0.003120610606100749,
+              "base_error": 0.4653846082980301,
+              "error": 0.4707249571500759,
+              "coverage_delta": 0,
+              "phase_error_delta": 0,
+              "new_reversal": false,
+              "mid_corr_delta": -0.004110550242849786
+            },
+            "best_amplitude": {
+              "probe": "N033/low-contrast-01",
+              "amp": -0.0053403488520458176,
+              "corr": 5.5539523743153296e-05,
+              "iou": 0.003120610606100749,
+              "base_error": 0.4653846082980301,
+              "error": 0.4707249571500759,
+              "coverage_delta": 0,
+              "phase_error_delta": 0,
+              "new_reversal": false,
+              "mid_corr_delta": -0.004110550242849786
+            }
+          }
+        },
+        "severe": [],
+        "contours": [],
+        "small_relative_hf_gain": 0.0,
+        "repair_counts": {
+          "distorted": 4,
+          "acted": 0,
+          "repaired": 0
+        },
+        "repair_precision": null,
+        "repair_recall": 0.0,
+        "repair_ids": {
+          "distorted": [
+            "N014/small-04",
+            "N033/small-02",
+            "N033/small-03",
+            "N033/small-05"
+          ],
+          "acted": [],
+          "repaired": []
+        }
+      },
+      "Helicon-B8-4": {
+        "structures": {
+          "quiet": {
+            "amp": -0.07008673264586907,
+            "corr": -0.09415686623372407,
+            "iou": 0.0,
+            "base_error": 0.9545868452813263,
+            "error": 1.0246735779271954,
+            "coverage_delta": 0.0,
+            "phase_error_delta": 0.0,
+            "mid_corr_delta": -0.23714152163188185,
+            "n": 1,
+            "new_reversals": 0,
+            "worst_amplitude": {
+              "probe": "N003/quiet-02",
+              "amp": -0.07008673264586907,
+              "corr": -0.09415686623372407,
+              "iou": 0,
+              "base_error": 0.9545868452813263,
+              "error": 1.0246735779271954,
+              "coverage_delta": 0,
+              "phase_error_delta": 0,
+              "new_reversal": false,
+              "mid_corr_delta": -0.23714152163188185
+            },
+            "best_amplitude": {
+              "probe": "N003/quiet-02",
+              "amp": -0.07008673264586907,
+              "corr": -0.09415686623372407,
+              "iou": 0,
+              "base_error": 0.9545868452813263,
+              "error": 1.0246735779271954,
+              "coverage_delta": 0,
+              "phase_error_delta": 0,
+              "new_reversal": false,
+              "mid_corr_delta": -0.23714152163188185
+            }
+          }
+        },
+        "severe": [],
+        "contours": [],
+        "small_relative_hf_gain": null,
+        "repair_counts": {
+          "distorted": 0,
+          "acted": 0,
+          "repaired": 0
+        },
+        "repair_precision": null,
+        "repair_recall": null,
+        "repair_ids": {
+          "distorted": [],
+          "acted": [],
+          "repaired": []
+        }
+      }
+    }
+  },
+  "performance": {
+    "Helicon-B8-4": {
+      "n": 3,
+      "p50_s": 5.139105699956417,
+      "p90_s": 5.401706979982555,
+      "p95_s": 5.434532139985822,
+      "p99_s": 5.4607922679884355,
+      "max_s": 5.467357299989089,
+      "peak_working_set_bytes": 3449528320,
+      "failures": 0
+    },
+    "RC07-native": {
+      "n": 3,
+      "p50_s": 2.8229479999281466,
+      "p90_s": 2.83370544007048,
+      "p95_s": 2.8350501200882716,
+      "p99_s": 2.836125864102505,
+      "max_s": 2.8363948001060635,
+      "peak_working_set_bytes": 2902593536,
+      "failures": 0
+    },
+    "V1.2": {
+      "n": 3,
+      "p50_s": 3.0431280999910086,
+      "p90_s": 3.2451591399963946,
+      "p95_s": 3.2704130199970676,
+      "p99_s": 3.2906161239976064,
+      "max_s": 3.295666899997741,
+      "peak_working_set_bytes": 2866765824,
+      "failures": 0
+    }
+  },
+  "views": 3,
+  "meets_numeric_gates": {}
+}

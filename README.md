@@ -67,6 +67,8 @@ V0.4 新增实验预设 `PollenEDF-DetailPreserve`。GUI 和 CLI 可直接选择
 
 `PollenEDF-Structure-V1.2` 是基于 RC07-native 的结构保真实验预设。CLI 用 `--structure-config` 加载冻结方案。GUI 通过同名预设与同一 YAML 导出候选、相位风险、置信度和融合权重。 [V1.2 实拍报告](docs/reports/2026-12-04-structure-v12/README.md) · [离线 HTML](docs/reports/2026-12-04-structure-v12/report.html) · [实验配置](configs/structure-v12/frozen.yaml)
 
+`PollenEDF-Source-V1.3` 提供源焦层引导的自适应融合实验。GUI 选择同名预设，CLI 用 `--source-config` 加载同一份冻结 YAML。中间结果包括候选、实际频带权重、相位与端点风险、修复掩膜。RC07-native 继续作为生产接入候选。 [V1.3 实拍报告](docs/reports/2026-12-04-source-v13/README.md) · [离线 HTML](docs/reports/2026-12-04-source-v13/report.html) · [实验配置](configs/source-v13/frozen.yaml)
+
 以下命令使用固定的原生 focus-stack。
 
 ```powershell

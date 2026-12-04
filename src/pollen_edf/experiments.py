@@ -26,6 +26,7 @@ from .engine import EngineOptions, FusionEngine, FusionRequest, FusionResult
 from .evaluation import measure_file
 from .images import Cancelled, absolute_path, canonical_path, check_cancel, sha256
 from .native_engine import NATIVE_BACKEND, NATIVE_PRESET, NativeOptions
+from .source_engine import SOURCE_BACKEND, SOURCE_PRESETS, SourceOptions
 from .structure_engine import STRUCTURE_BACKEND, STRUCTURE_PRESETS, StructureOptions
 from .pollen_algorithm import PollenEDFOptions
 from .rc_engine import RC_PRESET, load_rc_config
@@ -56,6 +57,8 @@ def manifest_backend(manifest: dict) -> str:
 
 
 def _options_type(backend: str) -> type[EngineOptions] | type[PollenEDFOptions] | type[NativeOptions]:
+    if backend == SOURCE_BACKEND:
+        return SourceOptions
     if backend == STRUCTURE_BACKEND:
         return StructureOptions
     if backend == DEPTH_BACKEND:
@@ -77,6 +80,8 @@ class Trial:
 
     @property
     def backend(self) -> str:
+        if isinstance(self.options, SourceOptions):
+            return SOURCE_BACKEND
         if isinstance(self.options, StructureOptions):
             return STRUCTURE_BACKEND
         if isinstance(self.options, DepthMapOptions):
@@ -99,6 +104,8 @@ def trials_for(names: Iterable[str], samples: Iterable[SampleSpec] = (SampleSpec
             cls, values = NativeOptions, NATIVE_PRESETS[name]
         elif name in STRUCTURE_PRESETS:
             cls, values = StructureOptions, STRUCTURE_PRESETS[name]
+        elif name in SOURCE_PRESETS:
+            cls, values = SourceOptions, SOURCE_PRESETS[name]
         elif name in DEPTH_PRESETS:
             cls, values = DepthMapOptions, DEPTH_PRESETS[name]
             if not str((overrides or {}).get("method", values["method"])).startswith(values["method"][:2]):
@@ -249,7 +256,7 @@ class ExperimentRunner:
     @staticmethod
     def _outputs_match(root: Path, task: dict, cancel: Event, backend: str = "focus-stack") -> bool:
         attempt = task["attempts"][-1]
-        if backend in ("pollen-edf", NATIVE_BACKEND, DEPTH_BACKEND, STRUCTURE_BACKEND):
+        if backend in ("pollen-edf", NATIVE_BACKEND, DEPTH_BACKEND, STRUCTURE_BACKEND, SOURCE_BACKEND):
             expected = set(_options_type(backend)(**task["options"]).output_names())
         else:
             expected = {"fused.png", "depth.png"} if task["options"]["depth"] else {"fused.png"}
@@ -261,7 +268,7 @@ class ExperimentRunner:
             return False
         if "confidence.png" in expected and attempt.get("confidence") != f"{attempt['dir']}/confidence.png":
             return False
-        if backend == STRUCTURE_BACKEND and "focus-index.png" in expected:
+        if backend in (STRUCTURE_BACKEND, SOURCE_BACKEND) and "focus-index.png" in expected:
             if (attempt.get("depth") != f"{attempt['dir']}/focus-index.png" or
                     attempt.get("confidence") != f"{attempt['dir']}/focus-confidence.png"):
                 return False

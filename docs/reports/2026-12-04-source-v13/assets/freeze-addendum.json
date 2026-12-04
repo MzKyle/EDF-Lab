@@ -1,0 +1,20 @@
+{
+  "time": "2026-12-04T07:50:50+00:00",
+  "freeze_sha256": "4936ac0a216ad88572b18c2a1e48a1f839811ea1a25af403084b0a8368519a7d",
+  "binary_sha256": "8c90debb754d61b21a27ed8260f14b34eb3cb954647a5ef54dd3c423b4882e2d",
+  "candidate_native_source_matches": true,
+  "post_freeze_changes": {
+    "tools/source_v13_report.py": {
+      "frozen": "8fcc24b150968fbd5e286a45eb9b4dd43329078612fdd1466d8981f05354c1e1",
+      "current": "06721b413753a57987345bb6b38cbffe90619b0a83c7ec286bb725d65b81e275"
+    },
+    "tools/source_v13_study.py": {
+      "frozen": "6327bb82b6ab432ea02ef3989e8058bb0e4657bd3ba7cfa04208bdf280c420cd",
+      "current": "5a6bb37d83c4645a951971a6287461a4f1f8e2cce4fc156286e67d90ed796891"
+    }
+  },
+  "reason": {
+    "tools/source_v13_study.py": "Enable an audited, byte-identical input relocation and correctly log I/O errors.",
+    "tools/source_v13_report.py": "Present the heldout severe case, all latency quantiles, and recovery evidence."
+  }
+}

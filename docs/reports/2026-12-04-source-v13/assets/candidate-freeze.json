@@ -1,0 +1,113 @@
+{
+  "name": "V13-09",
+  "options": {
+    "threads": 12,
+    "tile_size": 192,
+    "memory_mib": 0,
+    "intermediate": false,
+    "top_k": 7,
+    "power": 4,
+    "expanded": true,
+    "adaptive": true,
+    "independent": true,
+    "small": true,
+    "guard": true,
+    "verify_bands": false,
+    "recover_phase": false
+  },
+  "frozen_at": "2026-12-04T07:31:23+00:00",
+  "engine": {
+    "backend": "pollen-source",
+    "version": "PollenEDF-Source 1.3.0 / OpenCV 4.14.0 / CPU",
+    "executable": "E:\\Focus_stack\\Pollen-EDF-Lab\\artifacts\\source-v13-20261204\\release\\pollen-edf-source.exe",
+    "identity_sha256": "8c90debb754d61b21a27ed8260f14b34eb3cb954647a5ef54dd3c423b4882e2d",
+    "help_text": "Usage: pollen-edf-source --request PATH | --session | --version | --help\r\nPOLLEN_SOURCE_V13 UTF-8 lines: threads, tile size, memory bytes, diagnostics, output,\r\ntop K, power, expanded, adaptive, independent, small, guard, SHA256<TAB>path ...\r\nPOLLEN_SOURCE_V13_R2 adds verify bands and recover phase flags before the inputs."
+  },
+  "yaml": "E:\\Focus_stack\\Pollen-EDF-Lab\\artifacts\\source-v13-20261204\\release\\frozen.yaml",
+  "yaml_sha256": "89bcf6b3cda6dc1d57538c48898056fc37b3584d7662f416d60eeca2ea128d18",
+  "baseline_commit": "73cd0842e89c38d2e72b810e2479dad25a657d5d",
+  "source_sha256": {
+    "native/CMakeLists.txt": "13e8d34697e11e79326c0938d9de0d8511820b9981816395002ecbb112f4a973",
+    "native/include/pollen_edf_native.h": "511d1077b81f36377af0ad339a94bdd39aa94dd4e5596e74eb0234e8e68a1eb4",
+    "native/source/fusion.cpp": "a0563bbd466759940c46515ef3f4658b600e7f33aca76cca15c004b94f66cd66",
+    "native/source/source.hpp": "b4ed81eaf0c7f5608714c445c132e2a69c512026aca32d2e9b42a5d376357623",
+    "native/src/engine.cpp": "94518c31252719e2f1b82571ca846d4b2fa6611f87ddc26541a081d814b076ac",
+    "native/src/focus.cpp": "49ad2cbe9d834a1897f93e1e7cbe7d45376ae7010bf859a65700f108533b82a8",
+    "native/src/fusion.cpp": "c4aecb25f5f435830fb7e1699368070c95d9ec776ca98154e5e6003e7f1e20fe",
+    "native/src/input.cpp": "bc161a082f38ba3a923f09924c11f08868a7b1f8c153b3010ac9b4951f3a660e",
+    "native/src/main.cpp": "87b3396818c7cd2748788e8616cbc7877bef16ed135f92cdcf15952ccdea5de2",
+    "native/src/pipeline.hpp": "25277dccc47d9d7295da155975d46fcda8d6c646d55dcc8f17ef85c80b458e10",
+    "native/src/workers.hpp": "2656509765fce14cb5a397aaf4f24e8415ec060618a2a2401b81bea0ac43e068",
+    "native/structure/focus.cpp": "e59d8ed1cb5a9f2dc4aa3fec250c45bff2a8a4be9e9181ffeffc143737e505bc",
+    "native/structure/fusion.cpp": "70cd60511bd27d6e11e0e0e446814e48d43511b57b013b06572ac536d5157467",
+    "native/structure/structure.hpp": "4b52d1534f22525af31e278167f7370305f5659b8734c464eb249c74eba47a90",
+    "src/pollen_edf/source_engine.py": "c7d6b67874ab77c3b9d4c8beec3fd37c0f0a76a2f442bcc3bb17a75840f92977",
+    "tools/source_v13_accept.py": "1bd26b11bd5c5a0489f6c074edb77f4a7d805124b999e1c99d9506356f8e1ff5",
+    "tools/source_v13_audit.py": "10aa0afb6c74c1560aaea6250abb2a33237b8b550231cf2bca58ef88ec06bcca",
+    "tools/source_v13_compare.py": "139d70d499bf7f970df2c631c36ad2d051225543f9e9a0ffbb6e34252d782d30",
+    "tools/source_v13_metrics.py": "2ce956402c924737d0be10137accd9fd207b2bf1c5665a61a422834b4647c29d",
+    "tools/source_v13_oracle.py": "316816bafef99293de629a8609139847e7985abc8019df4da57fb98651ce6800",
+    "tools/source_v13_report.py": "8fcc24b150968fbd5e286a45eb9b4dd43329078612fdd1466d8981f05354c1e1",
+    "tools/source_v13_restoration.py": "80470d55ffb57892fd1a7311fb8efbfe64f008a28d9d96a68da22fb8bec42dca",
+    "tools/source_v13_stepped.py": "16d9203f8ca9b599d7337c6fb956fcaa272f2060d7c3432e0bbb82a424c3594f",
+    "tools/source_v13_study.py": "6327bb82b6ab432ea02ef3989e8058bb0e4657bd3ba7cfa04208bdf280c420cd"
+  },
+  "dataset_freeze_sha256": "821aac76d85394e4e7a5296c0d29c5f70f138394a98dadc3af65ee35f42f8ccc",
+  "gates_sha256": "acd7eb0aea16334ca18d86de8b04a80f11f5ad159f810b1617b8b42005b8df2d",
+  "validation": "E:\\Focus_stack\\Pollen-EDF-Lab\\artifacts\\source-v13-20261204\\comparisons\\selection-validation.json",
+  "validation_sha256": "dbddca7a846badb9130e838da17bcbbc0ca72fde62eab402fa7057c0798bc089",
+  "validation_runs": "selection",
+  "validation_gates": {
+    "paired_quality_evidence": true,
+    "severe": true,
+    "contours": true,
+    "small_amp": false,
+    "precision": false,
+    "recall": false,
+    "wall": true,
+    "pore_proxy": true,
+    "polarity": true,
+    "time": true,
+    "memory": true,
+    "complete": true
+  },
+  "candidate_rank": {
+    "V13-09": [
+      false,
+      0,
+      0,
+      0.0001317710133313943,
+      0.05,
+      -0.0,
+      -3.6205058899126015
+    ],
+    "V13-R2-bands": [
+      false,
+      0,
+      0,
+      -1.4118322857470389e-05,
+      0.0,
+      -0.0,
+      -3.872241725050844
+    ],
+    "V13-R2-both": [
+      false,
+      0,
+      0,
+      -1.4118322857470389e-05,
+      0.0,
+      -0.0,
+      -3.992903775000013
+    ],
+    "V13-R2-phase": [
+      false,
+      0,
+      0,
+      0.0001317710133313943,
+      0.05,
+      -0.0,
+      -3.848685810167808
+    ]
+  },
+  "rule": "Validation only. All gates, contour and severe counts, then small HF, recall, phase, and P95."
+}

@@ -1,0 +1,31 @@
+{
+  "gates": {
+    "severe_corr_loss": 0.04,
+    "severe_amplitude_loss": 0.15,
+    "severe_shape_loss": 0.05,
+    "distorted_hf_error": 0.18,
+    "distorted_corr": 0.85,
+    "repair_hf_gain": 0.04,
+    "repair_corr_gain": 0.03,
+    "action_delta": 0.015,
+    "minimum_pairs": 20,
+    "minimum_amp_gain": 0.1,
+    "minimum_precision": 0.6,
+    "minimum_recall": 0.3,
+    "minimum_top_k": 0.95,
+    "minimum_top_k_pm1": 0.99,
+    "max_p95_s": 10.0,
+    "max_working_set_bytes": 4294967296,
+    "max_new_severe": 0,
+    "max_new_contours": 0,
+    "maximum_wall_coverage_loss": 0.01,
+    "maximum_pore_mf_corr_loss": 0.01,
+    "max_phase_error_delta": 0.01,
+    "required_soak_success": 121
+  },
+  "baseline_summary": "E:\\Focus_stack\\Pollen-EDF-Lab\\artifacts\\source-v13-20261204\\comparisons\\pre-tuning-dev.json",
+  "baseline_summary_sha256": "367cbdb6a5c32f692c0caff0aef163df14683f14f86e917f57d9eba88f91760d",
+  "frozen_at": "2026-12-04T06:06:04+00:00",
+  "pre_tuning": true,
+  "note": "Family-wise severe and contour limits are strict; sources and anatomy are automated proxies."
+}

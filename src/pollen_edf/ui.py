@@ -18,6 +18,7 @@ from .experiments import ExperimentRunner, ExperimentUpdate, ensure_separate_out
 from .images import absolute_path, check_cancel, sha256
 from .native_engine import NATIVE_BACKEND, NativeEngine
 from .depthmap_engine import DEPTH_BACKEND, DepthMapEngine
+from .source_engine import SOURCE_BACKEND, SourceEngine
 from .structure_engine import STRUCTURE_BACKEND, StructureEngine
 from .pollen_engine import PollenEDFEngine
 from .process_runner import log_tail
@@ -103,6 +104,7 @@ class MainWindow(QMainWindow):
         self.native_runner = ExperimentRunner(NativeEngine(), settings.artifacts_dir)
         self.depthmap_runner = ExperimentRunner(DepthMapEngine(helicon_fallback=settings.helicon_fallback), settings.artifacts_dir)
         self.structure_runner = ExperimentRunner(StructureEngine(helicon_fallback=settings.helicon_fallback), settings.artifacts_dir)
+        self.source_runner = ExperimentRunner(SourceEngine(helicon_fallback=settings.helicon_fallback), settings.artifacts_dir)
         self.capabilities: EngineCapabilities | None = None
         self.dataset: Dataset | None = None
         self.stack: Stack | None = None
@@ -678,7 +680,8 @@ class MainWindow(QMainWindow):
 
     def _runner_for(self, backend: str) -> ExperimentRunner:
         return {"focus-stack": self.runner, "pollen-edf": self.pollen_runner, NATIVE_BACKEND: self.native_runner,
-                DEPTH_BACKEND: self.depthmap_runner, STRUCTURE_BACKEND: self.structure_runner}[backend]
+                DEPTH_BACKEND: self.depthmap_runner, STRUCTURE_BACKEND: self.structure_runner,
+                SOURCE_BACKEND: self.source_runner}[backend]
 
     def stop(self) -> None:
         self.work.stop()

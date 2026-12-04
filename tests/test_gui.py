@@ -32,6 +32,23 @@ def wait_for(condition, seconds=8):
     assert condition()
 
 
+def test_source_v13_gui_and_cli_share_options(app, tmp_path):
+    from pollen_edf.experiments import trials_for
+    from pollen_edf.source_engine import SOURCE_PRESET, source_config
+    from pollen_edf.ui_parameters import Parameters
+
+    path = tmp_path / 'source.yaml'
+    path.write_text('threads: 4\nverify_bands: true\nrecover_phase: true\nintermediate: true\n', encoding='utf-8')
+    params = Parameters(60)
+    try:
+        params.preset.setCurrentIndex(params.preset.findData(SOURCE_PRESET))
+        params.rc_config.setText(str(path))
+        expected, = trials_for([SOURCE_PRESET], overrides=source_config(path))
+        assert params.trials() == [expected]
+    finally:
+        params.close()
+
+
 def test_latest_only_and_worker_cancellation(app):
     pool = QThreadPool()
     latest = LatestTask(pool)

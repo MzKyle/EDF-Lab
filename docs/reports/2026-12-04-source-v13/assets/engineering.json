@@ -1,0 +1,163 @@
+{
+  "candidate": "V13-09",
+  "parity": [
+    {
+      "view": "N014",
+      "key": "N014-t12-192-m0",
+      "sha256": "cd1372668b03ada4b10a74fd433666d7cbd9de303417c64728b3d6e29d4f668a",
+      "status": "success",
+      "threads": 12,
+      "tile": 192,
+      "maps": false,
+      "wall_s": 3.434380799997598
+    },
+    {
+      "view": "N014",
+      "key": "N014-t12-192-m1",
+      "sha256": "cd1372668b03ada4b10a74fd433666d7cbd9de303417c64728b3d6e29d4f668a",
+      "status": "success",
+      "threads": 12,
+      "tile": 192,
+      "maps": true,
+      "wall_s": 6.978697699960321
+    },
+    {
+      "view": "N014",
+      "key": "N014-t8-320-m1",
+      "sha256": "cd1372668b03ada4b10a74fd433666d7cbd9de303417c64728b3d6e29d4f668a",
+      "status": "success",
+      "threads": 8,
+      "tile": 320,
+      "maps": true,
+      "wall_s": 7.124450800009072
+    },
+    {
+      "view": "N014",
+      "key": "N014-t1-128-m1",
+      "sha256": "cd1372668b03ada4b10a74fd433666d7cbd9de303417c64728b3d6e29d4f668a",
+      "status": "success",
+      "threads": 1,
+      "tile": 128,
+      "maps": true,
+      "wall_s": 39.262784499907866
+    },
+    {
+      "view": "N014",
+      "key": "N014-t16-256-m0",
+      "sha256": "cd1372668b03ada4b10a74fd433666d7cbd9de303417c64728b3d6e29d4f668a",
+      "status": "success",
+      "threads": 16,
+      "tile": 256,
+      "maps": false,
+      "wall_s": 3.427829100051895
+    },
+    {
+      "view": "N014",
+      "variant": "all-matched",
+      "success": true
+    },
+    {
+      "view": "N033",
+      "key": "N033-t12-192-m0",
+      "sha256": "ee20093156c91c4a8e855333f3f097bc6e7109fc72dbbe14fba56aa458258999",
+      "status": "success",
+      "threads": 12,
+      "tile": 192,
+      "maps": false,
+      "wall_s": 3.247940600151196
+    },
+    {
+      "view": "N033",
+      "key": "N033-t12-192-m1",
+      "sha256": "ee20093156c91c4a8e855333f3f097bc6e7109fc72dbbe14fba56aa458258999",
+      "status": "success",
+      "threads": 12,
+      "tile": 192,
+      "maps": true,
+      "wall_s": 6.471511599840596
+    },
+    {
+      "view": "N033",
+      "key": "N033-t8-320-m1",
+      "sha256": "ee20093156c91c4a8e855333f3f097bc6e7109fc72dbbe14fba56aa458258999",
+      "status": "success",
+      "threads": 8,
+      "tile": 320,
+      "maps": true,
+      "wall_s": 7.09048409992829
+    },
+    {
+      "view": "N033",
+      "key": "N033-t1-128-m1",
+      "sha256": "ee20093156c91c4a8e855333f3f097bc6e7109fc72dbbe14fba56aa458258999",
+      "status": "success",
+      "threads": 1,
+      "tile": 128,
+      "maps": true,
+      "wall_s": 36.54508549999446
+    },
+    {
+      "view": "N033",
+      "key": "N033-t16-256-m0",
+      "sha256": "ee20093156c91c4a8e855333f3f097bc6e7109fc72dbbe14fba56aa458258999",
+      "status": "success",
+      "threads": 16,
+      "tile": 256,
+      "maps": false,
+      "wall_s": 3.2418955999892205
+    },
+    {
+      "view": "N033",
+      "variant": "all-matched",
+      "success": true
+    }
+  ],
+  "cases": {
+    "malformed": {
+      "status": "failed",
+      "output": null,
+      "expected": "failed",
+      "log": "E:\\Focus_stack\\Pollen-EDF-Lab\\artifacts\\source-v13-20261204\\engineering\\failure-cases-01\\decode\\execution.log",
+      "passed": true,
+      "diagnostic": "Native v1 expects a JPEG or PNG with a valid size header"
+    },
+    "hash": {
+      "status": "failed",
+      "output": null,
+      "expected": "failed",
+      "log": "E:\\Focus_stack\\Pollen-EDF-Lab\\artifacts\\source-v13-20261204\\engineering\\failure-cases-01\\bad-sha\\execution.log",
+      "passed": true,
+      "diagnostic": "Input SHA-256 mismatch for D:\\PollenTiming-20261204\\continuous-11x11x50-optimized-20261204-123753\\SZ_PM100_Shenzhen\\origin\\2026-12\\2026-12-04\\Images_123755\\20_(900.05126953125_-700.15869140625)\\layer-001.jpg"
+    },
+    "active_cancel": {
+      "status": "cancelled",
+      "output": null,
+      "expected": "cancelled",
+      "log": "E:\\Focus_stack\\Pollen-EDF-Lab\\artifacts\\source-v13-20261204\\engineering\\failure-cases-01\\running-cancel\\execution.log",
+      "passed": true,
+      "diagnostic": "用户已取消，已回收进程树。"
+    },
+    "timeout": {
+      "status": "timed_out",
+      "output": null,
+      "expected": "timed_out",
+      "log": "E:\\Focus_stack\\Pollen-EDF-Lab\\artifacts\\source-v13-20261204\\engineering\\failure-cases-01\\deadline\\execution.log",
+      "passed": true,
+      "diagnostic": "原生进程超过 0.0001 秒，已回收进程树。"
+    },
+    "helicon": {
+      "status": "timed_out",
+      "fallback": {
+        "status": "success",
+        "engine": "Helicon Focus 8.1.0 x64",
+        "settings": "Method B / radius 8 / smoothing 4 / TIFF compression 1",
+        "output": "helicon-fallback/fused.png",
+        "sha256": "d2f8064019330b699a4dc5ed2015ac75fb3dce149ff4178fdb90abce27a7bdbe",
+        "record": "helicon-fallback/run.json",
+        "elapsed_s": 3.156999999890104
+      },
+      "log": "E:\\Focus_stack\\Pollen-EDF-Lab\\artifacts\\source-v13-20261204\\engineering\\failure-cases-01\\fallback\\execution.log",
+      "passed": true
+    }
+  }
+}

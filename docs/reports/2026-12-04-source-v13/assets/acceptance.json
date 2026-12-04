@@ -1,0 +1,61 @@
+{
+  "candidate": "V13-09",
+  "engine_sha256": "8c90debb754d61b21a27ed8260f14b34eb3cb954647a5ef54dd3c423b4882e2d",
+  "checks": {
+    "paired_quality_evidence": true,
+    "severe": false,
+    "contours": true,
+    "small_amp": false,
+    "precision": false,
+    "recall": false,
+    "wall": true,
+    "pore_proxy": true,
+    "polarity": true,
+    "time": true,
+    "memory": true,
+    "complete": true,
+    "spatial_holdout_33": true,
+    "top_k_recall": true,
+    "top_k_neighbor_recall": true,
+    "retained_source_recall": false,
+    "history_no_new_severe": true,
+    "soak_121": true,
+    "soak_p95": true,
+    "soak_memory": true,
+    "native_resolution": true,
+    "deterministic": true,
+    "recovery": true,
+    "independently_collected_batch": false,
+    "target_industrial_pc": false
+  },
+  "retrieved": {
+    "high": {
+      "raw_exact": 1.0,
+      "raw_pm1": 1.0,
+      "exact": 0.6170212765957447,
+      "pm1": 0.6382978723404256,
+      "dropped": 0.3829787234042553,
+      "retained_zero": 0.46808510638297873,
+      "source_weight": 0.03760309985406531,
+      "n": 47,
+      "lost_fraction_of_raw_hits": 0.3829787234042553
+    },
+    "mid": {
+      "raw_exact": 1.0,
+      "raw_pm1": 1.0,
+      "exact": 0.9148936170212766,
+      "pm1": 0.9361702127659575,
+      "dropped": 0.0851063829787234,
+      "retained_zero": 0.8723404255319149,
+      "source_weight": 0.0023820307160864183,
+      "n": 47,
+      "lost_fraction_of_raw_hits": 0.0851063829787234
+    }
+  },
+  "promote": false,
+  "evaluated": "2026-12-04T08:02:28+00:00",
+  "known_limitations": [
+    "The new captures are spatial holdout from a shared specimen/grid.",
+    "The runs took place on the development machine."
+  ]
+}

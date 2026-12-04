@@ -3,6 +3,9 @@
 #ifdef POLLEN_STRUCTURE_V12
 #include "../structure/structure.hpp"
 #endif
+#ifdef POLLEN_SOURCE_V13
+#include "../source/source.hpp"
+#endif
 
 #include <windows.h>
 #include <psapi.h>
@@ -90,6 +93,9 @@ void fuse(const PollenEdfRequestV1 &request, PollenEdfResultV1 &result, const fs
 #ifdef POLLEN_STRUCTURE_V12
           , structure::Method method, structure::Stats *structure_stats
 #endif
+#ifdef POLLEN_SOURCE_V13
+          , const source::Options *source_options, source::Stats *source_stats
+#endif
 ) {
     static std::once_flag settings;
     std::call_once(settings, [] {
@@ -142,6 +148,13 @@ void fuse(const PollenEdfRequestV1 &request, PollenEdfResultV1 &result, const fs
         const uint64_t structure_area = area({std::min(size.width, tile_size + 64),
                                               std::min(size.height, tile_size + 64)});
         tile_scratch += 384 * 1024 + structure_area * (request.diagnostics ? 48 : 30);
+    }
+#endif
+#ifdef POLLEN_SOURCE_V13
+    source::Maps source_maps;
+    if (source_options) {
+        resident += source::resident_bytes(size, request.diagnostics != 0, source_options->top_k);
+        tile_scratch += source::scratch_bytes(count, tile_size);
     }
 #endif
     if (budget <= resident || budget - resident < std::max(input_scratch, tile_scratch))
@@ -220,6 +233,14 @@ void fuse(const PollenEdfRequestV1 &request, PollenEdfResultV1 &result, const fs
                              request.diagnostics ? &structure_maps : nullptr, *structure_stats);
         }
 #endif
+#ifdef POLLEN_SOURCE_V13
+        if (source_options) {
+            checkpoint(request, "source-guided fine band fusion");
+            const auto &work = structure_tiles.empty() ? tiles : structure_tiles;
+            source::apply(stack, coarse, work, pool, tile_workers, *source_options, output,
+                          request.diagnostics ? &source_maps : nullptr, *source_stats);
+        }
+#endif
         for (const auto &stats : totals)
             accumulate(result, stats);
     }
@@ -248,6 +269,24 @@ void fuse(const PollenEdfRequestV1 &request, PollenEdfResultV1 &result, const fs
             files.write("structure-high-weight.png", structure_maps.high_weight);
             files.write("structure-mid-weight.png", structure_maps.mid_weight);
             files.write("structure-low-weight.png", structure_maps.phase_weight);
+        }
+#endif
+#ifdef POLLEN_SOURCE_V13
+        if (source_options) {
+            files.write("v13-high-raw.png", source_maps.high_raw);
+            files.write("v13-mid-raw.png", source_maps.mid_raw);
+            files.write("v13-high-layers.png", source_maps.high_layers);
+            files.write("v13-mid-layers.png", source_maps.mid_layers);
+            files.write("v13-high-weights.png", source_maps.high_weights);
+            files.write("v13-mid-weights.png", source_maps.mid_weights);
+            files.write("v13-confidence.png", source_maps.confidence);
+            files.write("v13-phase-risk.png", source_maps.phase);
+            files.write("v13-endpoint.png", source_maps.endpoint);
+            files.write("v13-repair.png", source_maps.repair);
+            if (source_options->recover_phase) {
+                files.write("v13-phase-layer.png", source_maps.phase_layer);
+                files.write("v13-phase-weight.png", source_maps.phase_weight);
+            }
         }
 #endif
     }
@@ -294,6 +333,9 @@ int dispatch(const PollenEdfRequestV1 *request, PollenEdfResultV1 *result, char 
 #ifdef POLLEN_STRUCTURE_V12
              , pollen::structure::Method method, pollen::structure::Stats *structure_stats
 #endif
+#ifdef POLLEN_SOURCE_V13
+             , const pollen::source::Options *source_options, pollen::source::Stats *source_stats
+#endif
 ) {
     const auto fail = [&](PollenEdfStatus code, const char *message) {
         if (error && capacity) {
@@ -321,6 +363,9 @@ int dispatch(const PollenEdfRequestV1 *request, PollenEdfResultV1 *result, char 
 #ifdef POLLEN_STRUCTURE_V12
                      , method, structure_stats
 #endif
+#ifdef POLLEN_SOURCE_V13
+                     , source_options, source_stats
+#endif
         );
         const auto memory = pollen::memory_counters();
         result->peak_rss_bytes = memory.PeakWorkingSetSize;
@@ -344,6 +389,9 @@ int __cdecl pollen_edf_fuse_v1(const PollenEdfRequestV1 *request, PollenEdfResul
 #ifdef POLLEN_STRUCTURE_V12
                     , pollen::structure::Method::detail, nullptr
 #endif
+#ifdef POLLEN_SOURCE_V13
+                    , nullptr, nullptr
+#endif
     );
 }
 
@@ -351,6 +399,22 @@ int __cdecl pollen_edf_fuse_v1(const PollenEdfRequestV1 *request, PollenEdfResul
 int pollen::structure::fuse_v12(const PollenEdfRequestV1 *request, PollenEdfResultV1 *result, Method method,
                                Stats &stats, char *error, size_t capacity) {
     stats = {};
-    return dispatch(request, result, error, capacity, method, &stats);
+    return dispatch(request, result, error, capacity, method, &stats
+#ifdef POLLEN_SOURCE_V13
+                    , nullptr, nullptr
+#endif
+    );
+}
+#endif
+
+#ifdef POLLEN_SOURCE_V13
+int pollen::source::fuse_v13(const PollenEdfRequestV1 *request, PollenEdfResultV1 *result, const Options &options,
+                            Stats &stats, char *error, size_t capacity) {
+    stats = {};
+    pollen::structure::Stats structure;
+    const int status = dispatch(request, result, error, capacity, pollen::structure::Method::phase,
+                                &structure, &options, &stats);
+    stats.phase_wall = structure.wall;
+    return status;
 }
 #endif
