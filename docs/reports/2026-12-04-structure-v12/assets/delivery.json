@@ -1,0 +1,11 @@
+{
+  "fields": 40,
+  "frames": 1979,
+  "severe_vs_rc07": 0,
+  "new_profile_events_vs_rc07": 0,
+  "standalone_p95_s": 3.4462529898621144,
+  "soak_success": 121,
+  "soak_p95_s": 5.675383900059387,
+  "report_markdown_sha256": "7c6fcfe53e6f6480c0ba4325e29e810a7d91f3fbb8116a65276c945cf9f89899",
+  "report_html_sha256": "7b0823a031f7bef21ae6270ce3e41d68063df847266bd536ffa1601730b303ce"
+}

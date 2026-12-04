@@ -204,12 +204,17 @@ class Baselines:
         options = DetailOptions(**self.detail_options)
         if self.d04_prior is None:
             self.d04_prior = LegacyPrior.build(load, size, count, lambda _: None)
-        region = padded(camera, size, options.halo() + 24)
-        area = slices(region)
-        stack = np.stack([load(i)[area] for i in range(count)])
-        used = responses(stack, options)
-        fused, _, _ = assemble_tile(stack, used, options, prior=self.d04_prior.at(region))
-        corrected = restore_color(fused, self.wiener, origin=(region.x, region.y))
-        where = slices(region_between(camera, region))
+        fused, corrected = reproduced_d04(camera, load, size, count, options, self.d04_prior, self.wiener)
         params = {"scope": "matched_padded_roi", "usable": True, "options": self.detail_options}
-        return {"B05": (fused[where].copy(), params), "B06": (corrected[where].copy(), params)}
+        return {"B05": (fused, params), "B06": (corrected, params)}
+
+
+def reproduced_d04(camera, load, size, count, options, prior, wiener):
+    region = padded(camera, size, options.halo() + 24)
+    area = slices(region)
+    stack = np.stack([load(i)[area] for i in range(count)])
+    used = responses(stack, options)
+    fused, _, _ = assemble_tile(stack, used, options, prior=prior.at(region))
+    corrected = restore_color(fused, wiener, origin=(region.x, region.y))
+    where = slices(region_between(camera, region))
+    return fused[where].copy(), corrected[where].copy()

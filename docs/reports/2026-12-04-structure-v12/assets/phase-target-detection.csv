@@ -1,0 +1,3 @@
+﻿view,detector,probe,threshold_luma,needs,marked,overlap,precision,recall,mean_luma_error_improvement
+20250423_000246_v004,相位风险,reversal/target,20,194,160,160,1.0,0.8247422680412371,31.524999618530273
+20250423_000246_v004,低频权重,reversal/target,20,194,195,194,0.9948717948717949,1.0,29.158973693847656

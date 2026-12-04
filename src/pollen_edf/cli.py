@@ -24,6 +24,7 @@ from .records import attach_reference, read_json, write_report
 from .pollen_engine import PollenEDFEngine
 from .rc_engine import RC_PRESET, load_rc_config
 from .sampling import SampleSpec
+from .structure_engine import STRUCTURE_BACKEND, STRUCTURE_PRESET, STRUCTURE_PRESETS, StructureEngine, structure_config
 from .synthetic import generate
 
 
@@ -44,8 +45,10 @@ def _add_fusion(parser: argparse.ArgumentParser, batch: bool) -> None:
     _add_input(parser, required=not batch)
     if batch:
         parser.add_argument("--resume", type=Path, help="恢复已有实验目录")
-    parser.add_argument("--backend", choices=("focus-stack", "pollen-edf", NATIVE_BACKEND, DEPTH_BACKEND), help="融合引擎，可由预设推断")
-    parser.add_argument("--preset", action="append", choices=(*PRESETS, *POLLEN_PRESETS, *NATIVE_PRESETS, *DEPTH_PRESETS),
+    parser.add_argument("--backend", choices=("focus-stack", "pollen-edf", NATIVE_BACKEND, DEPTH_BACKEND, STRUCTURE_BACKEND),
+                        help="融合引擎，可由预设推断")
+    parser.add_argument("--preset", action="append",
+                        choices=(*PRESETS, *POLLEN_PRESETS, *NATIVE_PRESETS, *DEPTH_PRESETS, *STRUCTURE_PRESETS),
                         help="选择同引擎预设，可重复")
     parser.add_argument("--output", type=Path, help="实验记录父目录")
     parser.add_argument("--timeout", type=float, help="单任务融合进程超时秒数")
@@ -64,6 +67,7 @@ def _add_fusion(parser: argparse.ArgumentParser, batch: bool) -> None:
     pollen.add_argument("--detail-config", type=Path, help="DetailPreserve 参数 YAML 文件")
     pollen.add_argument("--rc-config", type=Path, help="PollenEDF-RC 冻结参数 YAML 文件")
     pollen.add_argument("--depthmap-config", type=Path, help="DepthMap-Native / Hybrid 参数 YAML")
+    pollen.add_argument("--structure-config", type=Path, help="PollenEDF V1.2 实验参数 YAML")
     pollen.add_argument("--tile-size", type=int, help="PollenEDF-Native 分块边长")
     pollen.add_argument("--memory-mib", type=int, help="PollenEDF-Native 内存预算 (MiB)，0 为自动")
     for flag in ("noise-aware", "refine", "background", "defects", "soft", "halo-guard", "broad-pool", "weak-stack-anchor"):
@@ -83,7 +87,8 @@ def make_parser() -> argparse.ArgumentParser:
     subparsers = parser.add_subparsers(dest="action", required=True)
     doctor = subparsers.add_parser("doctor", help="检测环境和真实 native engine")
     doctor.add_argument("--json", action="store_true", help="输出完整探测记录")
-    doctor.add_argument("--backend", choices=("focus-stack", "pollen-edf", NATIVE_BACKEND, DEPTH_BACKEND), default="focus-stack")
+    doctor.add_argument("--backend", choices=("focus-stack", "pollen-edf", NATIVE_BACKEND, DEPTH_BACKEND, STRUCTURE_BACKEND),
+                        default="focus-stack")
     gui = subparsers.add_parser("gui", help="启动 PySide6 工作台")
     inspect = subparsers.add_parser("inspect", help="导入并逐帧校验")
     _add_input(inspect)
@@ -182,8 +187,9 @@ def _run_command(args: argparse.Namespace, cancel: Event) -> int:
         print(display_path(write_report(root, manifest, args.output)))
         return 0
     if args.action == "doctor":
-        if args.backend == DEPTH_BACKEND:
-            capabilities = DepthMapEngine().validate_environment()
+        if args.backend in (DEPTH_BACKEND, STRUCTURE_BACKEND):
+            engine = {DEPTH_BACKEND: DepthMapEngine, STRUCTURE_BACKEND: StructureEngine}[args.backend]
+            capabilities = engine().validate_environment()
             print(json.dumps(capabilities.record(), ensure_ascii=False, indent=2) if args.json else capabilities.version)
             return 0
         if args.backend == NATIVE_BACKEND:
@@ -226,6 +232,10 @@ def _run_command(args: argparse.Namespace, cancel: Event) -> int:
         if not args.preset or set(args.preset) - DEPTH_PRESETS.keys():
             raise ValueError("--depthmap-config 需要选择深度图预设。")
         overrides = {**depth_config(args.depthmap_config), **overrides}
+    if args.structure_config:
+        if set(args.preset or ()) != {STRUCTURE_PRESET}:
+            raise ValueError("--structure-config 需要选择 PollenEDF-Structure-V1.2。")
+        overrides = {**structure_config(args.structure_config), **overrides}
     if args.detail_config:
         if set(args.preset or ()) != {"PollenEDF-DetailPreserve"}:
             raise ValueError("--detail-config 用于单独运行 PollenEDF-DetailPreserve。")
@@ -243,7 +253,9 @@ def _run_command(args: argparse.Namespace, cancel: Event) -> int:
             raise ValueError(f"PollenEDF-RC 使用冻结明场基础配置，请通过 --rc-config 配置 RC 参数 ({', '.join(sorted(unused))})。")
     def runner(backend: str) -> ExperimentRunner:
         factories = {"focus-stack": lambda: FocusStackEngine(settings.engine), "pollen-edf": PollenEDFEngine,
-                     NATIVE_BACKEND: NativeEngine, DEPTH_BACKEND: lambda: DepthMapEngine(helicon_fallback=settings.helicon_fallback)}
+                     NATIVE_BACKEND: NativeEngine,
+                     DEPTH_BACKEND: lambda: DepthMapEngine(helicon_fallback=settings.helicon_fallback),
+                     STRUCTURE_BACKEND: lambda: StructureEngine(helicon_fallback=settings.helicon_fallback)}
         engine = factories[backend]()
         return ExperimentRunner(engine, args.output or settings.artifacts_dir)
 
@@ -267,7 +279,8 @@ def _run_command(args: argparse.Namespace, cancel: Event) -> int:
         available, default = {"focus-stack": (PRESETS, "FS_Default"),
                               "pollen-edf": (POLLEN_PRESETS, "PollenEDF-Adaptive"),
                               NATIVE_BACKEND: (NATIVE_PRESETS, NATIVE_PRESET),
-                              DEPTH_BACKEND: (DEPTH_PRESETS, DEPTH_NATIVE)}[backend]
+                              DEPTH_BACKEND: (DEPTH_PRESETS, DEPTH_NATIVE),
+                              STRUCTURE_BACKEND: (STRUCTURE_PRESETS, STRUCTURE_PRESET)}[backend]
         presets = args.preset or ([default] if args.action == "fuse" else list(available))
         if any(preset not in available for preset in presets):
             raise ValueError("同一实验的预设必须使用同一种融合引擎。")

@@ -1,0 +1,28 @@
+{
+  "before": "E:\\Focus_stack\\Pollen-EDF-Lab\\artifacts\\structure-v12-20261204",
+  "after": "E:\\Focus_stack\\Pollen-EDF-Lab\\artifacts\\structure-v12-20261204\\final",
+  "rc07_difference": {
+    "changed": 1,
+    "maximum": 1,
+    "coordinates": [
+      [
+        1791,
+        2418
+      ]
+    ]
+  },
+  "v12_difference": {
+    "changed": 1,
+    "maximum": 1,
+    "coordinates": [
+      [
+        1791,
+        2418
+      ]
+    ]
+  },
+  "prior_parity_record": "E:\\Focus_stack\\Pollen-EDF-Lab\\artifacts\\structure-v12-20261204\\parity\\20250423_000246_v004\\t1-128\\run.json",
+  "rc07_reproduction_record": "E:\\Focus_stack\\Pollen-EDF-Lab\\artifacts\\structure-v12-20261204\\rc07-parity-origin\\001-t1-20250423_000246_v004\\run.json",
+  "frozen_parameters_change_count": 0,
+  "unchanged_default_fields": 40
+}

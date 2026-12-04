@@ -124,7 +124,7 @@ def cases_for_view(root: Path, stack, spec: dict, candidate: np.ndarray,
         raise ValueError(f"Historical input order differs for {stack.id}")
     for name, case in spec["cases"].items():
         folder = root / name
-        measure = FeatureMeasurement(load, stack, case, boxes[name], windows[name])
+        measure = FeatureMeasurement(stack, case, boxes[name], windows[name])
         camera = ROI(**case["camera"])
         image = camera.crop(candidate)
         if reference is not None:

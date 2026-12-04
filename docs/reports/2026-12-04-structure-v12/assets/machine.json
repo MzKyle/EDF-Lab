@@ -1,0 +1,92 @@
+{
+  "engine": {
+    "backend": "pollen-structure",
+    "version": "PollenEDF-Structure 1.2.0 / OpenCV 4.14.0 / CPU",
+    "executable": "E:\\Focus_stack\\Pollen-EDF-Lab\\build\\pollen-native\\engine\\bin\\pollen-edf-structure.exe",
+    "identity_sha256": "2134cf6d0e865f8c71114a74b67865b9ae3d78acaf281b3dfd430196c43de24a",
+    "help_text": "Usage: pollen-edf-structure --request PATH | --session | --version | --help\r\nPOLLEN_STRUCTURE_V12 UTF-8 lines: threads, tile size, memory bytes, diagnostics, output,\r\nmethod (detail, bands, phase-fine, phase, phase-soft), SHA256<TAB>path ..."
+  },
+  "indices": {
+    "dev": "8b9ceefba400fde7137b7fec70dbd181603d96c5b65db93befa80fd98d1a1a4b",
+    "holdout": "c78d38e1914fc7ba699d3131caeb2c9673ac8b4b0ead1588be77f33303b071e5",
+    "coverage": "a7f9e60480f1e3e54ccc9dabc62c30a5efdf156190255b2bf08cca4f7a059d6a"
+  },
+  "configurations": [
+    {
+      "threads": 12,
+      "tile_size": 192,
+      "memory_mib": 0,
+      "intermediate": false,
+      "method": "phase"
+    }
+  ],
+  "views": [
+    "20250423_000246_v001",
+    "20250423_000246_v004",
+    "20250423_000246_v008",
+    "20250423_000907_v004",
+    "20250423_000907_v009",
+    "20250423_000907_v015",
+    "20250423_004157_v001",
+    "20250423_004157_v002",
+    "20250423_004157_v003",
+    "20250423_004157_v004",
+    "20250423_004157_v005",
+    "20250423_004157_v006",
+    "20250423_004157_v007",
+    "20250423_004157_v008",
+    "20250423_004157_v009",
+    "20250423_004157_v010",
+    "20250423_004157_v011",
+    "20250423_004157_v012",
+    "20250423_004157_v013",
+    "20250423_004157_v014",
+    "20250423_004157_v015",
+    "20250423_004157_v016",
+    "20250423_000246_v002",
+    "20250423_000246_v003",
+    "20250423_000246_v005",
+    "20250423_000246_v006",
+    "20250423_000246_v007",
+    "20250423_000907_v001",
+    "20250423_000907_v002",
+    "20250423_000907_v003",
+    "20250423_000907_v005",
+    "20250423_000907_v006",
+    "20250423_000907_v007",
+    "20250423_000907_v008",
+    "20250423_000907_v010",
+    "20250423_000907_v011",
+    "20250423_000907_v012",
+    "20250423_000907_v013",
+    "20250423_000907_v014",
+    "20250423_000907_v016"
+  ],
+  "machine": {
+    "python": "3.11.16 (main, Aug 25 2026, 13:59:19) [MSC v.1944 64 bit (AMD64)]",
+    "os": "Windows-10-10.0.26200-SP0",
+    "architecture": "AMD64",
+    "cpu": "Intel(R) Core(TM) i7-14700K",
+    "physical_cores": 20,
+    "logical_cores": 28,
+    "memory_bytes": 68422729728,
+    "lab_opencv": "4.14.0",
+    "gpu_inventory_source": "Win32_VideoController",
+    "display_adapters": [
+      {
+        "Name": "OrayIddDriver Device",
+        "DriverVersion": "17.50.19.949"
+      },
+      {
+        "Name": "ToDesk(R) Virtual Display Device",
+        "DriverVersion": "8.17.3.5"
+      },
+      {
+        "Name": "NVIDIA GeForce RTX 5070 Ti",
+        "DriverVersion": "32.0.15.9186"
+      }
+    ]
+  },
+  "started": "2026-12-04T02:58:55+00:00",
+  "cache": "fresh worker; Windows file cache unmanaged; views serial"
+}

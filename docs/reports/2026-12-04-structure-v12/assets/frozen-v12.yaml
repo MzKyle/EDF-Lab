@@ -1,0 +1,5 @@
+threads: 12
+tile_size: 192
+memory_mib: 0
+intermediate: false
+method: phase

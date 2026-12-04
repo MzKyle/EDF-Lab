@@ -34,6 +34,7 @@ testpaths = ["tests"]
 markers = [
     "native: executes the pinned native focus-stack Windows release",
     "native_v11: executes the locally built PollenEDF-Native Windows Release",
+    "native_v12: executes the locally built PollenEDF-Structure Windows Release",
 ]
 
 [tool.uv]

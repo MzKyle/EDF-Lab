@@ -1,0 +1,55 @@
+{
+  "scope": "development machine and frozen image proxies",
+  "gates": [
+    {
+      "name": "严重结构项",
+      "observed": "0",
+      "status": "通过"
+    },
+    {
+      "name": "新增轮廓、暗谷代理事件",
+      "observed": "0",
+      "status": "通过"
+    },
+    {
+      "name": "反转和邻域",
+      "observed": "中心改善 29.14 级，外壁 HF 相关 +0.0460",
+      "status": "通过"
+    },
+    {
+      "name": "小颗粒幅度",
+      "observed": "开发、留出、覆盖中位收益 +0.0000 / +0.0000 / +0.0000",
+      "status": "未达标"
+    },
+    {
+      "name": "低对比度",
+      "observed": "已做同坐标源片评估，画质提升需独立验证",
+      "status": "待补证"
+    },
+    {
+      "name": "原始分辨率",
+      "observed": "4096 × 3000 全库逐图核验",
+      "status": "通过"
+    },
+    {
+      "name": "纯 CPU 标准栈 P95",
+      "observed": "3.446 / 5.675 秒",
+      "status": "通过"
+    },
+    {
+      "name": "实拍整图回归",
+      "observed": "40",
+      "status": "通过"
+    },
+    {
+      "name": "同进程连续运行",
+      "observed": "121/121",
+      "status": "通过"
+    },
+    {
+      "name": "自动化与固定原生集成",
+      "observed": "pytest 与固定 focus-stack 实跑",
+      "status": "通过"
+    }
+  ]
+}

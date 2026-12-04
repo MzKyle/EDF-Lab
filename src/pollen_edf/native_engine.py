@@ -1,7 +1,7 @@
 """EDF-Lab adapter for the independent Windows x64 PollenEDF-Native DLL and CLI."""
 from __future__ import annotations
 
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
 import hashlib
 import math
 import os
@@ -12,13 +12,16 @@ from tempfile import TemporaryDirectory
 from threading import Lock
 from typing import ClassVar, TYPE_CHECKING
 
+from .dataset import Frame, Stack
 from .engine import FusionRequest, FusionResult, _probe
 from .images import Cancelled, absolute_path, check_cancel, sha256
 from .pollen_engine import PollenEDFEngine
 from .process_runner import log_tail, run_process
+from .records import read_json
 
 if TYPE_CHECKING:
     from .depthmap_engine import DepthMapCapabilities
+    from .structure_engine import StructureCapabilities
 
 
 NATIVE_PRESET = "PollenEDF-Native"
@@ -79,11 +82,11 @@ class NativeEngine:
     def __init__(self, executable: Path | None = None) -> None:
         default = Path(__file__).resolve().parents[2] / "build/pollen-native/engine/bin/pollen-edf-native.exe"
         self.executable = absolute_path(executable or Path(os.environ.get("POLLEN_EDF_NATIVE_EXE", default)))
-        self._capabilities: NativeCapabilities | DepthMapCapabilities | None = None
+        self._capabilities: NativeCapabilities | DepthMapCapabilities | StructureCapabilities | None = None
         self._active = None
         self._lock = Lock()
 
-    def validate_environment(self) -> NativeCapabilities | DepthMapCapabilities:
+    def validate_environment(self) -> NativeCapabilities | DepthMapCapabilities | StructureCapabilities:
         library = self.executable.with_name("pollen_edf_native.dll")
         if os.name != "nt" or not self.executable.is_file() or not library.is_file():
             raise ValueError("需要 Windows x64 PollenEDF-Native EXE 和同目录 DLL。请检查构建目录或 POLLEN_EDF_NATIVE_EXE。")
@@ -102,7 +105,7 @@ class NativeEngine:
                                                 library_hash, identity, help_text)
         return self._capabilities
 
-    def get_capabilities(self) -> NativeCapabilities | DepthMapCapabilities:
+    def get_capabilities(self) -> NativeCapabilities | DepthMapCapabilities | StructureCapabilities:
         return self._capabilities or self.validate_environment()
 
     def _fuse(self, request: FusionRequest) -> FusionResult:
@@ -171,3 +174,32 @@ class NativeEngine:
                             command, caps.version, process.returncode if process else None,
                             "cpu" if process else "unknown", ("Native CPU / OpenCV single-thread operators",) if process else (),
                             files)
+
+
+def native_helicon_fallback(request: FusionRequest, result: FusionResult, executable: Path | None,
+                            stack_id: str) -> FusionResult:
+    if (not executable or result.status not in {"failed", "timed_out"} or request.cancel.is_set()
+            or not request.input_hashes):
+        return result
+    from .helicon import helicon_run
+
+    fallback = request.output_dir / "helicon-fallback"
+    frames = tuple(Frame(path, i + 1, expected_sha256=digest)
+                   for i, (path, digest) in enumerate(zip(request.inputs, request.input_hashes)))
+    if request.progress:
+        request.progress("Helicon B 8/4 回退，复核源片")
+    try:
+        helicon_run(executable.resolve(strict=True), Stack(stack_id, frames), fallback, request.cancel)
+        record = read_json(fallback / "run.json")
+        evidence = {
+            "status": "success",
+            "engine": record["version"],
+            "settings": record["settings"],
+            "output": "helicon-fallback/fused.png",
+            "sha256": record["png"]["sha256"],
+            "record": "helicon-fallback/run.json",
+            "elapsed_s": record["elapsed_s"],
+        }
+    except (OSError, ValueError, RuntimeError, Cancelled) as error:
+        evidence = {"status": "cancelled" if request.cancel.is_set() else "failed", "diagnostic": str(error)}
+    return replace(result, fallback=evidence)

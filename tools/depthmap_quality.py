@@ -40,7 +40,7 @@ def rc_trials(artifacts):
     return {r["view"]: r for r in rows if r["status"] == "success"}
 
 
-def measure_view(root, history, stack, spec, stages, rc):
+def measure_view(root, history, stack, spec, stages, rc, *, additional=()):
     view = stack.id
     hist_file = history_for(history, view, spec["split"])
     hist = read_json(hist_file)
@@ -53,14 +53,10 @@ def measure_view(root, history, stack, spec, stages, rc):
         for name, case in spec["cases"].items():
             raw[name].append(ROI(**case["camera"]).crop(plane).copy())
 
-    def load(i):
-        frame = stack.frames[i]
-        return _load(frame.path, frame.expected_sha256)
-
     measures, cases = {}, {}
     for name, case in spec["cases"].items():
         camera = ROI(**case["camera"])
-        measures[name] = FeatureMeasurement(load, stack, case, camera, np.stack(raw.pop(name)))
+        measures[name] = FeatureMeasurement(stack, case, camera, np.stack(raw.pop(name)))
         previous = hist["cases"][name]
         if previous["camera"] != case["camera"]:
             raise ValueError("Frozen ROI mismatch")
@@ -127,6 +123,10 @@ def measure_view(root, history, stack, spec, stages, rc):
             if run["status"] != "success" or run["input_sha256"] != expected:
                 raise ValueError(f"Invalid trial: {file}")
             evaluate(run["name"], Path(run["output"]), run["sha256"])
+    for name, run in additional:
+        if run["status"] != "success" or run["input_sha256"] != expected:
+            raise ValueError(f"Invalid trial: {view}/{name}")
+        evaluate(name, Path(run["output"]), run["sha256"])
     return {
         "view": view,
         "split": spec["split"],

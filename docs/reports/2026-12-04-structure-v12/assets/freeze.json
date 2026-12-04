@@ -1,0 +1,70 @@
+{
+  "baseline": "98d7fc9568afc6dd707b9bd65c9430da131b47c9",
+  "engine": {
+    "backend": "pollen-structure",
+    "version": "PollenEDF-Structure 1.2.0 / OpenCV 4.14.0 / CPU",
+    "executable": "E:\\Focus_stack\\Pollen-EDF-Lab\\build\\pollen-native\\engine\\bin\\pollen-edf-structure.exe",
+    "identity_sha256": "2134cf6d0e865f8c71114a74b67865b9ae3d78acaf281b3dfd430196c43de24a",
+    "help_text": "Usage: pollen-edf-structure --request PATH | --session | --version | --help\r\nPOLLEN_STRUCTURE_V12 UTF-8 lines: threads, tile size, memory bytes, diagnostics, output,\r\nmethod (detail, bands, phase-fine, phase, phase-soft), SHA256<TAB>path ..."
+  },
+  "options": {
+    "threads": 12,
+    "tile_size": 192,
+    "memory_mib": 0,
+    "intermediate": false,
+    "method": "phase"
+  },
+  "inputs": {
+    "dev": "8b9ceefba400fde7137b7fec70dbd181603d96c5b65db93befa80fd98d1a1a4b",
+    "holdout": "c78d38e1914fc7ba699d3131caeb2c9673ac8b4b0ead1588be77f33303b071e5",
+    "coverage": "a7f9e60480f1e3e54ccc9dabc62c30a5efdf156190255b2bf08cca4f7a059d6a"
+  },
+  "development": [
+    "20250423_000246_v001",
+    "20250423_000246_v004",
+    "20250423_000246_v008",
+    "20250423_000907_v004",
+    "20250423_000907_v009",
+    "20250423_000907_v015"
+  ],
+  "development_directory": "dev-r4",
+  "source_features_sha256": "714c58e97369c1a89252c44841c497efdc29796d066d66e98b7bfd34edcf4f43",
+  "gate": {
+    "minimum_small_pairs": 5,
+    "minimum_d05_gain": 0.01,
+    "minimum_parent_gain": 0.005,
+    "tie": 0.005,
+    "severe_correlation_loss": 0.04,
+    "severe_amplitude_loss": 0.15,
+    "severe_shape_iou_loss": 0.05,
+    "background_rms_increase": 0.065,
+    "near_white_increase": 0.025,
+    "wiener_excursion_increase": 0.4,
+    "reversal_min_gain_luma": 20
+  },
+  "selection_sha256": "c161373036009942edba862bbb22e6e93eba992e3a8ea55aa1a345d6bfdae369",
+  "source_sha256": {
+    "native/src/engine.cpp": "c9dc3418b2444af8cf9b2bb19bab1654e434a2d8a6676ebafb030c2dffb0ff90",
+    "native/src/main.cpp": "1ad78c68fd512efb78f708de7c261458504dc76f8f39373129f8ca440b49a576",
+    "native/CMakeLists.txt": "0f0b1c99140db8c953d76fc536a0377ca9d46f6af222e89917cdc9be5774a13e",
+    "native/structure/focus.cpp": "e59d8ed1cb5a9f2dc4aa3fec250c45bff2a8a4be9e9181ffeffc143737e505bc",
+    "native/structure/fusion.cpp": "70cd60511bd27d6e11e0e0e446814e48d43511b57b013b06572ac536d5157467",
+    "native/structure/structure.hpp": "4b52d1534f22525af31e278167f7370305f5659b8734c464eb249c74eba47a90"
+  },
+  "rule": "Development only. Compare promotion gates, new contours, severe anchors, reversal, and small-particle gain.",
+  "development_promotion_failures": [
+    "small-particle high-frequency amplitude"
+  ],
+  "frozen_at": "2026-12-04T02:40:59+00:00",
+  "parent_freeze": "E:\\Focus_stack\\Pollen-EDF-Lab\\artifacts\\structure-v12-20261204\\freeze.json",
+  "parent_freeze_sha256": "21ebff13c1483d71c7f4466f5c44398a9529801c5bada9958edbcdf3e95be871",
+  "previous_engine": {
+    "backend": "pollen-structure",
+    "version": "PollenEDF-Structure 1.2.0 / OpenCV 4.14.0 / CPU",
+    "executable": "E:\\Focus_stack\\Pollen-EDF-Lab\\build\\pollen-native\\engine\\bin\\pollen-edf-structure.exe",
+    "identity_sha256": "b9db3f1f1d10b14069fe910c81decd05b2514ea5aff185d2957f0c1fc42022f1",
+    "help_text": "Usage: pollen-edf-structure --request PATH | --session | --version | --help\r\nPOLLEN_STRUCTURE_V12 UTF-8 lines: threads, tile size, memory bytes, diagnostics, output,\r\nmethod (detail, bands, phase-fine, phase, phase-soft), SHA256<TAB>path ..."
+  },
+  "engineering_freeze_at": "2026-12-04T02:58:54+00:00",
+  "engineering_change": "Canonical RC07 camera windows. User Tile size controls structure repair scheduling."
+}

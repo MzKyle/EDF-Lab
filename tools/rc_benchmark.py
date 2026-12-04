@@ -199,7 +199,7 @@ def worker(request: Path) -> None:
                 inner = region_between(camera, parent)
                 area = slices(parent)
                 frames = np.asarray(images[:, *area])
-                measure = FeatureMeasurement(load, stack, case, parent, frames)
+                measure = FeatureMeasurement(stack, case, parent, frames)
                 path = folder / "rois" / name
                 path.mkdir(parents=True, exist_ok=True)
                 source = (measure.write_sources(path, frames) if spec["phase"] in {"texture-ablation", "regression"}

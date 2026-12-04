@@ -13,6 +13,10 @@ from .depthmap_engine import DEPTH_PRESETS, DepthMapOptions, depth_config
 from .pollen_algorithm import PollenEDFOptions
 from .rc_engine import RC_PRESET, load_rc_config
 from .sampling import SampleSpec
+from .structure_engine import STRUCTURE_PRESETS, StructureOptions, structure_config
+
+
+NATIVE_CONFIGS = {**dict.fromkeys(DEPTH_PRESETS, depth_config), **dict.fromkeys(STRUCTURE_PRESETS, structure_config)}
 
 
 def combo(options: list[tuple[str, object]]) -> QComboBox:
@@ -26,7 +30,7 @@ class Parameters(QWidget):
     def __init__(self, timeout_s: float, parent=None):
         super().__init__(parent)
         self.capabilities: EngineCapabilities | None = None
-        self.preset = combo([(key, key) for key in (*PRESETS, *POLLEN_PRESETS, *NATIVE_PRESETS, *DEPTH_PRESETS)])
+        self.preset = combo([(key, key) for key in (*PRESETS, *POLLEN_PRESETS, *NATIVE_PRESETS, *NATIVE_CONFIGS)])
         self.alignment = combo([("相邻帧", "default"), ("全局参考帧", "global"), ("关闭", "none")])
         self.crop = combo([("自动裁剪", "auto"), ("保留输入大小", "keep-size"), ("保留外推边界", "none")])
         self.acceleration = combo([("引擎默认", "auto"), ("强制 CPU", "cpu"), ("请求 OpenCL", "opencl")])
@@ -135,14 +139,15 @@ class Parameters(QWidget):
         name = self.preset.currentData()
         if self._config_preset:
             self._config_paths[self._config_preset] = self.rc_config.text()
-        self._config_preset = name if name == RC_PRESET or name in DEPTH_PRESETS else None
-        self.rc_row.setVisible(name == RC_PRESET or name in DEPTH_PRESETS)
-        self.rc_label.setVisible(name == RC_PRESET or name in DEPTH_PRESETS)
-        self.rc_label.setText("深度图参数" if name in DEPTH_PRESETS else "RC 参数")
+        self._config_preset = name if name == RC_PRESET or name in NATIVE_CONFIGS else None
+        self.rc_row.setVisible(self._config_preset is not None)
+        self.rc_label.setVisible(self._config_preset is not None)
+        labels = {**dict.fromkeys(DEPTH_PRESETS, "深度图参数"), **dict.fromkeys(STRUCTURE_PRESETS, "V1.2 实验参数")}
+        self.rc_label.setText(labels.get(name, "RC 参数"))
         pollen = self.is_pollen()
         base = EngineOptions(**PRESETS.get(name, {}))
         selected = trials_for([name])[0].options
-        self.depth.setEnabled(name != NATIVE_PRESET and name not in DEPTH_PRESETS)
+        self.depth.setEnabled(name != NATIVE_PRESET and name not in NATIVE_CONFIGS)
         for name in ("alignment", "crop", "acceleration", "consistency"):
             widget = getattr(self, name)
             widget.setCurrentIndex(widget.findData(getattr(base, name)))
@@ -161,9 +166,10 @@ class Parameters(QWidget):
         self._align_fields()
 
     def _load_depth_controls(self, path: str) -> None:
-        if path and self.preset.currentData() in DEPTH_PRESETS:
+        load = NATIVE_CONFIGS.get(self.preset.currentData())
+        if path and load:
             try:
-                options = depth_config(Path(path))
+                options = load(Path(path))
             except ValueError:
                 return  # The full validation message is shown when starting a trial.
             if "threads" in options:
@@ -177,12 +183,14 @@ class Parameters(QWidget):
             self.rc_config.setText(path)
 
     def is_pollen(self) -> bool:
-        return self.preset.currentData() in (*POLLEN_PRESETS, *NATIVE_PRESETS, *DEPTH_PRESETS)
+        return self.preset.currentData() in (*POLLEN_PRESETS, *NATIVE_PRESETS, *NATIVE_CONFIGS)
 
     def preset_family(self) -> dict:
         name = self.preset.currentData()
         if name in DEPTH_PRESETS:
             return DEPTH_PRESETS
+        if name in STRUCTURE_PRESETS:
+            return STRUCTURE_PRESETS
         if name in NATIVE_PRESETS:
             return NATIVE_PRESETS
         return POLLEN_PRESETS if name in POLLEN_PRESETS else PRESETS
@@ -246,6 +254,11 @@ class Parameters(QWidget):
                 values = depth_config(Path(path)) if path else {}
                 return DepthMapOptions(**{**DEPTH_PRESETS[name], **values, "threads": threads,
                                           "intermediate": self.intermediate.isChecked()})
+            if name in STRUCTURE_PRESETS:
+                path = self.rc_config.text().strip()
+                values = structure_config(Path(path)) if path else {}
+                return StructureOptions(**{**STRUCTURE_PRESETS[name], **values, "threads": threads,
+                                           "intermediate": self.intermediate.isChecked()})
             base = POLLEN_PRESETS[name]
             if name == RC_PRESET and self.rc_config.text().strip():
                 path = Path(self.rc_config.text().strip())

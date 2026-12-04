@@ -123,7 +123,7 @@ def _edge_stats(profile: dict, output: np.ndarray) -> dict:
 
 
 class FeatureMeasurement:
-    def __init__(self, load, stack, case: dict, outer: ROI, windows: np.ndarray):
+    def __init__(self, stack, case: dict, outer: ROI, windows: np.ndarray):
         self.case = case
         camera = ROI(**case["camera"])
         self.local = region_between(camera, outer)
@@ -136,7 +136,8 @@ class FeatureMeasurement:
             roi = region_between(ROI(**point["camera"]), camera)
             if not roi.fits(camera.width, camera.height):
                 continue
-            sample = gray(load(point["layer"])[slices(ROI(**point["camera"]))])
+            at = region_between(ROI(**point["camera"]), outer)
+            sample = gray(windows[point["layer"]][slices(at)])
             self.points.append((point, roi, sample, _bands(sample), _profile(sample)))
         self.stack = stack
 

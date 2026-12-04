@@ -65,6 +65,8 @@ V0.4 新增实验预设 `PollenEDF-DetailPreserve`。GUI 和 CLI 可直接选择
 
 `PollenEDF-DepthMap-Native` 和 `PollenEDF-DepthMap-Hybrid` 为独立的深度图研究引擎。冻结候选使用 DM04 普通 Top-K 和 DH02 独立峰局部多尺度。两者在开发机上达到 50 层整图端到端 P95 约 2.15 秒，短栈双暗谷和反转问题仍使两者未过画质门槛。使用与 RC07 原生移植相同的构建脚本即可生成 `pollen-edf-depthmap.exe`。GUI 的“深度图参数”和 CLI 的 `--depthmap-config` 接受报告随附的同一份 YAML。 [实拍报告](docs/reports/2026-12-03-depthmap/README.md) · [离线 HTML](docs/reports/2026-12-03-depthmap/report.html)
 
+`PollenEDF-Structure-V1.2` 是基于 RC07-native 的结构保真实验预设。CLI 用 `--structure-config` 加载冻结方案。GUI 通过同名预设与同一 YAML 导出候选、相位风险、置信度和融合权重。 [V1.2 实拍报告](docs/reports/2026-12-04-structure-v12/README.md) · [离线 HTML](docs/reports/2026-12-04-structure-v12/report.html) · [实验配置](configs/structure-v12/frozen.yaml)
+
 以下命令使用固定的原生 focus-stack。
 
 ```powershell

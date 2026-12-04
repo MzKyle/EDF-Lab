@@ -19,6 +19,7 @@ from .process_runner import Progress, log_tail, run_process
 if TYPE_CHECKING:
     from .depthmap_engine import DepthMapCapabilities
     from .native_engine import NativeCapabilities, NativeOptions
+    from .structure_engine import StructureCapabilities
     from .pollen_algorithm import PollenEDFOptions
     from .pollen_engine import PollenEDFCapabilities
 
@@ -137,11 +138,14 @@ class FusionResult:
     acceleration_evidence: tuple[str, ...]
     files: dict = field(default_factory=dict)
     fallback: dict | None = None
+    confidence: Path | None = None
 
 
 class FusionEngine(Protocol):
-    def validate_environment(self) -> EngineCapabilities | PollenEDFCapabilities | NativeCapabilities | DepthMapCapabilities: ...
-    def get_capabilities(self) -> EngineCapabilities | PollenEDFCapabilities | NativeCapabilities | DepthMapCapabilities: ...
+    def validate_environment(self) -> (EngineCapabilities | PollenEDFCapabilities | NativeCapabilities |
+                                       DepthMapCapabilities | StructureCapabilities): ...
+    def get_capabilities(self) -> (EngineCapabilities | PollenEDFCapabilities | NativeCapabilities |
+                                  DepthMapCapabilities | StructureCapabilities): ...
     def fuse(self, request: FusionRequest) -> FusionResult: ...
     def cancel(self) -> None: ...
 

@@ -1,5 +1,8 @@
 #include "pipeline.hpp"
 #include "workers.hpp"
+#ifdef POLLEN_STRUCTURE_V12
+#include "../structure/structure.hpp"
+#endif
 
 #include <windows.h>
 #include <psapi.h>
@@ -83,7 +86,11 @@ private:
     bool committed_ = false;
 };
 
-void fuse(const PollenEdfRequestV1 &request, PollenEdfResultV1 &result, const fs::path &root) {
+void fuse(const PollenEdfRequestV1 &request, PollenEdfResultV1 &result, const fs::path &root
+#ifdef POLLEN_STRUCTURE_V12
+          , structure::Method method, structure::Stats *structure_stats
+#endif
+) {
     static std::once_flag settings;
     std::call_once(settings, [] {
         cv::setNumThreads(1);
@@ -108,14 +115,35 @@ void fuse(const PollenEdfRequestV1 &request, PollenEdfResultV1 &result, const fs
     if (pixels * count * 4 > budget)
         throw std::invalid_argument("Decoded stack exceeds the memory budget");
     const int tile_size = int(request.tile_size), levels = level_count(size);
-    const auto tiles = partition(size, tile_size, levels);
+#ifdef POLLEN_STRUCTURE_V12
+    // Retain the RC07 reference's camera windows. Its floating-point
+    // rounding can vary by one code value when a pyramid window changes.
+    const int baseline_tile_size = structure_stats ? 192 : tile_size;
+    const auto structure_tiles = structure_stats && tile_size != baseline_tile_size
+        ? partition(size, tile_size, levels) : std::vector<Tile>();
+#else
+    const int baseline_tile_size = tile_size;
+#endif
+    const auto tiles = partition(size, baseline_tile_size, levels);
     Coarse coarse(size, int(count));
     const uint64_t grid_pixels = area(coarse.grid);
-    const uint64_t resident = 64 * mib + pixels * (count * 4 + (request.diagnostics ? 10 : 5)) +
+    uint64_t resident = 64 * mib + pixels * (count * 4 + (request.diagnostics ? 10 : 5)) +
         grid_pixels * (count * 2 + 32);
     const uint64_t input_scratch = 96 * mib + pixels * 8 + grid_pixels * 44;
-    const uint64_t work_area = area({std::min(size.width, tile_size + 64), std::min(size.height, tile_size + 64)});
-    const uint64_t tile_scratch = 4 * mib + work_area * (128 + count * 5);
+    const uint64_t work_area = area({std::min(size.width, baseline_tile_size + 64),
+                                    std::min(size.height, baseline_tile_size + 64)});
+    uint64_t tile_scratch = 4 * mib + work_area * (128 + count * 5);
+#ifdef POLLEN_STRUCTURE_V12
+    structure::Maps structure_maps;
+    if (structure_stats) {
+        resident += pixels * (4 + (request.diagnostics ? structure::diagnostic_bytes : 0));
+        // The baseline worker's thread-local score storage is retained until
+        // the shared pool exits. Reserve the structure pass on top of it.
+        const uint64_t structure_area = area({std::min(size.width, tile_size + 64),
+                                              std::min(size.height, tile_size + 64)});
+        tile_scratch += 384 * 1024 + structure_area * (request.diagnostics ? 48 : 30);
+    }
+#endif
     if (budget <= resident || budget - resident < std::max(input_scratch, tile_scratch))
         throw std::invalid_argument("Memory budget is too small for one worker");
     const auto input_workers = std::min<uint64_t>({request.threads, count, (budget - resident) / input_scratch});
@@ -184,6 +212,14 @@ void fuse(const PollenEdfRequestV1 &request, PollenEdfResultV1 &result, const fs
             fuse_tile(stack, coarse, tiles[i], levels, output, request.diagnostics ? &maps : nullptr, totals[worker]);
         });
         result.tile_wall_seconds = seconds(phase);
+#ifdef POLLEN_STRUCTURE_V12
+        if (structure_stats) {
+            checkpoint(request, "signed axial candidates and structure reconstruction");
+            const auto &work = structure_tiles.empty() ? tiles : structure_tiles;
+            structure::apply(stack, coarse, work, pool, tile_workers, method, output,
+                             request.diagnostics ? &structure_maps : nullptr, *structure_stats);
+        }
+#endif
         for (const auto &stats : totals)
             accumulate(result, stats);
     }
@@ -200,6 +236,20 @@ void fuse(const PollenEdfRequestV1 &request, PollenEdfResultV1 &result, const fs
         files.write("focus-confidence.png", maps.confidence);
         files.write("detail-weight.png", maps.detail);
         files.write("native-support.png", maps.active);
+#ifdef POLLEN_STRUCTURE_V12
+        if (structure_stats) {
+            files.write("structure-conventional.png", structure_maps.conventional);
+            files.write("structure-high-source.png", structure_maps.high);
+            files.write("structure-mid-source.png", structure_maps.mid);
+            files.write("structure-bright-source.png", structure_maps.bright);
+            files.write("structure-dark-source.png", structure_maps.dark);
+            files.write("structure-endpoint.png", structure_maps.endpoint);
+            files.write("structure-risk.png", structure_maps.risk);
+            files.write("structure-high-weight.png", structure_maps.high_weight);
+            files.write("structure-mid-weight.png", structure_maps.mid_weight);
+            files.write("structure-low-weight.png", structure_maps.phase_weight);
+        }
+#endif
     }
     files.commit();
     result.phase_seconds[POLLEN_ENCODE] = io[POLLEN_ENCODE];
@@ -239,8 +289,12 @@ const char *__cdecl pollen_edf_build_info() {
     }
 }
 
-int __cdecl pollen_edf_fuse_v1(const PollenEdfRequestV1 *request, PollenEdfResultV1 *result,
-                             char *error, size_t capacity) {
+namespace {
+int dispatch(const PollenEdfRequestV1 *request, PollenEdfResultV1 *result, char *error, size_t capacity
+#ifdef POLLEN_STRUCTURE_V12
+             , pollen::structure::Method method, pollen::structure::Stats *structure_stats
+#endif
+) {
     const auto fail = [&](PollenEdfStatus code, const char *message) {
         if (error && capacity) {
             const size_t bytes = std::min(capacity - 1, std::strlen(message));
@@ -263,7 +317,11 @@ int __cdecl pollen_edf_fuse_v1(const PollenEdfRequestV1 *request, PollenEdfResul
         const auto root = std::filesystem::u8path(request->output_dir_utf8);
         if (!std::filesystem::is_directory(root) || !std::filesystem::is_empty(root))
             return fail(POLLEN_EDF_INVALID, "Use an existing empty output directory");
-        pollen::fuse(*request, *result, root);
+        pollen::fuse(*request, *result, root
+#ifdef POLLEN_STRUCTURE_V12
+                     , method, structure_stats
+#endif
+        );
         const auto memory = pollen::memory_counters();
         result->peak_rss_bytes = memory.PeakWorkingSetSize;
         result->rss_after_bytes = memory.WorkingSetSize;
@@ -278,3 +336,21 @@ int __cdecl pollen_edf_fuse_v1(const PollenEdfRequestV1 *request, PollenEdfResul
         return fail(POLLEN_EDF_FAILED, "Unknown native fusion error");
     }
 }
+} // namespace
+
+int __cdecl pollen_edf_fuse_v1(const PollenEdfRequestV1 *request, PollenEdfResultV1 *result,
+                             char *error, size_t capacity) {
+    return dispatch(request, result, error, capacity
+#ifdef POLLEN_STRUCTURE_V12
+                    , pollen::structure::Method::detail, nullptr
+#endif
+    );
+}
+
+#ifdef POLLEN_STRUCTURE_V12
+int pollen::structure::fuse_v12(const PollenEdfRequestV1 *request, PollenEdfResultV1 *result, Method method,
+                               Stats &stats, char *error, size_t capacity) {
+    stats = {};
+    return dispatch(request, result, error, capacity, method, &stats);
+}
+#endif

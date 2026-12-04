@@ -1,4 +1,7 @@
 #include "pollen_edf_native.h"
+#ifdef POLLEN_STRUCTURE_V12
+#include "../structure/structure.hpp"
+#endif
 
 #include <array>
 #include <charconv>
@@ -8,6 +11,7 @@
 #include <iostream>
 #include <stdexcept>
 #include <string>
+#include <string_view>
 #include <vector>
 
 namespace {
@@ -38,7 +42,11 @@ int __cdecl progress(void *, const char *phase) {
     return 0;
 }
 
-void stats(const fs::path &output, const PollenEdfResultV1 &data, uint32_t count, uint32_t extent) {
+void stats(const fs::path &output, const PollenEdfResultV1 &data, uint32_t count, uint32_t extent
+#ifdef POLLEN_STRUCTURE_V12
+           , pollen::structure::Method method, const pollen::structure::Stats &structure
+#endif
+) {
     static constexpr std::array<const char *, POLLEN_STAGE_COUNT> names = {
         "read", "hash", "decode", "grayscale", "coarse_score", "coarse_selection",
         "coarse_weights", "structure_scan", "native_score", "weight_interpolation_normalization",
@@ -76,7 +84,24 @@ void stats(const fs::path &output, const PollenEdfResultV1 &data, uint32_t count
             stream << ',';
         stream << "\n    \"" << names[i] << "\": " << data.phase_seconds[i];
     }
-    stream << "\n  }\n}\n";
+    stream << "\n  }";
+#ifdef POLLEN_STRUCTURE_V12
+    stream << ",\n  \"structure\": {"
+           << "\n    \"method\": \"" << pollen::structure::method_name(method) << "\","
+           << "\n    \"baseline_tile_size\": 192,"
+           << "\n    \"structure_tiles\": " << structure.tiles << ','
+           << "\n    \"wall_s\": " << structure.wall << ','
+           << "\n    \"focus_task_s\": " << structure.focus << ','
+           << "\n    \"reconstruction_task_s\": " << structure.reconstruction << ','
+           << "\n    \"tile_anchor_visits\": " << structure.anchors << ','
+           << "\n    \"detail_anchor_visits\": " << structure.detail_anchors << ','
+           << "\n    \"phase_anchor_visits\": " << structure.phase_anchors << ','
+           << "\n    \"endpoint_anchor_visits\": " << structure.endpoint_anchors << ','
+           << "\n    \"geometry_veto_visits\": " << structure.geometry_vetoes << ','
+           << "\n    \"tested_plane_anchor_visits\": " << structure.tested_planes << ','
+           << "\n    \"changed_pixels\": " << structure.changed << "\n  }";
+#endif
+    stream << "\n}\n";
     stream.close();
     if (!stream)
         throw std::runtime_error("Could not save stages.json");
@@ -84,7 +109,12 @@ void stats(const fs::path &output, const PollenEdfResultV1 &data, uint32_t count
 
 int run(const fs::path &spec) {
     std::ifstream input(spec, std::ios::binary);
-    if (line(input) != "POLLEN_EDF_V1")
+#ifdef POLLEN_STRUCTURE_V12
+    const std::string_view protocol = "POLLEN_STRUCTURE_V12";
+#else
+    const std::string_view protocol = "POLLEN_EDF_V1";
+#endif
+    if (line(input) != protocol)
         throw std::invalid_argument("Unknown request format");
     PollenEdfRequestV1 request{};
     request.struct_size = sizeof(request);
@@ -94,6 +124,9 @@ int run(const fs::path &spec) {
     request.memory_budget = number<uint64_t>(input);
     request.diagnostics = number<uint32_t>(input);
     const auto output = line(input);
+#ifdef POLLEN_STRUCTURE_V12
+    const auto method = pollen::structure::method_from_string(line(input));
+#endif
     request.output_dir_utf8 = output.c_str();
     request.progress = progress;
     std::vector<std::string> paths, hashes;
@@ -114,13 +147,22 @@ int run(const fs::path &spec) {
     PollenEdfResultV1 result{};
     result.struct_size = sizeof(result);
     std::array<char, 4096> error{};
+#ifdef POLLEN_STRUCTURE_V12
+    pollen::structure::Stats structure;
+    const auto status = pollen::structure::fuse_v12(&request, &result, method, structure, error.data(), error.size());
+#else
     std::cout << pollen_edf_build_info() << std::endl;
     const auto status = pollen_edf_fuse_v1(&request, &result, error.data(), error.size());
+#endif
     if (status != POLLEN_EDF_OK) {
         std::cerr << error.data() << '\n';
         return status;
     }
-    stats(fs::u8path(output) / "stages.json", result, request.frame_count, request.tile_size);
+    stats(fs::u8path(output) / "stages.json", result, request.frame_count, request.tile_size
+#ifdef POLLEN_STRUCTURE_V12
+          , method, structure
+#endif
+    );
     return 0;
 }
 } // namespace
@@ -128,15 +170,39 @@ int run(const fs::path &spec) {
 int wmain(int argc, wchar_t **argv) {
     try {
         if (argc == 2 && std::wstring(argv[1]) == L"--version") {
+#ifdef POLLEN_STRUCTURE_V12
+            std::cout << "PollenEDF-Structure 1.2.0 / OpenCV " << CV_VERSION << " / CPU\n";
+#else
             std::cout << pollen_edf_build_info() << "\nABI " << pollen_edf_abi_version() << '\n';
+#endif
             return 0;
         }
         if (argc == 3 && std::wstring(argv[1]) == L"--request")
             return run(argv[2]);
+#ifdef POLLEN_STRUCTURE_V12
+        if (argc == 2 && std::wstring(argv[1]) == L"--session") {
+            std::string spec;
+            while (std::getline(std::cin, spec)) {
+                if (!spec.empty() && spec.back() == '\r')
+                    spec.pop_back();
+                if (spec.empty())
+                    break;
+                const int status = run(fs::u8path(spec));
+                std::cout << "REQUEST_COMPLETE " << status << std::endl;
+                if (status != 0)
+                    return status;
+            }
+            return 0;
+        }
+        std::cout << "Usage: pollen-edf-structure --request PATH | --session | --version | --help\n"
+                  << "POLLEN_STRUCTURE_V12 UTF-8 lines: threads, tile size, memory bytes, diagnostics, output,\n"
+                  << "method (detail, bands, phase-fine, phase, phase-soft), SHA256<TAB>path ...\n";
+#else
         std::cout << "Usage: pollen-edf-native --request PATH | --version | --help\n"
                   << "UTF-8 request: POLLEN_EDF_V1, threads, tile size, memory bytes (0=auto),\n"
                   << "diagnostics (0 or 1), output directory, and ordered SHA256<TAB>path entries.\n"
                   << "Use one item per line and an empty hash field for an unverified input.\n";
+#endif
         return argc == 2 && std::wstring(argv[1]) == L"--help" ? 0 : POLLEN_EDF_INVALID;
     } catch (const std::exception &exception) {
         std::cerr << exception.what() << '\n';

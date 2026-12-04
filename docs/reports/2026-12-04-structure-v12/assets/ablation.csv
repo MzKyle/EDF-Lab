@@ -1,0 +1,21 @@
+﻿series,variant,severe,new_contour,reversal_gain,surround_fixed_hf,small_hf_gain,conditions
+dev,detail,0,0,0.0,0.0,0.0,"small-particle high-frequency amplitude, reversal luma error"
+dev,bands,0,0,0.0,0.0,0.0,"small-particle high-frequency amplitude, reversal luma error"
+dev,phase-fine,0,0,0.0,0.0,0.0,"small-particle high-frequency amplitude, reversal luma error"
+dev,phase,0,0,0.0,0.0,0.0,"small-particle high-frequency amplitude, reversal luma error"
+dev,phase-soft,0,0,0.0,0.0,0.0,"small-particle high-frequency amplitude, reversal luma error"
+dev-r2,detail,0,0,0.0,0.0,0.0,"small-particle high-frequency amplitude, reversal luma error"
+dev-r2,bands,0,0,0.0,0.0,0.0,"small-particle high-frequency amplitude, reversal luma error"
+dev-r2,phase-fine,0,0,3.5220794677734375,0.023316792224265526,0.0,"small-particle high-frequency amplitude, reversal luma error"
+dev-r2,phase,1,0,47.578704833984375,-0.18533019233918852,0.0,"severe ROI degradation, small-particle high-frequency amplitude, reversal surrounding wall"
+dev-r2,phase-soft,1,0,24.43524169921875,-0.0788908126090081,0.0,"severe ROI degradation, small-particle high-frequency amplitude, reversal surrounding wall"
+dev-r3,detail,0,0,0.0,0.0,0.0,"small-particle high-frequency amplitude, reversal luma error"
+dev-r3,bands,0,0,0.0,0.0,0.0,"small-particle high-frequency amplitude, reversal luma error"
+dev-r3,phase-fine,0,0,3.5220794677734375,0.023316792224265526,0.0,"small-particle high-frequency amplitude, reversal luma error"
+dev-r3,phase,1,0,37.637542724609375,0.053049368883962944,0.0,"severe ROI degradation, small-particle high-frequency amplitude"
+dev-r3,phase-soft,1,0,22.092819213867188,0.039682711992999664,0.0,"severe ROI degradation, small-particle high-frequency amplitude"
+dev-r4,detail,0,0,0.0,8.062932279395696e-06,0.0,"small-particle high-frequency amplitude, reversal luma error"
+dev-r4,bands,0,0,0.0,8.062932279395696e-06,0.0,"small-particle high-frequency amplitude, reversal luma error"
+dev-r4,phase-fine,0,0,3.5220794677734375,0.023324420387055844,0.0,"small-particle high-frequency amplitude, reversal luma error"
+dev-r4,phase,0,0,29.138214111328125,0.04600075507849888,0.0,small-particle high-frequency amplitude
+dev-r4,phase-soft,0,0,20.566116333007812,0.04046253125707322,0.0,small-particle high-frequency amplitude

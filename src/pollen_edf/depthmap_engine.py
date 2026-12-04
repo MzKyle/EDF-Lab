@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from dataclasses import asdict, dataclass, fields, replace
+from dataclasses import asdict, dataclass, fields
 import os
 from pathlib import Path
 from typing import ClassVar
@@ -10,10 +10,8 @@ from typing import ClassVar
 import yaml
 
 from .engine import _probe
-from .dataset import Frame, Stack
-from .images import Cancelled, sha256
-from .native_engine import NativeEngine, NativeOptions
-from .records import read_json
+from .images import sha256
+from .native_engine import NativeEngine, NativeOptions, native_helicon_fallback
 
 DEPTH_BACKEND = "pollen-depthmap"
 DEPTH_NATIVE = "PollenEDF-DepthMap-Native"
@@ -119,46 +117,7 @@ class DepthMapEngine(NativeEngine):
         self.helicon_fallback = helicon_fallback
 
     def _fuse(self, request):
-        result = super()._fuse(request)
-        if (
-            not self.helicon_fallback
-            or result.status not in {"failed", "timed_out"}
-            or request.cancel.is_set()
-            or not request.input_hashes
-        ):
-            return result
-        from .helicon import helicon_run
-
-        fallback = request.output_dir / "helicon-fallback"
-        frames = tuple(
-            Frame(path, i + 1, expected_sha256=digest)
-            for i, (path, digest) in enumerate(zip(request.inputs, request.input_hashes))
-        )
-        if request.progress:
-            request.progress("Helicon B 8/4 回退，复核源片")
-        try:
-            helicon_run(
-                self.helicon_fallback.resolve(strict=True),
-                Stack("depthmap-fallback", frames),
-                fallback,
-                request.cancel,
-            )
-            record = read_json(fallback / "run.json")
-            evidence = {
-                "status": "success",
-                "engine": record["version"],
-                "settings": record["settings"],
-                "output": "helicon-fallback/fused.png",
-                "sha256": record["png"]["sha256"],
-                "record": "helicon-fallback/run.json",
-                "elapsed_s": record["elapsed_s"],
-            }
-        except (OSError, ValueError, RuntimeError, Cancelled) as error:
-            evidence = {
-                "status": "cancelled" if request.cancel.is_set() else "failed",
-                "diagnostic": str(error),
-            }
-        return replace(result, fallback=evidence)
+        return native_helicon_fallback(request, super()._fuse(request), self.helicon_fallback, "depthmap-fallback")
 
     def validate_environment(self) -> DepthMapCapabilities:
         if not self.executable.is_file():

@@ -1,0 +1,208 @@
+{
+  "focus_stack": {
+    "version": "1.3-42-g0cd289e",
+    "commit": "0cd289e224fe24aead5b146faeaa46950775f346",
+    "binary_sha256": "e256176d70bec54bb51a448b2adc452e7f49d21bc5042b40689a3257bbfdee9e",
+    "source_sha256": "5c9b6141d29796b6ea8518b62798d153a0e51fb205dcd1030b98883632c9f05e",
+    "options": [
+      "--3dview",
+      "--3dviewpoint",
+      "--align-keep-size",
+      "--align-only",
+      "--batchsize",
+      "--consistency",
+      "--denoise",
+      "--depthmap",
+      "--depthmap-smooth-xy",
+      "--depthmap-smooth-z",
+      "--depthmap-threshold",
+      "--full-resolution-align",
+      "--global-align",
+      "--halo-radius",
+      "--jpgquality",
+      "--no-align",
+      "--no-contrast",
+      "--no-opencl",
+      "--no-transform",
+      "--no-whitebalance",
+      "--nocrop",
+      "--opencv-version",
+      "--output",
+      "--reference",
+      "--remove-bg",
+      "--save-steps",
+      "--threads",
+      "--verbose",
+      "--version",
+      "--wait-images"
+    ],
+    "help_sha256": "21a9c8bba919827d72b2eafc3e04719e2aced82e02fcbbeae0cf249d0d9898cd"
+  },
+  "rc07_native": {
+    "backend": "pollen-native",
+    "version": "PollenEDF-Native 1.1.0 | OpenCV 4.14.0 | CPU SSE SSE2 *AVX2",
+    "executable": "E:\\Focus_stack\\Pollen-EDF-Lab\\artifacts\\production-native-v11-20261202\\release\\bin\\pollen-edf-native.exe",
+    "library": "E:\\Focus_stack\\Pollen-EDF-Lab\\artifacts\\production-native-v11-20261202\\release\\bin\\pollen_edf_native.dll",
+    "exe_sha256": "80fd2842133853859fee113f3e671ef91c54bd297c82588ac3520c823c3b00c4",
+    "dll_sha256": "724f5813268c8c0edbbe8370cbc67d7eaaa89173ee0cd2b6c7482dd34358349f",
+    "identity_sha256": "4547c30a20e9a7094396ac1b5de4218bd0e06fe5b5ef7109186b973503b9379e",
+    "help_text": "Usage: pollen-edf-native --request PATH | --version | --help\r\nUTF-8 request: POLLEN_EDF_V1, threads, tile size, memory bytes (0=auto),\r\ndiagnostics (0 or 1), output directory, and ordered SHA256<TAB>path entries.\r\nUse one item per line and an empty hash field for an unverified input.",
+    "abi": 1
+  },
+  "v12": {
+    "backend": "pollen-structure",
+    "version": "PollenEDF-Structure 1.2.0 / OpenCV 4.14.0 / CPU",
+    "executable": "E:\\Focus_stack\\Pollen-EDF-Lab\\build\\pollen-native\\engine\\bin\\pollen-edf-structure.exe",
+    "identity_sha256": "2134cf6d0e865f8c71114a74b67865b9ae3d78acaf281b3dfd430196c43de24a",
+    "help_text": "Usage: pollen-edf-structure --request PATH | --session | --version | --help\r\nPOLLEN_STRUCTURE_V12 UTF-8 lines: threads, tile size, memory bytes, diagnostics, output,\r\nmethod (detail, bands, phase-fine, phase, phase-soft), SHA256<TAB>path ..."
+  },
+  "cli": {
+    "manifest": "E:\\Focus_stack\\Pollen-EDF-Lab\\artifacts\\structure-v12-20261204\\final\\qa\\lab\\experiment_20261204T031440Z_69beb2c5\\manifest.json",
+    "manifest_sha256": "b6959b4bb32b19bcc1a26ab9f57ff430320293bc56f7fafe455c51bb74d6005c",
+    "preset": "PollenEDF-Structure-V1.2",
+    "status": "success",
+    "files": {
+      "fused.png": {
+        "width": 4096,
+        "height": 3000,
+        "size_bytes": 13283209,
+        "sha256": "7baf60205b1aa150b18c9b3badd491a9d2cdd1495be40560b6b40030c22cc809"
+      },
+      "focus-index.png": {
+        "width": 4096,
+        "height": 3000,
+        "size_bytes": 2656379,
+        "sha256": "193a9af369e0cbc84b6711eca4a4119a413dfe87653b7aae58c77b183b3b974b"
+      },
+      "focus-confidence.png": {
+        "width": 4096,
+        "height": 3000,
+        "size_bytes": 4931507,
+        "sha256": "bd0d2b943c5de978f7156c39093eb51d33ab988c8c9adaf12df5855c24323128"
+      },
+      "detail-weight.png": {
+        "width": 4096,
+        "height": 3000,
+        "size_bytes": 4584325,
+        "sha256": "101ce366cfc9748919e8b2a6fc3874ff999d2d5f471252fdc3bf68ac320a1626"
+      },
+      "native-support.png": {
+        "width": 4096,
+        "height": 3000,
+        "size_bytes": 776699,
+        "sha256": "28c7f67fb63d406eec4f1c3b0dd152c1f8b2fea378308cfbde2801026c19ca6d"
+      },
+      "structure-conventional.png": {
+        "width": 4096,
+        "height": 3000,
+        "size_bytes": 427257,
+        "sha256": "a9c3cb5530f212bf0fe917543af8570268633fde6e5fdc35995e0adbcd5b69be"
+      },
+      "structure-high-source.png": {
+        "width": 4096,
+        "height": 3000,
+        "size_bytes": 409507,
+        "sha256": "7142ec2a28bab67f656f31efbd837963fb9311213b5bfffdb08069e3ea318f62"
+      },
+      "structure-mid-source.png": {
+        "width": 4096,
+        "height": 3000,
+        "size_bytes": 387705,
+        "sha256": "a3130971019fbaa08c7374fff03fd2938271a82ec9ed95567ba882ed525707e9"
+      },
+      "structure-bright-source.png": {
+        "width": 4096,
+        "height": 3000,
+        "size_bytes": 152559,
+        "sha256": "1faeaa9e44463912adff84ffffdf7c567ffde3965f5616ab9bc28fd85172dbc2"
+      },
+      "structure-dark-source.png": {
+        "width": 4096,
+        "height": 3000,
+        "size_bytes": 112653,
+        "sha256": "a9f6555d33f262d0dd4bc381c704ae27926b5876b10b6d6dd235db64a27ecd61"
+      },
+      "structure-endpoint.png": {
+        "width": 4096,
+        "height": 3000,
+        "size_bytes": 167601,
+        "sha256": "7c6c04bd6c14c46cf08af55d7a786ca5a42b337d14b21148ad8f9f7abc10a049"
+      },
+      "structure-risk.png": {
+        "width": 4096,
+        "height": 3000,
+        "size_bytes": 53971,
+        "sha256": "11ef1800b6b60e6577964df58b053577be2703d3fbe1a7e42d55cb8e74ed9370"
+      },
+      "structure-high-weight.png": {
+        "width": 4096,
+        "height": 3000,
+        "size_bytes": 323425,
+        "sha256": "44618e90e85f005e64f75890b7ffc4996acecf8ab6004a0aeafdd85434da3b49"
+      },
+      "structure-mid-weight.png": {
+        "width": 4096,
+        "height": 3000,
+        "size_bytes": 134834,
+        "sha256": "acb4c43c0aa32bef1292cda9dcb7f8416d1c19436b13de5b596746629ae9cc95"
+      },
+      "structure-low-weight.png": {
+        "width": 4096,
+        "height": 3000,
+        "size_bytes": 55886,
+        "sha256": "d7bb73fbb5524925cabe4ce750d16d3fb8fbc7dd41f1c8912d0804b962fce775"
+      },
+      "stages.json": {
+        "sha256": "9aaf238aba57dfb514766ccee38c6ce5e2bd25dd75e664546c6a143a5d1a5ccf",
+        "size_bytes": 1660
+      }
+    },
+    "fallback": null,
+    "end_to_end_s": 4.706587000051513
+  },
+  "forced_timeout": {
+    "manifest": "E:\\Focus_stack\\Pollen-EDF-Lab\\artifacts\\structure-v12-20261204\\final\\qa\\fallback\\experiment_20261204T031446Z_3d63654e\\manifest.json",
+    "manifest_sha256": "398cb4fe42a6d6f2535e9414893946f30f13f4b3112b055b929ae9817ee49f59",
+    "preset": "PollenEDF-Structure-V1.2",
+    "status": "timed_out",
+    "files": {},
+    "fallback": {
+      "status": "success",
+      "engine": "Helicon Focus 8.1.0 x64",
+      "settings": "Method B / radius 8 / smoothing 4 / TIFF compression 1",
+      "output": "helicon-fallback/fused.png",
+      "sha256": "03bac7de9e2cc25a0fbcacdfbbc391bc468af31497cb75a8b7127515939d4d25",
+      "record": "helicon-fallback/run.json",
+      "elapsed_s": 3.9379999998491257
+    },
+    "end_to_end_s": 4.778065099846572
+  },
+  "pytest": {
+    "command": [
+      "E:\\Focus_stack\\Pollen-EDF-Lab\\.venv\\Scripts\\python.exe",
+      "-X",
+      "utf8",
+      "-m",
+      "pytest",
+      "-q"
+    ],
+    "exit_code": 0,
+    "log": "E:\\Focus_stack\\Pollen-EDF-Lab\\artifacts\\structure-v12-20261204\\final\\qa\\pytest.txt",
+    "sha256": "c27f86a9f091595f07f92d89fa026b302156104d397b93f27c0c4e3223ee86fd"
+  },
+  "pytest_pinned": {
+    "command": [
+      "E:\\Focus_stack\\Pollen-EDF-Lab\\.venv\\Scripts\\python.exe",
+      "-X",
+      "utf8",
+      "-m",
+      "pytest",
+      "-q",
+      "-m",
+      "native"
+    ],
+    "exit_code": 0,
+    "log": "E:\\Focus_stack\\Pollen-EDF-Lab\\artifacts\\structure-v12-20261204\\final\\qa\\pytest-pinned.txt",
+    "sha256": "e18e796bc8eac54b904a299acadf02bf3f51de00efa75d805ca064557d0917a9"
+  }
+}
